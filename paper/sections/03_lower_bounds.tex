@@ -1,0 +1,444 @@
+\section{Normalization and Lower Bounds}\label{sec:lower-bounds}
+
+Fix $k \ge 1$, $n \ge 1$, and a cell $g \in \Cell(k, n)$ with neutral block $B$ ($|B| = h \ge 0$), non-fixed support $C = C_1 \sqcup \dots \sqcup C_b$ ($|C_i| = c_i \ge 1$, $\sum_{i=1}^b c_i = m = n - h$), and canonical representative $x^* \in R_k^n$. Recall that $x^*_v = e$ for $v \in B$ and $x^*_j = P^{\sigma_j} a_i$ for $j \in C_i$, with normalized literals $y_j := P^{\sigma_j} x_j$ satisfying $y_j(x^*) = a_i$. Define
+\[
+A_g := \{a_1, \bar{a}_1, \dots, a_b, \bar{a}_b\}, \qquad R_g := \{e\} \cup A_g \subseteq R_k.
+\]
+When evaluating terms in the lower-bound arguments below, we also recall the $W_k$-orbit condition in terms of the normalized literals $y_j$: a word $z \in R_k^n$ lies in $g$ if and only if $z_v = e$ for all $v \in B$ and there exist elements $d_1, \dots, d_b \in \Anf$ in pairwise distinct pairs such that $y_j(z) = d_i$ for all $i \in \{1, \dots, b\}$ and all $j \in C_i$.
+
+\subsection{Involution Normalization and Leaf Accounting}\label{subsec:norm-accounting}
+
+By the automorphism identities~\eqref{eq:P-aut}, pushing every occurrence of $P$ inward toward the leaves converts any term $t \in \Clone(n)$ into a semantically equivalent \emph{$P$-normalized} term built from literals ($x_v$ or $Px_v$, $v \in [n]$) and binary operations $\wedge, \vee$, with the exact same value of $\lcnt(t)$. Throughout this section, all terms and subterms $s, t$ are assumed to be $P$-normalized. Every subterm $s$ satisfies $s(x^*) \in \{\bot, \top\} \cup R_g$, because every literal evaluates at $x^*$ into $R_g$ and $\{\bot, \top\} \cup R_g$ is closed under $\wedge$ and $\vee$.
+
+For any $P$-normalized term $s$, partition the subset of its binary nodes $u \circ v$ ($\circ \in \{\wedge, \vee\}$) whose two children both evaluate at $x^*$ into $R_g$ into the following six pairwise disjoint classes, recording their cardinalities.
+\begin{itemize}
+\item $\cA_B(s)$, the nodes with $u(x^*) = v(x^*) = e$.
+\item $\cA_i(s)$ ($1 \le i \le b$), the nodes with $u(x^*) = v(x^*) \in \{a_i, \bar{a}_i\}$.
+\item $d_i^{\mathrm{int}}(s)$ ($1 \le i \le b$), the nodes with $\{u(x^*), v(x^*)\} = \{a_i, \bar{a}_i\}$.
+\item $\cE_i(s)$ ($1 \le i \le b$), the nodes with $\{u(x^*), v(x^*)\} = \{e, c\}$ for some $c \in \{a_i, \bar{a}_i\}$.
+\item $d_{i,j}^+(s)$ ($1 \le i < j \le b$), the nodes with $\{u(x^*), v(x^*)\} \in \bigl\{\{a_i, a_j\}, \{\bar{a}_i, \bar{a}_j\}\bigr\}$.
+\item $d_{i,j}^-(s)$ ($1 \le i < j \le b$), the nodes with $\{u(x^*), v(x^*)\} \in \bigl\{\{a_i, \bar{a}_j\}, \{\bar{a}_i, a_j\}\bigr\}$.
+\end{itemize}
+Binary nodes with at least one child evaluating to $\bot$ or $\top$ at $x^*$ are left uncounted. For brevity, set
+\[
+d_i := d_i^{\mathrm{int}} + \cE_i, \qquad \cE_B := \sum_{i=1}^b \cE_i, \qquad B_i^{\mathrm{int}} := \cA_i + 2d_i^{\mathrm{int}}, \qquad B_i := B_i^{\mathrm{int}} + 2\cE_i,
+\]
+and $B_B := \cA_B + 2\cE_B$. All counters are additive on disjoint subtrees, and satisfy $0 \le B_i^{\mathrm{int}}(s) \le B_i(s)$.
+
+\begin{proposition}[Fundamental leaf accounting]\label{prop:leaf-accounting}
+For every $P$-normalized term $s$,
+\begin{equation}\label{eq:leaf-accounting}
+\lcnt(s) \ge \cA_B(s) + \sum_{i=1}^b B_i(s) + 2 \sum_{1 \le i < j \le b} \bigl(d_{i,j}^+(s) + d_{i,j}^-(s)\bigr) + [s(x^*) \in R_g].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We proceed by structural induction on $s$. If $s$ is a literal leaf, then $\lcnt(s) = 1$, all counters vanish, and $[s(x^*) \in R_g] = 1$, so~\eqref{eq:leaf-accounting} holds with equality. Now suppose $s = u \circ v$ with $\circ \in \{\wedge, \vee\}$, and add the induction hypotheses for $u$ and $v$.
+\begin{itemize}
+\item If $u(x^*) = v(x^*) \in R_g$, then $s(x^*) = u(x^*) \in R_g$. Exactly one of $\cA_B$ or $\cA_i$ increases by $1$ at the root, and $[u(x^*) \in R_g] + [v(x^*) \in R_g] = 2 = 1 + [s(x^*) \in R_g]$.
+\item If $u(x^*)$ and $v(x^*)$ are distinct elements of $R_g$, then $s(x^*) \in \{\bot, \top\}$. Exactly one of $d_i^{\mathrm{int}}$, $\cE_i$, $d_{i,j}^+$, or $d_{i,j}^-$ increases by $1$ at the root, contributing $+2$ to the right-hand side of~\eqref{eq:leaf-accounting}, while $[u(x^*) \in R_g] + [v(x^*) \in R_g] = 2 = 2 + [s(x^*) \in R_g]$.
+\item If at least one of $u(x^*), v(x^*)$ lies in $\{\bot, \top\}$, no counter changes at the root. Whenever $s(x^*) \in R_g$, at least one child must evaluate into $R_g$ (for example $\top \wedge c = c$ or $\bot \vee c = c$), giving $[u(x^*) \in R_g] + [v(x^*) \in R_g] \ge 1 = [s(x^*) \in R_g]$.
+\end{itemize}
+All three cases preserve~\eqref{eq:leaf-accounting}.
+\end{proof}
+
+\begin{proposition}[Cross-class clashes]\label{prop:cross-class}
+If $b \ge 2$ and $t$ is an exact guard for $g$, then $d_{i,j}^+(t) \ge 2$ and $d_{i,j}^-(t) \ge 2$ for all $1 \le i < j \le b$.
+\end{proposition}
+
+\begin{proof}
+Fix $1 \le i < j \le b$ and $\sigma \in \{0, 1\}$, writing $\tau = +$ when $\sigma = 0$ and $\tau = -$ when $\sigma = 1$. Define $\varphi \colon M_k \to M_k$ by setting $\varphi(a_i) := P^\sigma a_j$, $\varphi(\bar{a}_i) := P^{1-\sigma} a_j$, and $\varphi(w) := w$ for all $w \in M_k \setminus \{a_i, \bar{a}_i\}$. Note that $\varphi$ commutes with $P$. Define $z \in R_k^n$ by $z_r := \varphi(x^*_r)$ for every $r \in [n]$.
+
+We verify by induction on a $P$-normalized subterm $s$ that $d_H(\varphi(s(x^*)), s(z)) \le d_{i,j}^\tau(s)$. If $s = P^\rho x_r$ is a literal, then $s(z) = P^\rho \varphi(x^*_r) = \varphi(P^\rho x^*_r) = \varphi(s(x^*))$, giving distance $0$. If $s = u \circ v$, Lemma~\ref{lem:hasse} gives
+\[
+d_H\bigl(\varphi(s(x^*)),\, s(z)\bigr) \le d_H\bigl(\varphi(u(x^*) \circ v(x^*)),\, \varphi(u(x^*)) \circ \varphi(v(x^*))\bigr) + d_{i,j}^\tau(u) + d_{i,j}^\tau(v).
+\]
+For any pair $(p, q) \in M_k^2$, if $\{p, q\}$ is among the pairs counted by $d_{i,j}^\tau$, then $p$ and $q$ are distinct carrier atoms (so $\varphi(p \circ q) \in \{\bot, \top\}$) while $\varphi(p) = \varphi(q) \in \{a_j, \bar{a}_j\}$ (so $\varphi(p) \circ \varphi(q) \in R_k$), giving Hasse distance $1$. On every other pair $(p, q) \in M_k^2$, the map $\varphi$ preserves distinctness among carrier atoms and fixes $\bot$ and $\top$, so $\varphi(p \circ q) = \varphi(p) \circ \varphi(q)$ and the Hasse distance is $0$. This completes the induction.
+
+Applying the bound to $s = t$, observe that $z$ contains $b - 1 \ge 1$ occupied orbit blocks (so $z \notin g$) and satisfies $z_r \in \{a_j, \bar{a}_j\}$ for $r \in C_j$ (so $z|_C \ne e^m$). Thus $t(z) = \bot$, while $\varphi(t(x^*)) = \varphi(\top) = \top$, yielding $2 = d_H(\top, \bot) \le d_{i,j}^\tau(t)$.
+\end{proof}
+
+\subsection{Class-Size Budget}\label{subsec:class-budget}
+
+Fix an occupied block index $i \in \{1, \dots, b\}$. For each $j \in C_i$, let $x^{(i,j)} \in R_k^n$ assign $x^*_j$ to coordinate $j$ and $e$ to every coordinate in $[n] \setminus \{j\}$. Let $x^{(-i)} \in R_k^n$ assign $e$ to every coordinate in $C_i$ and retain $x^*_v$ for every $v \in [n] \setminus C_i$. Write $\upE e := \{e, \top\}$. Because $\upE e$ is a lattice filter of $M_k$, any $p, q \in M_k$ satisfy
+\[
+p \wedge q \in \upE e \iff (p \in \upE e \text{ and } q \in \upE e), \qquad (p \in \upE e \text{ or } q \in \upE e) \implies p \vee q \in \upE e
+\]
+(the converse of the join implication fails whenever $p, q \in R_k \setminus \{e\}$ are distinct, since $p \vee q = \top \in \upE e$). For every $P$-normalized subterm $s$, define
+\[
+K_i(s) := \bigl\{j \in C_i : s(x^{(i,j)}) \notin \upE e\bigr\}, \qquad \kappa_i(s) := |K_i(s)|.
+\]
+It follows immediately that $K_i(u \wedge v) = K_i(u) \cup K_i(v)$ and $K_i(u \vee v) \subseteq K_i(u) \cap K_i(v)$, so
+\begin{equation}\label{eq:kappa-subadd}
+\kappa_i(u \wedge v) \le \kappa_i(u) + \kappa_i(v), \qquad \kappa_i(u \vee v) \le \min\bigl(\kappa_i(u), \kappa_i(v)\bigr).
+\end{equation}
+
+\begin{lemma}[Class-size budget]\label{lem:L1}
+For every $P$-normalized term $s$, the following five implications hold according to the value of $s(x^*)$.
+\begin{enumerate}
+\item If $s(x^*) \in \{a_i, \bar{a}_i\}$, then $\kappa_i(s) \le B_i^{\mathrm{int}}(s) + 1$. Moreover, if $s(x^{(-i)}) \ne e$, then $\kappa_i(s) + 1 \le B_i(s)$ and $2 \le B_i(s)$.
+\item If $s(x^*) = e$, then $2\kappa_i(s) \le B_i^{\mathrm{int}}(s)$. Moreover, if $s(x^{(-i)}) \ne e$, then $2 \le B_i(s)$.
+\item If $s(x^*) \in A_g \setminus \{a_i, \bar{a}_i\}$, then $2\kappa_i(s) \le B_i^{\mathrm{int}}(s)$. Moreover, if $s(x^{(-i)}) \ne s(x^*)$, then $2 \le B_i(s)$.
+\item If $s(x^*) = \top$, then $2\kappa_i(s) \le B_i^{\mathrm{int}}(s)$. Moreover, if $s(x^{(-i)}) \ne \top$, then $2 \le B_i(s)$, and if $s(x^{(-i)}) \notin \upE e$, then $2\kappa_i(s) + 2 \le B_i(s)$.
+\item If $s(x^*) = \bot$ and $s(x^{(-i)}) \ne \bot$, then $2 \le B_i(s)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We proceed by structural induction on $s$, repeatedly using~\eqref{eq:kappa-subadd} and $0 \le B_i^{\mathrm{int}} \le B_i$.
+
+\emph{Base case.} Suppose $s$ is a literal leaf, so $B_i^{\mathrm{int}}(s) = B_i(s) = 0$. If $s \in \{y_j, Py_j\}$ with $j \in C_i$, then $s(x^*) \in \{a_i, \bar{a}_i\}$, $K_i(s) = \{j\}$, $\kappa_i(s) = 1 \le 0 + 1$, and $s(x^{(-i)}) = e$, satisfying~(i). If $s \in \{x_v, Px_v\}$ with $v \in B$, then $s(x^*) = e$, $K_i(s) = \emptyset$, $\kappa_i(s) = 0$, and $s(x^{(-i)}) = e$, satisfying~(ii). If $s \in \{y_\ell, Py_\ell\}$ with $\ell \in C_r$ and $r \ne i$, then $s(x^*) \in A_g \setminus \{a_i, \bar{a}_i\}$, $K_i(s) = \emptyset$, $\kappa_i(s) = 0$, and $s(x^{(-i)}) = s(x^*)$, satisfying~(iii).
+
+\emph{Inductive step.} Write $s = u \circ v$ with $\circ \in \{\wedge, \vee\}$. We group all pairs $(u(x^*), v(x^*))$ up to commutativity according to $s(x^*)$.
+
+\Needspace{4\baselineskip}
+\emph{Case 1.} $s(x^*) = c \in \{a_i, \bar{a}_i\}$. There are four possibilities.
+\begin{itemize}
+\item $s = u \wedge v$ with $u(x^*) = v(x^*) = c$. Here $\cA_i$ increases by $1$ at the root, so $B_i^{\mathrm{int}}(s) = B_i^{\mathrm{int}}(u) + B_i^{\mathrm{int}}(v) + 1$ and $B_i(s) = B_i(u) + B_i(v) + 1$. Thus $\kappa_i(s) \le (B_i^{\mathrm{int}}(u) + 1) + (B_i^{\mathrm{int}}(v) + 1) = B_i^{\mathrm{int}}(s) + 1$. If $s(x^{(-i)}) \ne e$, assume without loss of generality that $u(x^{(-i)}) \ne e$. By~(i) on $u$ and $v$, we obtain $2 \le B_i(u) < B_i(s)$ and $\kappa_i(s) + 1 \le (\kappa_i(u) + 1) + \kappa_i(v) \le B_i(u) + (B_i(v) + 1) = B_i(s)$.
+\item $s = u \wedge v$ with $u(x^*) = c$ and $v(x^*) = \top$. Neither $B_i^{\mathrm{int}}$ nor $B_i$ increases. By~(i) and~(iv), $\kappa_i(s) \le (B_i^{\mathrm{int}}(u) + 1) + \kappa_i(v) \le B_i^{\mathrm{int}}(s) + 1$. If $s(x^{(-i)}) \ne e$, then either $u(x^{(-i)}) \ne e$ or both $u(x^{(-i)}) = e$ and $v(x^{(-i)}) \notin \upE e$ (since $e \wedge \upE e = \{e\}$). In the first subcase, $2 \le B_i(u) \le B_i(s)$ and $\kappa_i(s) + 1 \le B_i(u) + B_i(v) = B_i(s)$. In the second subcase, (iv) gives $2\kappa_i(v) + 2 \le B_i(v)$, so $2 \le B_i(v) \le B_i(s)$ and
+\[
+\kappa_i(s) + 1 \le (B_i(u) + 1) + \kappa_i(v) + 1 \le B_i(u) + 2\kappa_i(v) + 2 \le B_i(s).
+\]
+\item $s = u \vee v$ with $u(x^*) = v(x^*) = c$. Here $B_i^{\mathrm{int}}$ and $B_i$ each gain $+1$, and $\kappa_i(s) \le \kappa_i(u) \le B_i^{\mathrm{int}}(u) + 1 \le B_i^{\mathrm{int}}(s) + 1$. If $s(x^{(-i)}) \ne e$, assume $u(x^{(-i)}) \ne e$, yielding $\kappa_i(s) + 1 \le \kappa_i(u) + 1 \le B_i(u) < B_i(s)$ and $2 \le B_i(u) < B_i(s)$.
+\item $s = u \vee v$ with $u(x^*) = c$ and $v(x^*) = \bot$. Neither $B_i^{\mathrm{int}}$ nor $B_i$ increases, and $\kappa_i(s) \le \kappa_i(u) \le B_i^{\mathrm{int}}(s) + 1$. If $s(x^{(-i)}) \ne e$, then either $u(x^{(-i)}) \ne e$ (giving $\kappa_i(s) + 1 \le B_i(u) \le B_i(s)$ and $2 \le B_i(u)$), or both $u(x^{(-i)}) = e$ and $v(x^{(-i)}) \ne \bot$. In the latter subcase, (v) yields $2 \le B_i(v) \le B_i(s)$, and $\kappa_i(s) + 1 \le (B_i(u) + 1) + 1 \le B_i(u) + B_i(v) = B_i(s)$.
+\end{itemize}
+
+\emph{Case 2.} $s(x^*) = p \in \{e\} \cup (A_g \setminus \{a_i, \bar{a}_i\})$. None of $\cA_i, d_i^{\mathrm{int}}, \cE_i$ increases. The child pairs and operations are $(p, p)$ with $\wedge$, $(p, \top)$ with $\wedge$, $(p, p)$ with $\vee$, and $(p, \bot)$ with $\vee$. In both $\wedge$-subcases, $2\kappa_i(s) \le 2\kappa_i(u) + 2\kappa_i(v) \le B_i^{\mathrm{int}}(s)$ by~(ii)--(iv). In both $\vee$-subcases, $2\kappa_i(s) \le 2\kappa_i(u) \le B_i^{\mathrm{int}}(s)$. If $s(x^{(-i)}) \ne p$, then either $u(x^{(-i)}) \ne u(x^*)$ or $v(x^{(-i)}) \ne v(x^*)$, and the induction hypothesis gives $2 \le B_i(u)$ or $2 \le B_i(v)$.
+
+\Needspace{4\baselineskip}
+\emph{Case 3.} $s(x^*) = \top$. There are six possibilities.
+\begin{itemize}
+\item $s = u \wedge v$ with $u(x^*) = v(x^*) = \top$. Adding~(iv) for $u$ and $v$ gives $2\kappa_i(s) \le B_i^{\mathrm{int}}(s)$. If $s(x^{(-i)}) \ne \top$, assume $u(x^{(-i)}) \ne \top$, giving $2 \le B_i(u) \le B_i(s)$. If $s(x^{(-i)}) \notin \upE e$, assume $u(x^{(-i)}) \notin \upE e$, giving $2\kappa_i(u) + 2 \le B_i(u)$, and adding $2\kappa_i(v) \le B_i(v)$ yields $2\kappa_i(s) + 2 \le B_i(s)$.
+\item $s = u \vee v$ with $u(x^*) = \top$ (and $v(x^*)$ arbitrary). We have $\kappa_i(s) \le \kappa_i(u)$, while $s(x^{(-i)}) \ne \top$ implies $u(x^{(-i)}) \ne \top$ and $s(x^{(-i)}) \notin \upE e$ implies $u(x^{(-i)}) \notin \upE e$. All three bounds follow directly from~(iv) on $u$.
+\item $s = u \vee v$ with $\{u(x^*), v(x^*)\} = \{a_i, \bar{a}_i\}$. Here $d_i^{\mathrm{int}}$ gains $+1$, so $B_i^{\mathrm{int}}$ and $B_i$ each gain $+2$. By~(i),
+\[
+2\kappa_i(s) \le 2\min\bigl(\kappa_i(u), \kappa_i(v)\bigr) \le \kappa_i(u) + \kappa_i(v) \le B_i^{\mathrm{int}}(u) + B_i^{\mathrm{int}}(v) + 2 = B_i^{\mathrm{int}}(s).
+\]
+We immediately have $2 \le B_i(s)$. If $s(x^{(-i)}) \notin \upE e$, then both $u(x^{(-i)}) \notin \upE e$ and $v(x^{(-i)}) \notin \upE e$, so both differ from $e$. By~(i),
+\[
+2\kappa_i(s) + 2 \le \bigl(\kappa_i(u) + 1\bigr) + \bigl(\kappa_i(v) + 1\bigr) \le B_i(u) + B_i(v) = B_i(s) - 2 < B_i(s).
+\]
+\item $s = u \vee v$ with $u(x^*) \in \{a_i, \bar{a}_i\}$ and $v(x^*) = e$. Here $\cE_i$ gains $+1$, so $B_i^{\mathrm{int}}$ gains $0$ and $B_i$ gains $+2$. By~(ii) on $v$, we get $2\kappa_i(s) \le 2\kappa_i(v) \le B_i^{\mathrm{int}}(v) \le B_i^{\mathrm{int}}(s)$, $2 \le B_i(s)$, and $2\kappa_i(s) + 2 \le 2\kappa_i(v) + 2 \le B_i(v) + 2 \le B_i(s)$.
+\item $s = u \vee v$ with $u(x^*) \in \{a_i, \bar{a}_i\}$ and $v(x^*) \in A_g \setminus \{a_i, \bar{a}_i\}$. Neither $B_i^{\mathrm{int}}$ nor $B_i$ changes, and $2\kappa_i(s) \le 2\kappa_i(v) \le B_i^{\mathrm{int}}(v) \le B_i^{\mathrm{int}}(s)$. Because $e \vee v(x^*) = \top$, the condition $s(x^{(-i)}) \ne \top$ forces either $u(x^{(-i)}) \ne e$ or $v(x^{(-i)}) \ne v(x^*)$, giving $2 \le B_i(s)$. If $s(x^{(-i)}) \notin \upE e$, then $u(x^{(-i)}) \notin \upE e$, so $u(x^{(-i)}) \ne e$, giving $2 \le B_i(u)$ and $2\kappa_i(s) + 2 \le 2\kappa_i(v) + B_i(u) \le B_i(s)$.
+\item $s = u \vee v$ with distinct $u(x^*), v(x^*) \in (A_g \setminus \{a_i, \bar{a}_i\}) \cup \{e\}$. Neither $B_i^{\mathrm{int}}$ nor $B_i$ changes, and $2\kappa_i(s) \le 2\kappa_i(u) \le B_i^{\mathrm{int}}(s)$. Since $u(x^*) \vee v(x^*) = \top$, the condition $s(x^{(-i)}) \ne \top$ forces without loss of generality $u(x^{(-i)}) \ne u(x^*)$, giving $2 \le B_i(u) \le B_i(s)$ and $2\kappa_i(s) + 2 \le 2\kappa_i(v) + B_i(u) \le B_i(s)$.
+\end{itemize}
+
+\emph{Case 4.} $s(x^*) = \bot$ and $s(x^{(-i)}) \ne \bot$. If $s = u \vee v$ with $u(x^*) = v(x^*) = \bot$, one child differs from $\bot$ at $x^{(-i)}$, giving $2 \le B_i$ by~(v). If $s = u \wedge v$ with $u(x^*) = \bot$, then $u(x^{(-i)}) \ne \bot$, again giving $2 \le B_i(u)$. Otherwise $s = u \wedge v$ with distinct $u(x^*), v(x^*) \in R_g$. If $\{u(x^*), v(x^*)\}$ equals $\{a_i, \bar{a}_i\}$, $\{e, a_i\}$, or $\{e, \bar{a}_i\}$, then the root adds $+2$ to $B_i(s)$. If $u(x^*) \in \{a_i, \bar{a}_i\}$ and $v(x^*) \in A_g \setminus \{a_i, \bar{a}_i\}$, then $e \wedge v(x^*) = \bot$ forces $u(x^{(-i)}) \ne e$ or $v(x^{(-i)}) \ne v(x^*)$, yielding $2 \le B_i(s)$. If both $u(x^*), v(x^*)$ lie in $(A_g \setminus \{a_i, \bar{a}_i\}) \cup \{e\}$, then one differs from its $x^*$-value at $x^{(-i)}$, again yielding $2 \le B_i(s)$.
+\end{proof}
+
+\begin{corollary}[Reduced leaf budget]\label{cor:L1p}
+Let $t$ be a $P$-normalized exact guard for $g$.
+\begin{enumerate}
+\item If $b = 1$ and $c_1 \ge 2$, then $B_1^{\mathrm{int}}(t) = \cA_1(t) + 2d_1^{\mathrm{int}}(t) \ge 2c_1$.
+\item If $b \ge 2$, then every $i \in \{1, \dots, b\}$ satisfies $B_i^{\mathrm{int}}(t) \ge 2c_i$ and $B_i(t) \ge 2c_i + \max\bigl(2, 2\cE_i(t)\bigr)$.
+\item Consequently, if $b \ge 2$ and $p(t) := \bigl|\{i \in \{1, \dots, b\} : \cE_i(t) \ge 1\}\bigr| \le \min\bigl(b, \cE_B(t)\bigr)$, then
+\begin{equation}\label{eq:reduced-budget}
+\lcnt(t) \ge 4b^2 + 2(m - b) + \cA_B(t) + 2\cE_B(t) - 2p(t) = 4b^2 + 2(m - b) + B_B(t) - 2p(t).
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We have $t(x^*) = \top$. When $b = 1$ and $c_1 \ge 2$, every word $x^{(1,j)}$ ($j \in C_1$) has exactly one non-fixed coordinate in $C_1$ (hence $x^{(1,j)} \notin g$ and $x^{(1,j)}|_C \ne e^m$), so $t(x^{(1,j)}) = \bot \notin \upE e$. Thus $\kappa_1(t) = c_1$, and Lemma~\ref{lem:L1}(iv) yields $B_1^{\mathrm{int}}(t) \ge 2c_1$.
+
+When $b \ge 2$, every $x^{(i,j)}$ has only one occupied orbit block while $g$ has $b \ge 2$, and has a non-fixed entry at $j \in C_i$, so $t(x^{(i,j)}) = \bot$ and $\kappa_i(t) = c_i$. Likewise, $x^{(-i)}$ has $b - 1 \ge 1$ occupied orbit blocks, so $t(x^{(-i)}) = \bot \notin \upE e$. Lemma~\ref{lem:L1}(iv) gives both $B_i^{\mathrm{int}}(t) \ge 2c_i$ (hence $B_i(t) \ge 2c_i + 2\cE_i(t)$) and $B_i(t) \ge 2c_i + 2$. Summing over $i = 1, \dots, b$ yields
+\[
+\sum_{i=1}^b B_i(t) \ge \sum_{i=1}^b 2c_i + 2\bigl(b - p(t)\bigr) + 2\cE_B(t) = 2m + 2b - 2p(t) + 2\cE_B(t).
+\]
+Combining this with Propositions~\ref{prop:leaf-accounting} and~\ref{prop:cross-class} (which adds $8\binom{b}{2} = 4b^2 - 4b$) yields~\eqref{eq:reduced-budget}.
+\end{proof}
+
+\subsection{Neutral-Block Budgets}\label{subsec:neutral-budgets}
+
+Assume $h \ge 1$ for the remainder of Section~\ref{sec:lower-bounds}. For each $v \in B$, let $x^{(v)} \in R_k^n$ be obtained from $x^*$ by replacing $x^*_v = e$ with $a_1$ while keeping every coordinate in $[n] \setminus \{v\}$ unchanged. For any $P$-normalized term $s$ and any $u_0 \in M_k$, define
+\[
+N_{u_0}(s) := \bigl|\{v \in B : s(x^{(v)}) \ne u_0\}\bigr|, \qquad D_{\top}(s) := \sum_{v \in B} d_H\bigl(\top, s(x^{(v)})\bigr).
+\]
+Clearly $N_{\top}(s) \le D_{\top}(s)$ and $D_{\top}(u \wedge v) \le D_{\top}(u) + D_{\top}(v)$ when $u(x^*) = v(x^*) = \top$ (by Lemma~\ref{lem:hasse}). Moreover, whenever $p_0, q_0 \in R_g$ are distinct, any $p, q \in M_k$ satisfy
+\[
+d_H(\top, p \vee q) \le [p \ne p_0] + [q \ne q_0].
+\]
+If $p = p_0$ and $q = q_0$, then $p \vee q = \top$ ($d_H = 0$). If $p = p_0$ and $q \ne q_0$, then $p \vee q \in \{p_0, \top\}$ ($d_H \le 1$). If both differ, the right-hand side is $2 \ge d_H$. Summing over $v \in B$ gives $D_{\top}(u \vee v) \le N_{u(x^*)}(u) + N_{v(x^*)}(v)$ whenever $u(x^*)$ and $v(x^*)$ are distinct elements of $R_g$. Similarly, for any $s := u \circ v$ with $s(x^*) = w_0$, we have $N_{w_0}(u \circ v) \le N_{u(x^*)}(u) + N_{v(x^*)}(v)$.
+
+\begin{lemma}[Pure neutral-term decomposition]\label{lem:L0}
+Let $s$ be a $P$-normalized term with $\cE_B(s) = 0$.
+\begin{enumerate}
+\item If $s(x^*) \ne e$, then $s(z) = s(x^*)$ for every $z \in R_k^n$ satisfying $z|_C = x^*|_C$.
+\item If $s(x^*) = e$, then there exists a subset $W \subseteq B$ with $|W| \le \cA_B(s) + 1$ such that for all $z \in R_k^n$ with $z|_C = x^*|_C$, the value $s(z)$ depends only on $z|_W$ (in particular $N_e(s) \le |W|$). Furthermore, if $|W| = \cA_B(s) + 1$, then there exists a sign map $\tau \colon W \to \{0, 1\}$ such that for every $c \in R_k$ and every $z \in R_k^n$ with $z|_C = x^*|_C$ and $z_v = P^{\tau(v)} c$ for all $v \in W$, we have $s(z) = c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We argue by simultaneous structural induction on $s$. If $s = P^\sigma x_v$ is a literal with $v \in B$, then $s(x^*) = e$, $\cA_B(s) = 0$, and setting $W := \{v\}$ and $\tau(v) := \sigma$ satisfies~(ii). If $s$ is a literal on a coordinate of $C$, then $s(x^*) \in A_g$ and $s(z) = s(x^*)$ for all $z$ with $z|_C = x^*|_C$, satisfying~(i).
+
+Now let $s = u \circ v$ with $\circ \in \{\wedge, \vee\}$. Then $\cE_B(u) = \cE_B(v) = 0$, and $\{u(x^*), v(x^*)\}$ cannot have the form $\{e, c\}$ with $c \in A_g$.
+
+For~(i), assume $s(x^*) \ne e$. If neither $u(x^*)$ nor $v(x^*)$ equals $e$, both children are invariant on $\{z \in R_k^n : z|_C = x^*|_C\}$ by~(i), so $s$ is invariant there as well. Otherwise assume $u(x^*) = e$. Since $s(x^*) \ne e$ and $v(x^*) \notin A_g$, either $\circ = \vee$ with $v(x^*) = \top$ (so $v(z) = \top$ and $s(z) = \top$) or $\circ = \wedge$ with $v(x^*) = \bot$ (so $v(z) = \bot$ and $s(z) = \bot$).
+
+For~(ii), assume $s(x^*) = e$. If $u(x^*) = e$ and $v(x^*) = \bot$ with $\circ = \vee$, then $v(z) = \bot$ by~(i), so $s(z) = u(z)$ for all $z$ with $z|_C = x^*|_C$. Taking $W := W_u$ gives $|W| \le \cA_B(u) + 1 \le \cA_B(s) + 1$, and equality forces $|W_u| = \cA_B(u) + 1$, allowing us to keep $\tau := \tau_u$. The case $u(x^*) = e$ and $v(x^*) = \top$ with $\circ = \wedge$ is symmetric. The only remaining case is $u(x^*) = v(x^*) = e$, where $\cA_B(s) = \cA_B(u) + \cA_B(v) + 1$. Set $W := W_u \cup W_v$. Then $s(z)$ depends only on $z|_W$ for $z|_C = x^*|_C$, and
+\[
+|W| \le |W_u| + |W_v| \le \bigl(\cA_B(u) + 1\bigr) + \bigl(\cA_B(v) + 1\bigr) = \cA_B(s) + 1.
+\]
+If equality holds, then $W_u \cap W_v = \emptyset$, $|W_u| = \cA_B(u) + 1$, and $|W_v| = \cA_B(v) + 1$. Defining $\tau$ on $W$ by gluing $\tau_u$ on $W_u$ and $\tau_v$ on $W_v$, any $z$ with $z|_C = x^*|_C$ and $z_w = P^{\tau(w)} c$ on $W$ satisfies $u(z) = c$ and $v(z) = c$, hence $s(z) = c \circ c = c$.
+\end{proof}
+
+\begin{lemma}[Single-block neutral budget]\label{lem:L2}
+Assume $b = 1$ and $h \ge 1$, and write $a := a_1$ and $\bar{a} := \bar{a}_1$. For each assignment $\rho \colon B \to \{a, \bar{a}\}$, let $x^{[\rho]} \in R_k^n$ equal $\rho(v)$ on $v \in B$ and $x^*_j$ on $j \in C$. For $c \in \{a, \bar{a}\}$, write $\bar{c} := Pc$, $\upE \bar{c} := \{\bar{c}, \top\}$, and define
+\[
+\hit_c(s) := \exists \rho,\; s(x^{[\rho]}) \notin \upE \bar{c}, \qquad \allp_c(s) := \forall \rho,\; s(x^{[\rho]}) \notin \upE \bar{c},
+\]
+together with $\beta_c(s) := [\hit_c(s)] + [\allp_c(s)] \in \{0, 1, 2\}$. Then every $P$-normalized term $s$ satisfies the following four bounds (with $B_B(s) = \cA_B(s) + 2\cE_1(s)$).
+\begin{enumerate}
+\item If $s(x^*) = \top$, then $D_{\top}(s) + \beta_a(s) + \beta_{\bar{a}}(s) \le B_B(s)$, and if $\cE_1(s) \ge 1$, then $D_{\top}(s) + 1 \le B_B(s)$.
+\item If $s(x^*) = c \in \{a, \bar{a}\}$, then $N_c(s) + \beta_{\bar{c}}(s) \le B_B(s)$, and if $\cE_1(s) \ge 1$, then $N_c(s) + 1 \le B_B(s)$.
+\item If $s(x^*) = e$, then $N_e(s) \le B_B(s) + 1$, and if $\cE_1(s) \ge 1$, then $N_e(s) \le B_B(s)$.
+\item If $s(x^*) = \bot$, then $N_{\bot}(s) \le B_B(s)$, and if $\cE_1(s) \ge 1$, then $N_{\bot}(s) + 1 \le B_B(s)$.
+\end{enumerate}
+In particular, every $P$-normalized exact guard $t$ for $g$ satisfies $B_B(t) \ge 2h + 4$.
+\end{lemma}
+
+\begin{proof}
+Because $\upE \bar{c}$ is an upward-closed filter, $\hit_c(u \vee v)$ implies $\hit_c(u)$ and $\allp_c(u \vee v)$ implies $\allp_c(u)$, so $\beta_c(u \vee v) \le \min(\beta_c(u), \beta_c(v))$. For meets, $\hit_c(u \wedge v)$ holds if and only if $\hit_c(u)$ or $\hit_c(v)$ holds. Moreover, since $h \ge 1$, the domain $\{a, \bar{a}\}^B$ is nonempty, so $\allp_c$ implies $\hit_c$. If $\allp_c(u \wedge v)$ holds while neither $\allp_c(u)$ nor $\allp_c(v)$ holds, then there exist $\rho_1$ with $u(x^{[\rho_1]}) \in \upE \bar{c}$ (forcing $v(x^{[\rho_1]}) \notin \upE \bar{c}$, so $\hit_c(v)$ holds) and $\rho_2$ with $v(x^{[\rho_2]}) \in \upE \bar{c}$ (forcing $\hit_c(u)$), giving $\beta_c(u \wedge v) = 2 = 1 + 1$. Thus $\beta_c(u \wedge v) \le \beta_c(u) + \beta_c(v)$ in all cases. Observe also that $\cE_1(w) \ge 1$ implies $B_B(w) \ge 2$.
+
+We proceed by structural induction on $s$, noting that $R_g = \{e, a, \bar{a}\}$.
+
+\emph{Base case.} A literal $P^\sigma x_v$ ($v \in B$) has $s(x^*) = e$, $N_e(s) = 1$, $B_B(s) = 0$, and $\cE_1(s) = 0$, satisfying~(iii). A literal $P^\sigma y_j$ ($j \in C$) has $s(x^*) = c \in \{a, \bar{a}\}$, $N_c(s) = 0$, $\cE_1(s) = 0$, and $s(x^{[\rho]}) = c \in \upE c$ for all $\rho$, so $\beta_{\bar{c}}(s) = 0$, satisfying~(ii).
+
+\emph{Inductive step.} Let $s = u \circ v$, analyzed up to commutativity by $s(x^*)$.
+
+\Needspace{4\baselineskip}
+\emph{Case 1.} $s(x^*) = \top$.
+\begin{itemize}
+\item $s = u \vee v$ with $u(x^*) = e$ and $v(x^*) = c \in \{a, \bar{a}\}$. Here $\cE_1$ gains $+1$ and $B_B$ gains $+2$. Using $D_{\top}(s) \le N_e(u) + N_c(v)$, we obtain $D_{\top}(s) + 1 \le (B_B(u) + 1) + B_B(v) + 1 = B_B(s)$. For the $\beta$-inequality, $\beta_{\bar{c}}(s) \le \beta_{\bar{c}}(v)$ yields $N_c(v) + \beta_{\bar{c}}(s) \le B_B(v)$. If $N_e(u) \le B_B(u)$, then since $\beta_c(s) \le 2$, we get $N_e(u) + \beta_c(s) \le B_B(u) + 2$, and summing gives $D_{\top}(s) + \beta_a(s) + \beta_{\bar{a}}(s) \le B_B(s)$. Otherwise $N_e(u) = B_B(u) + 1$, which by~(iii) forces $\cE_1(u) = 0$, so $\cE_B(u) = 0$ and $B_B(u) = \cA_B(u)$. Lemma~\ref{lem:L0}(ii) yields $W_u \subseteq B$ with $|W_u| = \cA_B(u) + 1$ and a sign map $\tau_u \colon W_u \to \{0, 1\}$. Define $\rho \colon B \to \{a, \bar{a}\}$ by $\rho(w) := P^{\tau_u(w)} \bar{c}$ for $w \in W_u$ and $\rho(w) := a$ for $w \in B \setminus W_u$. Then $u(x^{[\rho]}) = \bar{c}$, so $s(x^{[\rho]}) = \bar{c} \vee v(x^{[\rho]}) \in \upE \bar{c}$. Hence $\allp_c(s)$ is false and $\beta_c(s) \le 1$, giving $N_e(u) + \beta_c(s) \le (B_B(u) + 1) + 1 = B_B(u) + 2$. Adding $N_c(v) + \beta_{\bar{c}}(s) \le B_B(v)$ again gives $B_B(s)$.
+\item $s = u \wedge v$ with $u(x^*) = v(x^*) = \top$. Add $D_{\top}(s) \le D_{\top}(u) + D_{\top}(v)$ and $\beta_c(s) \le \beta_c(u) + \beta_c(v)$ for $c \in \{a, \bar{a}\}$. If $\cE_1(s) \ge 1$, assume $\cE_1(u) \ge 1$ and add $D_{\top}(u) + 1 \le B_B(u)$ to $D_{\top}(v) \le B_B(v)$.
+\item $s = u \vee v$ with $u(x^*) = \top$. We have $D_{\top}(s) \le D_{\top}(u)$ and $\beta_c(s) \le \beta_c(u)$. If $\cE_1(u) \ge 1$, the second inequality follows from $u$. If $\cE_1(u) = 0$ and $\cE_1(v) \ge 1$, then $B_B(v) \ge 2$ gives $D_{\top}(s) + 1 \le B_B(u) + 1 < B_B(s)$.
+\item $s = u \vee v$ with $u(x^*) = a$ and $v(x^*) = \bar{a}$. Then $D_{\top}(s) + \beta_{\bar{a}}(s) + \beta_a(s) \le (N_a(u) + \beta_{\bar{a}}(u)) + (N_{\bar{a}}(v) + \beta_a(v)) \le B_B(s)$. If $\cE_1(s) \ge 1$, one child supplies the extra $+1$ by~(ii).
+\end{itemize}
+
+\emph{Case 2.} $s(x^*) = c \in \{a, \bar{a}\}$. Neither $\cA_B$ nor $\cE_1$ changes, leaving $B_B$ unchanged. For $(c, c)$ with $\wedge$ or $\vee$, we have $N_c(s) \le N_c(u) + N_c(v)$ and $\beta_{\bar{c}}(s) \le \beta_{\bar{c}}(u) + \beta_{\bar{c}}(v)$ (or $\beta_{\bar{c}}(u)$ for $\vee$). For $(c, \top)$ with $\wedge$, we use $N_c(s) \le N_c(u) + N_{\top}(v) \le N_c(u) + D_{\top}(v)$ and $\beta_{\bar{c}}(s) \le \beta_{\bar{c}}(u) + \beta_{\bar{c}}(v)$. For $(c, \bot)$ with $\vee$, we use $N_c(s) \le N_c(u) + N_{\bot}(v)$ and $\beta_{\bar{c}}(s) \le \beta_{\bar{c}}(u)$. In each subcase, whenever $\cE_1(s) \ge 1$, the child with positive $\cE_1$ yields the $+1$ slack.
+
+\emph{Case 3.} $s(x^*) = e$. For $(e, e)$ with $\circ \in \{\wedge, \vee\}$, $\cA_B$ gains $+1$ (so $B_B$ gains $+1$), and $N_e(s) \le N_e(u) + N_e(v) \le B_B(u) + B_B(v) + 2 = B_B(s) + 1$. If $\cE_1(s) \ge 1$, one child avoids its $+1$ by~(iii), giving $N_e(s) \le B_B(s)$. For $(e, \top)$ with $\wedge$, we have $N_e(s) \le N_e(u) + D_{\top}(v)$, and for $(e, \bot)$ with $\vee$, we have $N_e(s) \le N_e(u) + N_{\bot}(v)$. In both subcases, if either child has $\cE_1 \ge 1$, one unit is saved, giving $N_e(s) \le B_B(s)$.
+
+\emph{Case 4.} $s(x^*) = \bot$. For $(e, c)$ with $\wedge$ ($c \in \{a, \bar{a}\}$), $\cE_1$ gains $+1$ and $B_B$ gains $+2$, so $N_{\bot}(s) + 1 \le N_e(u) + N_c(v) + 1 \le B_B(u) + B_B(v) + 2 = B_B(s)$. For $(\bot, \bot)$ with $\vee$ and $(a, \bar{a})$ with $\wedge$, summing the child $N$-bounds yields both inequalities. For $(\bot, v)$ with $\wedge$, we have $N_{\bot}(s) \le N_{\bot}(u)$. If $\cE_1(u) = 0$ and $\cE_1(v) \ge 1$, then $B_B(v) \ge 2$ yields $N_{\bot}(s) + 1 \le B_B(u) + 1 < B_B(s)$.
+
+Finally, for an exact guard $t$, every word $x^{(v)}$ ($v \in B$) and every word $x^{[\rho]}$ ($\rho \in \{a, \bar{a}\}^B$) agrees with $x^*$ on $C$ and has at least one non-fixed entry on $B$, so $t(x^{(v)}) = t(x^{[\rho]}) = \bot$. Thus $D_{\top}(t) = 2h$ and $\beta_a(t) = \beta_{\bar{a}}(t) = 2$, and~(i) gives $B_B(t) \ge 2h + 4$.
+\end{proof}
+
+\begin{lemma}[Linear neutral-block bound]\label{lem:L3}
+For all $b \ge 1$ and $h \ge 1$, write $Q_B(s) := \cA_B(s) + \cE_B(s)$. Every $P$-normalized term $s$ satisfies
+\[
+\begin{aligned}
+s(x^*) = \top &\implies D_{\top}(s) \le Q_B(s), &
+s(x^*) = c \in A_g &\implies N_c(s) \le Q_B(s), \\
+s(x^*) = e &\implies N_e(s) \le Q_B(s) + 1, &
+s(x^*) = \bot &\implies N_{\bot}(s) \le Q_B(s).
+\end{aligned}
+\]
+Consequently, every $P$-normalized exact guard $t$ for $g$ satisfies $\cA_B(t) + \cE_B(t) \ge 2h$.
+\end{lemma}
+
+\begin{proof}
+We follow the same structural induction as in Lemma~\ref{lem:L2}, omitting the $\beta$-terms and the $\cE_1 \ge 1$ clauses, and letting $c$ range over all of $A_g$. At a leaf $P^\sigma x_v$ ($v \in B$), $N_e = 1 \le 0 + 1$, and at a $C$-literal, $N_c = 0$. At an $(e, e)_\circ$ node, $Q_B$ gains $+1$, absorbing the two $+1$ terms from $(Q_B(u) + 1) + (Q_B(v) + 1)$ into $Q_B(s) + 1$. At an $(e, c)_\vee$ or $(e, c)_\wedge$ node ($c \in A_g$), $Q_B$ gains $+1$, absorbing the single $+1$ in $N_e(u) \le Q_B(u) + 1$ to yield $D_{\top}(s) \le Q_B(s)$ or $N_{\bot}(s) \le Q_B(s)$. At a $(c_1, c_2)_\vee$ or $(c_1, c_2)_\wedge$ node with distinct $c_1, c_2 \in A_g$, we have $D_{\top}(s) \le N_{c_1}(u) + N_{c_2}(v) \le Q_B(s)$ or $N_{\bot}(s) \le N_{c_1}(u) + N_{c_2}(v) \le Q_B(s)$. All remaining cases match Lemma~\ref{lem:L2} verbatim. Evaluating at $s = t$ gives $2h = D_{\top}(t) \le Q_B(t)$.
+\end{proof}
+
+\subsection{Outer Clashes and Signed Multigraphs}\label{subsec:outer-signed}
+
+\begin{lemma}[Outer neutral-clash bound]\label{lem:L4}
+For all $b \ge 2$, $h \ge 1$, and every $P$-normalized exact guard $t$ for $g$,
+\begin{equation}\label{eq:outer-clash}
+B_B(t) = \cA_B(t) + 2\cE_B(t) \ge 2h + 3 + \one_{h \le 5}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every $P$-normalized subterm $s$ with $s(x^*) \ne e$, define its multiset (list) $\mathcal{O}(s)$ of \emph{outer neutral clashes} recursively, never descending into any $e$-valued child.
+\begin{itemize}
+\item If $s$ is a literal leaf, $\mathcal{O}(s) := \emptyset$.
+\item If $s = u \circ v$ with $u(x^*) = e$ and $v(x^*) \in A_g$, $\mathcal{O}(s) := \{(u, \circ, v(x^*))\} \cup \mathcal{O}(v)$ (and symmetrically when $v(x^*) = e$ and $u(x^*) \in A_g$).
+\item If $s = u \vee v$ with $u(x^*) = e$ and $v(x^*) = \top$, or $s = u \wedge v$ with $u(x^*) = e$ and $v(x^*) = \bot$, $\mathcal{O}(s) := \mathcal{O}(v)$ (and symmetrically).
+\item If $s = u \circ v$ with $u(x^*) \ne e$ and $v(x^*) \ne e$, $\mathcal{O}(s) := \mathcal{O}(u) \cup \mathcal{O}(v)$.
+\end{itemize}
+Write $\mathcal{O}(s) = \{(E_r, \circ_r, c_r)\}_{r=1}^{q_0}$. Because recursion stops at every child evaluating to $e$ at $x^*$, the subtrees $E_1, \dots, E_{q_0}$ are pairwise disjoint as subtrees of $s$, and are also disjoint from the $q_0$ outer clash nodes themselves. In particular, $q_0 \le \cE_B(s)$ and $B_B(s) \ge 2q_0 + \sum_{r=1}^{q_0} B_B(E_r)$.
+
+For any word $z \in R_k^n$ with $z|_C = x^*|_C$, call an entry $(E_r, \circ_r, c_r)$ \emph{active at $z$} if either $\circ_r = \vee$ and $E_r(z) \in \{\bot, c_r\}$, or $\circ_r = \wedge$ and $E_r(z) \in \{\top, c_r\}$. Let $\act(s, z)$ denote the number of active entries in $\mathcal{O}(s)$ (counted with multiplicity).
+
+We claim that $d_H(s(x^*), s(z)) \le \act(s, z)$ for every $P$-normalized $s$ with $s(x^*) \ne e$. We induct on $s$. For a literal leaf with $s(x^*) \ne e$, the variable lies in $C$, so $s(z) = s(x^*)$ and $0 \le 0$. Suppose $s = u \vee v$ with $u(x^*) = e$ and $v(x^*) = c \in A_g$, so $s(x^*) = \top$. If $u(z) = \bot$, the triangle inequality gives $d_H(\top, v(z)) \le d_H(\top, c) + d_H(c, v(z)) = 1 + d_H(c, v(z))$. If $u(z) = c$, then either $v(z) = c$ (giving $d_H(\top, c) = 1 \le 1 + 0$) or $v(z) \ne c$ (giving $d_H(c, v(z)) \ge 1$ and hence $d_H(\top, s(z)) \le 2 \le 1 + d_H(c, v(z))$). In both active subcases, $d_H(\top, s(z)) \le 1 + d_H(c, v(z))$. If $u(z) \notin \{\bot, c\}$, then either $u(z) = \top$ (giving $d_H(\top, \top) = 0$) or $u(z) = w \in R_k \setminus \{c\}$. In the latter case, $w \vee v(z) = \top$ unless $v(z) \in \{w, \bot\}$, where $d_H(\top, w) = 1 \le d_H(c, v(z))$ (since $d_H(c, w) = 2$ and $d_H(c, \bot) = 1$). Thus $d_H(\top, s(z)) \le d_H(c, v(z))$ when inactive. The case $s = u \wedge v$ with $u(x^*) = e$ and $v(x^*) = c$ follows by exchanging $\bot$ and $\top$ (which preserves $d_H$). If $s = u \vee v$ with $u(x^*) = e$ and $v(x^*) = \top$, then $v(z) \le u(z) \vee v(z) \le \top$ implies $d_H(\top, u(z) \vee v(z)) \le d_H(\top, v(z))$. The case $u(x^*) = e$, $v(x^*) = \bot$ with $\wedge$ is dual. Finally, if $u(x^*) \ne e$ and $v(x^*) \ne e$, subadditivity of $d_H$ (Lemma~\ref{lem:hasse}) yields $d_H(s(x^*), s(z)) \le d_H(u(x^*), u(z)) + d_H(v(x^*), v(z)) \le \act(u, z) + \act(v, z) = \act(s, z)$. This proves the claim.
+
+Apply the claim to $s = t$, writing $\mathcal{O}(t) = \{(E_r, \circ_r, c_r)\}_{r=1}^{q_0}$. Every word $z \in R_k^n$ with $z|_C = x^*|_C$ and $z|_B \ne e^h$ satisfies $t(z) = \bot$, hence $2 = d_H(\top, \bot) \le \act(t, z)$. Choosing $z = x^{(v_0)}$ for any $v_0 \in B$ forces $q_0 \ge 2$.
+
+\emph{Case 1.} $q_0 = 2$. Every $z \in R_k^n$ with $z|_C = x^*|_C$ and $z|_B \ne e^h$ must activate both outer clashes. For each $v \in B$, setting $z = x^{(v)}$ yields $E_r(x^{(v)}) \ne e$ for both $r \in \{1, 2\}$, so $N_e(E_r) = h$. Fix $r \in \{1, 2\}$. If $\cE_B(E_r) \ge 1$, then Lemma~\ref{lem:L3} gives
+\[
+h = N_e(E_r) \le \cA_B(E_r) + \cE_B(E_r) + 1 \le \cA_B(E_r) + 2\cE_B(E_r) = B_B(E_r).
+\]
+If $\cE_B(E_r) = 0$, then Lemma~\ref{lem:L0}(ii) provides $W_r \subseteq B$ with $h = N_e(E_r) \le |W_r| \le \cA_B(E_r) + 1$. Suppose $|W_r| = \cA_B(E_r) + 1$. Since $|W_r| \le |B| = h$, we have $W_r = B$. Defining $z \in R_k^n$ by $z|_C = x^*|_C$ and $z_v := P^{\tau_r(v)}(Pc_r)$ for all $v \in B$ gives $z|_B \in A_g^h$ (so $z|_B \ne e^h$) and $E_r(z) = Pc_r$. Because $Pc_r \in A_g \setminus \{c_r\}$, we have $Pc_r \notin \{\bot, \top, c_r\}$, so clash $r$ is inactive at $z$, contradicting \mbox{$2 \le \act(t, z) \le 1$}. Thus $|W_r| \le \cA_B(E_r)$, giving $h \le \cA_B(E_r) = B_B(E_r)$ in this case as well. By subtree disjointness, $B_B(t) \ge B_B(E_1) + B_B(E_2) + 4 \ge 2h + 4$.
+
+\emph{Case 2.} $q_0 \ge 3$. By Lemma~\ref{lem:L3},
+\[
+B_B(t) = \bigl(\cA_B(t) + \cE_B(t)\bigr) + \cE_B(t) \ge 2h + q_0 \ge 2h + 3,
+\]
+which already establishes~\eqref{eq:outer-clash} for all $h \ge 6$. Suppose now that $1 \le h \le 5$ and $B_B(t) = 2h + 3$. Then necessarily $q_0 = \cE_B(t) = 3$ and $\cA_B(t) = 2h - 3$ (which forces $2 \le h \le 5$ since $\cA_B(t) \ge 0$). Because all three $\cE_B$-nodes of $t$ are the outer clashes, $\cE_B(E_r) = 0$ for each $r \in \{1, 2, 3\}$. Let $W_r \subseteq B$ be the subsets given by Lemma~\ref{lem:L0}(ii). Every $v \in B$ activates at least two of the three outer clashes at $x^{(v)}$, and hence belongs to at least two of $W_1, W_2, W_3$. Summing gives
+\[
+2h \le \sum_{v \in B} \bigl|\{r : v \in W_r\}\bigr| = |W_1| + |W_2| + |W_3| \le \sum_{r=1}^3 \bigl(\cA_B(E_r) + 1\bigr) \le \cA_B(t) + 3 = 2h.
+\]
+Equality holds throughout. Consequently $|W_r| = \cA_B(E_r) + 1$ for each $r \in \{1, 2, 3\}$ (providing sign maps $\tau_r \colon W_r \to \{0, 1\}$), and every $v \in B$ belongs to exactly two of $W_1, W_2, W_3$. Setting $S_{r,r'} := W_r \cap W_{r'}$ for $1 \le r < r' \le 3$, the set $B$ partitions as $B = S_{1,2} \sqcup S_{2,3} \sqcup S_{1,3}$, with $W_1 = S_{1,2} \sqcup S_{1,3}$, $W_2 = S_{1,2} \sqcup S_{2,3}$, and $W_1 \cup W_2 = B$. Since $|S_{1,2}| + |S_{2,3}| + |S_{1,3}| = h \le 5$, relabeling the three outer clashes lets us assume $|S_{1,2}| \le 1$. Because $b \ge 2$, we have $|A_g| = 2b \ge 4$.
+\begin{itemize}
+\item If $S_{1,2} = \emptyset$, choose $c' \in A_g \setminus \{c_1\}$ and $c'' \in A_g \setminus \{c_2\}$. Define $z \in R_k^n$ by $z|_C = x^*|_C$, $z_v := P^{\tau_1(v)} c'$ for $v \in W_1$, and $z_v := P^{\tau_2(v)} c''$ for $v \in W_2$.
+\item If $S_{1,2} = \{v_0\}$, put $\Delta := \tau_1(v_0) \oplus \tau_2(v_0)$, choose $c' \in A_g \setminus \{c_1, P^\Delta c_2\}$ (at least $4 - 2 = 2$ choices exist), and put $c'' := P^\Delta c' \in A_g \setminus \{c_2\}$. Define $z \in R_k^n$ by $z|_C = x^*|_C$, $z_v := P^{\tau_1(v)} c'$ for $v \in W_1$, and $z_v := P^{\tau_2(v)} c''$ for $v \in W_2$. The two definitions coincide at $v_0$ because $P^{\tau_2(v_0)} c'' = P^{\tau_2(v_0) \oplus \Delta} c' = P^{\tau_1(v_0)} c'$.
+\end{itemize}
+In either case $z|_B \in A_g^h$ (so $z|_B \ne e^h$), while Lemma~\ref{lem:L0}(ii) yields $E_1(z) = c' \notin \{\bot, \top, c_1\}$ and $E_2(z) = c'' \notin \{\bot, \top, c_2\}$. Both clashes $1$ and $2$ are inactive at $z$, contradicting \mbox{$2 \le \act(t, z) \le 1$}.
+\end{proof}
+
+The threshold $h \le 5$ in Lemma~\ref{lem:L4} is exact, as Theorem~\ref{thm:T4} constructs a $45$-leaf guard at $b = 3$, $h = 6$, $m = 3$ with $B_B(t) = 15 = 2 \cdot 6 + 3$.
+
+\begin{lemma}[Signed-multigraph component bound]\label{lem:L5}
+For all $b \ge 2$, $h \ge 1$, and every $P$-normalized exact guard $t$ for $g$,
+\begin{equation}\label{eq:signed-graph}
+\lcnt(t) \ge 4b^2 + 2(m - b) + h + 1 = 4b^2 + 2(n - b) - (h - 1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recursively assign to every subterm occurrence $u$ of $t$ satisfying $u(x^*) = e$ a representative vertex $\rep(u) \in B$ and a sign $\sgn(u) \in \{0, 1\}$, while constructing a signed multigraph $G_B$ on vertex set $B$ (allowing self-loops and parallel edges).
+\begin{itemize}
+\item If $u = P^\sigma x_v$ is a literal ($v \in B$), set $\rep(u) := v$ and $\sgn(u) := \sigma$.
+\item If $u = s_1 \vee s_2$ with $s_1(x^*) = e$ and $s_2(x^*) = \bot$, or $u = s_1 \wedge s_2$ with $s_1(x^*) = e$ and $s_2(x^*) = \top$ (or symmetrically), set $(\rep(u), \sgn(u)) := (\rep(s_1), \sgn(s_1))$.
+\item If $u = s_1 \circ s_2$ with $s_1(x^*) = s_2(x^*) = e$, add an edge connecting $\rep(s_1)$ and $\rep(s_2)$ with label $\sgn(s_1) \oplus \sgn(s_2)$ to $G_B$, and set $(\rep(u), \sgn(u)) := (\rep(s_1), \sgn(s_1))$.
+\end{itemize}
+Because one edge is added for each $\cA_B$-node of $t$, we have $|E(G_B)| = \cA_B(t)$.
+
+Fix a connected component $K \subseteq B$ of $G_B$, a sign map $\tau \colon K \to \{0, 1\}$, a block index $i \in \{1, \dots, b\}$, and an atom $c \in \{a_i, \bar{a}_i\}$. Define $z \in R_k^n$ by $z_v := P^{\tau(v)} c$ for $v \in K$ and $z_v := x^*_v$ for $v \in [n] \setminus K$. For every subterm occurrence $u$ of $t$, define its predicted value
+\[
+\val(u) := \begin{cases}
+P^{\tau(\rep(u)) \oplus \sgn(u)} c & \text{if } u(x^*) = e \text{ and } \rep(u) \in K, \\
+u(x^*) & \text{otherwise.}
+\end{cases}
+\]
+Call an edge of $K$ (coming from an $\cA_B$-node $s_1 \circ s_2$ with $v_r := \rep(s_r) \in K$ and $\sigma_r := \sgn(s_r)$) \emph{frustrated} by $\tau$ if $\tau(v_1) \oplus \tau(v_2) \ne \sigma_1 \oplus \sigma_2$, and write $\frust(K, \tau)$ for the count of such edges. Call an $\cE_i$-node $s_1 \circ s_2$ (with $s_1(x^*) = e$ and $s_2(x^*) \in \{a_i, \bar{a}_i\}$, up to symmetry) \emph{matched} for $(K, \tau, i, c)$ if $\rep(s_1) \in K$ and $\val(s_1) = s_2(x^*)$, and write $\match(K, \tau, i, c)$ for the count of such nodes.
+
+We claim that $d_H(\val(u), u(z))$ is at most the number of frustrated edges and matched $\cE_i$-nodes occurring inside $u$. At a literal leaf $P^\sigma x_v$, if $v \in K$ then $u(z) = P^{\sigma \oplus \tau(v)} c = \val(u)$, and if $v \notin K$ then $u(z) = u(x^*) = \val(u)$. For $u = s_1 \circ s_2$, Lemma~\ref{lem:hasse} reduces the claim to checking $\Delta_u := d_H(\val(s_1 \circ s_2), \val(s_1) \circ \val(s_2))$ across all value pairs.
+\begin{itemize}
+\item If $s_1(x^*) = s_2(x^*) = e$, then $\rep(s_1)$ and $\rep(s_2)$ are joined by an edge of $G_B$, so either both lie in $K$ or neither lies in $K$. If neither lies in $K$, all three predicted values equal $e$ and $\Delta_u = 0$. If both lie in $K$, then $\val(s_1) = \val(s_2)$ holds if and only if $\tau(v_1) \oplus \tau(v_2) = \sigma_1 \oplus \sigma_2$. When this holds (including a self-loop labeled $0$), $\val(s_1) \circ \val(s_2) = \val(s_1) = \val(u)$ and $\Delta_u = 0$. When the edge is frustrated (including a self-loop labeled $1$), $\val(s_1) = P\val(s_2)$, so $\val(s_1) \circ \val(s_2) \in \{\bot, \top\}$ while $\val(u) \in \{a_i, \bar{a}_i\}$, giving $\Delta_u = 1$.
+\item If $s_1(x^*) = e$ with $\rep(s_1) \in K$ and $s_2(x^*) \in \{a_j, \bar{a}_j\}$, then $\val(u) = u(x^*) \in \{\bot, \top\}$ while $\val(s_1) \in \{a_i, \bar{a}_i\}$. If $j \ne i$ or $\val(s_1) \ne s_2(x^*)$, then $\val(s_1)$ and $s_2(x^*)$ are distinct carrier atoms, so $\val(s_1) \circ s_2(x^*) = u(x^*) = \val(u)$ and $\Delta_u = 0$. If $j = i$ and $\val(s_1) = s_2(x^*)$ (a matched $\cE_i$-node), then $\val(s_1) \circ s_2(x^*) = s_2(x^*) \in R_k$, giving $\Delta_u = 1$.
+\item On every remaining binary node (including nodes with a child in $\{\bot, \top\}$ or with $s_1(x^*) = e$, $\rep(s_1) \notin K$), direct inspection yields $\val(u) = \val(s_1) \circ \val(s_2)$, so $\Delta_u = 0$.
+\end{itemize}
+
+Applying the claim to $u = t$, since $K \ne \emptyset$ and $z|_C = x^*|_C$, we have $t(z) = \bot$ while $\val(t) = \top$, giving $2 \le \frust(K, \tau) + \match(K, \tau, i, c)$. For fixed $K$ and $\tau$, every $\cE_i$-node whose $e$-child has representative in $K$ matches exactly one of the two atoms $c \in \{a_i, \bar{a}_i\}$. Letting $\cE_i^{(K)}(t)$ count such $\cE_i$-nodes and summing over $c \in \{a_i, \bar{a}_i\}$ yields
+\begin{equation}\label{eq:comp-frust}
+4 \le 2\,\frust(K, \tau) + \cE_i^{(K)}(t).
+\end{equation}
+If $K$ is a tree ($|E(K)| = |V(K)| - 1$), propagating $\tau$ from an arbitrary root along the edges of $K$ yields $\frust(K, \tau) = 0$, so~\eqref{eq:comp-frust} gives $\cE_i^{(K)}(t) \ge 4$ for every $i \in \{1, \dots, b\}$. If $K$ is unicyclic ($|E(K)| = |V(K)|$, including a single self-loop or a pair of parallel edges), deleting one cycle edge leaves a spanning tree, so choosing $\tau$ to satisfy all tree edges gives $\frust(K, \tau) \le 1$ and $\cE_i^{(K)}(t) \ge 2$ for every $i \in \{1, \dots, b\}$.
+
+Let $c_{\mathrm{tr}}$, $c_{\mathrm{uni}}$, and $c_{\mathrm{oth}}$ be the numbers of tree components, unicyclic components, and components with $|E(K)| \ge |V(K)| + 1$ in $G_B$, respectively. Since $\sum_K |V(K)| = h$ and the sets of $\cE_i$-nodes are partitioned by the component of their $e$-child's representative, we analyze $\Sigma(t) := \cA_B(t) + 2\cE_B(t) - 2p(t)$ in Corollary~\ref{cor:L1p}(iii), using $b \ge 2$.
+\begin{itemize}
+\item If $c_{\mathrm{tr}} \ge 1$, then $\cA_B(t) \ge h - c_{\mathrm{tr}}$ and $\cE_i(t) \ge 4c_{\mathrm{tr}} \ge 4$ for all $i$, so $p(t) = b$ and $\cE_B(t) \ge 4bc_{\mathrm{tr}}$. Hence
+\[
+\Sigma(t) \ge (h - c_{\mathrm{tr}}) + 8bc_{\mathrm{tr}} - 2b = h + (8b - 1)c_{\mathrm{tr}} - 2b \ge h + 6b - 1 \ge h + 11 > h + 1.
+\]
+\item If $c_{\mathrm{tr}} = 0$ and $c_{\mathrm{uni}} \ge 1$, then $\cA_B(t) \ge h$ and $\cE_i(t) \ge 2c_{\mathrm{uni}} \ge 2$ for all $i$, so $p(t) = b$ and $\cE_B(t) \ge 2bc_{\mathrm{uni}}$. Hence
+\[
+\Sigma(t) \ge h + 4bc_{\mathrm{uni}} - 2b \ge h + 2b \ge h + 4 > h + 1.
+\]
+\item If $c_{\mathrm{tr}} = c_{\mathrm{uni}} = 0$, then $h \ge 1$ forces $c_{\mathrm{oth}} \ge 1$, so $\cA_B(t) \ge h + c_{\mathrm{oth}} \ge h + 1$. Because $\cE_B(t) \ge p(t)$, we get $\Sigma(t) \ge \cA_B(t) \ge h + 1$.
+\end{itemize}
+Substituting $\Sigma(t) \ge h + 1$ into~\eqref{eq:reduced-budget} and using $n = m + h$ gives~\eqref{eq:signed-graph}.
+\end{proof}
+
+\subsection{Target Pruning and Neutral-Row Deletion}\label{subsec:pruning}
+
+To close the remaining neutral-block gap whenever $h \ge b$ (and simultaneously treat terms containing the nullary constant $e$ in Section~\ref{sec:secondary}), we allow an optional nullary symbol $e$ evaluating to the fixed atom $e$ and fixed by $P$. Call a term built from variable literals ($x_v, Px_v$, $v \in [n]$), optional constant leaves $e$, and binary operations $\wedge, \vee$ a \emph{$P$-normalized $e$-term}, writing $\lcnt_{\mathrm{tot}}$ for its total leaf count (counting each $e$-leaf as $1$) and $\lcnt_{\mathrm{var}}$ for its variable-leaf count (counting each $e$-leaf as $0$). Treating each constant $e$ as a leaf evaluating to $e$, the counters $\cA_B, \cA_i, d_i^{\mathrm{int}}, \cE_i, d_{i,j}^\pm$, Proposition~\ref{prop:leaf-accounting} (for $\lcnt_{\mathrm{tot}}$), Proposition~\ref{prop:cross-class}, Lemma~\ref{lem:L1}, and Corollary~\ref{cor:L1p} (for $\lcnt_{\mathrm{tot}}$) all hold verbatim, because $e$ is fixed by $P$ and $\varphi$ and has empty $K_i$ and constant value $e$ on $x^{(-i)}$. Every ordinary $P$-normalized term in $\Clone(n)$ is the special case with zero $e$-leaves.
+
+\begin{lemma}[Target pruning]\label{lem:C1}
+Given a $P$-normalized $e$-term $t$, define $\mathrm{prune}(t)$ recursively by keeping every leaf unchanged, setting $\mathrm{prune}(u \wedge v) := \mathrm{prune}(u) \wedge \mathrm{prune}(v)$, and at a join $s = u \vee v$ setting
+\[
+\mathrm{prune}(u \vee v) := \begin{cases}
+\mathrm{prune}(u) & \text{if } u(x^*) = u(x^*) \vee v(x^*), \\
+\mathrm{prune}(v) & \text{if } u(x^*) \ne u(x^*) \vee v(x^*) = v(x^*), \\
+\mathrm{prune}(u) \vee \mathrm{prune}(v) & \text{otherwise.}
+\end{cases}
+\]
+Setting $t' := \mathrm{prune}(t)$, we have $\lcnt_{\mathrm{tot}}(t') \le \lcnt_{\mathrm{tot}}(t)$, $\lcnt_{\mathrm{var}}(t') \le \lcnt_{\mathrm{var}}(t)$, $t'(x^*) = t(x^*)$, and $t'(z) \le t(z)$ for every $z \in M_k^n$. Moreover, if $t(x^*) = \top$, then every join occurring in $t'$ takes two distinct values in $R_g$ at $x^*$, and no subterm of $t'$ evaluates to $\bot$ at $x^*$.
+\end{lemma}
+
+\begin{proof}
+Structural induction using $u \le u \vee v$, $v \le u \vee v$, and monotonicity of $\wedge$ and $\vee$ yields the leaf inequalities, $t'(x^*) = t(x^*)$, and $t'(z) \le t(z)$. A join retains both children only when neither child attains $u(x^*) \vee v(x^*)$ on its own. In the flat lattice $M_k$, this excludes children in $\{\bot, \top\}$ and equal children, so the two children must evaluate at $x^*$ to distinct elements of $R_g$ (and in particular the join evaluates to $\top$). When $t'(x^*) = \top$, top-down induction shows that no subterm evaluates to $\bot$ at $x^*$, since a meet of value $\ne \bot$ has neither child equal to $\bot$, and every surviving join has both children in $R_g$.
+\end{proof}
+
+Assume henceforth that $t$ is a $P$-normalized $e$-term satisfying $t(x^*) = \top$ and $t(z) = \bot$ on every non-target, non-disjoint-support word $z \in R_k^n$, and set $t' := \mathrm{prune}(t)$. By Lemma~\ref{lem:C1}, $t'(x^*) = \top$ and $t'(z) = \bot$ on every such word $z$. In particular, Propositions~\ref{prop:cross-class} and Corollary~\ref{cor:L1p} apply directly to $t'$, as their proofs evaluate only at $x^*$ and at required $\bot$-words. Because $t'$ contains no $\bot$-subterms and no equal-atom joins at $x^*$, every $\cA_B$-node of $t'$ is a meet $u \wedge v$ with $u(x^*) = v(x^*) = e$, and every $\cE_B$-node of $t'$ is a join $u \vee v$ with $\{u(x^*), v(x^*)\} = \{e, c\}$ for some $c \in A_g$. Call such joins \emph{neutral joins}, and write $q := \cE_B(t')$ and $p := |\{i \in \{1, \dots, b\} : \cE_i(t') \ge 1\}| \le \min(b, q)$.
+
+\begin{lemma}[Neutral rows]\label{lem:C2}
+Call a leaf of $t'$ a \emph{neutral leaf} if it is a literal $P^\sigma x_v$ ($v \in B$) or a constant $e$. For each subterm $u$ of $t'$ with $u(x^*) = e$, define its multiset (list) $R(u)$ of direct neutral leaves recursively by setting $R(u) := [u]$ for a neutral leaf, $R(u_1 \wedge u_2) := R(u_1) \cup R(u_2)$ when $u_1(x^*) = u_2(x^*) = e$, and $R(u_1 \wedge u_2) := R(u_1)$ when $u_1(x^*) = e$ and $u_2(x^*) = \top$ (and symmetrically). For each neutral join $r \in \{1, \dots, q\}$ with $e$-valued child $u_r$, call $R_r := R(u_r)$ its \emph{row} and $\ell_r := |R_r| \ge 1$ its \emph{length}. Then every neutral leaf occurrence in $t'$ belongs to exactly one row $R_r$. Letting $s := \sum_{r=1}^q \ell_r$, letting $s_{\mathrm{var}}$ be the total count of $B$-variable leaves across all rows, and setting $A := \cA_B(t')$, we have $s \ge s_{\mathrm{var}}$ and
+\begin{equation}\label{eq:row-accounting}
+A = \sum_{r=1}^q (\ell_r - 1), \qquad s = A + q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because every surviving join in $t'$ evaluates to $\top$ at $x^*$ and no subterm evaluates to $\bot$, any subterm $u$ with $u(x^*) = e$ is either a neutral leaf or a meet of children with target values $(e, e)$, $(e, \top)$, or $(\top, e)$, so $R(u)$ is well-defined and nonempty. Induction on $u$ shows that the number of $\cA_B$-nodes lying on $e$-valued paths inside $u$ (without crossing into any $\top$-valued child) equals $|R(u)| - 1$. Now take any occurrence of a neutral leaf or an $\cA_B$-node in $t'$, and walk upward toward the root $t'$ (where $t'(x^*) = \top \ne e$). Let $J$ be the first ancestor satisfying $J(x^*) \ne e$. Every node strictly between the chosen occurrence and $J$ is $e$-valued. Since $J$ has an $e$-valued child and $J(x^*) \notin \{e, \bot\}$, $J$ must be a surviving join with its other child in $A_g$, hence a unique neutral join $r$. Summing $|R_r|$ and $|R_r| - 1$ over all $q$ neutral joins partitions all neutral leaves and all $\cA_B$-nodes of $t'$, giving~\eqref{eq:row-accounting}.
+\end{proof}
+
+\begin{lemma}[Defective-row inequality]\label{lem:C3}
+For each subterm $u$ of $t'$ with $u(x^*) = e$ and each $z \in R_k^n$, define $\mathrm{core}(u, z) := \bigwedge_{\lambda \in R(u)} \lambda(z) \in R_k \cup \{\bot\}$. For a word $z \in R_k^n$ with $z|_C = x^*|_C$, call a neutral join $r \in \{1, \dots, q\}$ (with $e$-child $u_r$ and non-fixed partner target atom $c_r \in A_g$) \emph{defective at $z$} if $\mathrm{core}(u_r, z) \in \{\bot, c_r\}$ (equivalently, the leaves of $R_r$ fail to share a common value in $R_k \setminus \{c_r\}$ at $z$). Then
+\begin{equation}\label{eq:defective-rows}
+d_H\bigl(\top, t'(z)\bigr) \le \bigl|\{r \in \{1, \dots, q\} : r \text{ is defective at } z\}\bigr|.
+\end{equation}
+In particular, whenever $h \ge 1$, every $z \in R_k^n$ with $z|_C = x^*|_C$ and $z|_B \ne e^h$ makes at least two rows defective, every variable $v \in B$ appears in at least two distinct rows, $q \ge 2$, and $s \ge s_{\mathrm{var}} \ge 2h$.
+\end{lemma}
+
+\begin{proof}
+For each subterm $w$ of $t'$, let $\mathrm{def}(w, z)$ count the defective neutral joins occurring in $w$ (including $w$ itself). We prove by structural induction on $w$ that $d_H(\mathrm{core}(w, z), w(z)) \le \mathrm{def}(w, z)$ when $w(x^*) = e$, and $d_H(w(x^*), w(z)) \le \mathrm{def}(w, z)$ when $w(x^*) \in A_g \cup \{\top\}$.
+
+For a neutral leaf, $\mathrm{core}(w, z) = w(z)$, giving $0 \le 0$. For a $C$-literal, $w(z) = w(x^*)$, giving $0 \le 0$. Suppose $w = w_1 \wedge w_2$. If $w_1(x^*) = w_2(x^*) = e$, then $\mathrm{core}(w, z) = \mathrm{core}(w_1, z) \wedge \mathrm{core}(w_2, z)$, and Lemma~\ref{lem:hasse} gives the bound. If $w_1(x^*) = e$ and $w_2(x^*) = \top$, then $\mathrm{core}(w, z) = \mathrm{core}(w_1, z) \wedge \top$, and Lemma~\ref{lem:hasse} applies again (and symmetrically for $(\top, e)$). If $w_1(x^*), w_2(x^*) \in A_g \cup \{\top\}$, then $w(x^*) = w_1(x^*) \wedge w_2(x^*)$ and Lemma~\ref{lem:hasse} applies.
+
+Suppose $w = w_1 \vee w_2$. If $w_1(x^*)$ and $w_2(x^*)$ are distinct elements of $A_g$, then $w(x^*) = \top = w_1(x^*) \vee w_2(x^*)$ and Lemma~\ref{lem:hasse} applies. Finally, if $w$ is a neutral join $r$ with $w_1(x^*) = e$ and $w_2(x^*) = c_r \in A_g$ (up to symmetry), write $\gamma := \mathrm{core}(w_1, z) \in R_k \cup \{\bot\}$. By the triangle inequality and subadditivity (Lemma~\ref{lem:hasse}),
+\[
+d_H\bigl(\top, w_1(z) \vee w_2(z)\bigr) \le d_H(\top, \gamma \vee c_r) + d_H\bigl(\gamma, w_1(z)\bigr) + d_H\bigl(c_r, w_2(z)\bigr).
+\]
+If $\gamma \in R_k \setminus \{c_r\}$, then $\gamma \vee c_r = \top$ and $d_H(\top, \gamma \vee c_r) = 0$. If $\gamma \in \{\bot, c_r\}$ ($r$ is defective), then $\gamma \vee c_r = c_r$ and $d_H(\top, \gamma \vee c_r) = 1$. Combining with the induction hypotheses for $w_1$ and $w_2$ yields $\mathrm{def}(w, z)$.
+
+Setting $w = t'$ gives~\eqref{eq:defective-rows}. If $z|_C = x^*|_C$ and $z|_B \ne e^h$, then $t'(z) = \bot$, forcing at least $d_H(\top, \bot) = 2$ defective rows (hence $q \ge 2$). At $z = x^{(v)}$ ($v \in B$), any row containing no literal of $v$ has core $e \in R_k \setminus \{c_r\}$ and is non-defective, so $v$ occurs in at least two distinct rows. Summing over all $v \in B$ yields $s_{\mathrm{var}} \ge 2h$.
+\end{proof}
+
+\begin{lemma}[Single-row deletion]\label{lem:C4}
+Assume $b \ge 2$ and $h \ge 1$. If $q = p$ (so all $q$ neutral joins have pairwise distinct partner blocks in $\{1, \dots, b\}$), then every row $r_0 \in \{1, \dots, q\}$ satisfies
+\begin{equation}\label{eq:row-deletion}
+A - (\ell_{r_0} - 1) \ge h.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Construct a signed multigraph $G$ on vertex set $B \sqcup \{\star\}$, where $\star$ is an auxiliary pinned vertex representing the constant $e$. Associate each literal $P^\sigma x_v$ ($v \in B$) with vertex $v$ and sign $\sigma$, and each constant leaf $e$ with vertex $\star$ and sign $0$. For each row $r \in \{1, \dots, q\} \setminus \{r_0\}$ with leaves $(\lambda_{r,1}, \dots, \lambda_{r,\ell_r})$ carrying vertex-sign pairs $(v_{r,j}, \sigma_{r,j})$, add the $\ell_r - 1$ edges $\{v_{r,1}, v_{r,j}\}$ labeled $\sigma_{r,1} \oplus \sigma_{r,j}$ for $j = 2, \dots, \ell_r$. By~\eqref{eq:row-accounting}, $|E(G)| = A - (\ell_{r_0} - 1)$.
+
+Suppose for contradiction that $|E(G)| < h$. Let $K_\star$ be the connected component of $G$ containing $\star$. Because $K_\star$ is connected, $|E(K_\star)| \ge |V(K_\star)| - 1 = |V(K_\star) \cap B|$. Every remaining component $K \subseteq B$ satisfies $|E(K)| \ge |K| - 1$, with equality only when $K$ is a tree. Since $\sum_{K \ne K_\star} |K| + |V(K_\star) \cap B| = h > |E(G)|$, there exists a nonempty tree component $K \subseteq B$ not containing $\star$. Propagating signs from an arbitrary root of $K$ yields a map $\tau \colon K \to \{0, 1\}$ such that $\tau(v) \oplus \tau(w) = \mathrm{label}(e')$ for every edge $e' = \{v, w\}$ in $K$.
+
+Fix block $1$ (with atom pair $\{a_1, \bar{a}_1\}$). Because $q = p$, at most one row $r \ne r_0$ has partner atom $c_r \in \{a_1, \bar{a}_1\}$. If such a row $r_1$ exists and has $v_{r_1, 1} \in K$, set $c := P^{\tau(v_{r_1, 1}) \oplus \sigma_{r_1, 1}} (Pc_{r_1}) \in \{a_1, \bar{a}_1\}$. Otherwise set $c := a_1$. Define $z \in R_k^n$ by $z_v := P^{\tau(v)} c$ for $v \in K$, $z_v := e$ for $v \in B \setminus K$, and $z|_C := x^*|_C$.
+
+Consider any row $r \ne r_0$. All vertices $\{v_{r,j} : 1 \le j \le \ell_r\}$ lie in a single connected component of $G$. If this component differs from $K$ (including $K_\star$), every leaf in $R_r$ evaluates to $e$ at $z$, so $\mathrm{core}(u_r, z) = e \in R_k \setminus \{c_r\}$. If this component equals $K$, then $R_r$ contains no constant $e$, and every edge of $R_r$ satisfies $\tau(v_{r,j}) \oplus \sigma_{r,j} = \tau(v_{r,1}) \oplus \sigma_{r,1}$, so all leaves of $R_r$ share the value $d_r := P^{\tau(v_{r,1}) \oplus \sigma_{r,1}} c \in \{a_1, \bar{a}_1\}$. If $c_r \in \{a_1, \bar{a}_1\}$, then $r = r_1$ and $d_r = Pc_{r_1} \ne c_r$. If $c_r \notin \{a_1, \bar{a}_1\}$, then $d_r \ne c_r$ automatically. Hence no row $r \ne r_0$ is defective at $z$, leaving at most $r_0$ defective. Since $K \ne \emptyset$, we have $z|_B \ne e^h$, contradicting Lemma~\ref{lem:C3}.
+\end{proof}
+
+\begin{lemma}[Improved neutral-row budget]\label{lem:C5}
+Assume $b \ge 2$ and $h \ge 1$. For every $P$-normalized $e$-term $t$ computing an exact guard for $g$ on $R_k^n$,
+\begin{equation}\label{eq:improved-budget}
+\lcnt_{\mathrm{tot}}(t) \ge 4b^2 + 2(m - b) + \begin{cases}
+h + 1 & \text{if } h < b, \\
+h + 2 & \text{if } h \ge b.
+\end{cases}
+\end{equation}
+In particular, for every constant-free exact guard with $b = 3$ and $h = 3$, $\Lmin(k, g) \ge 36 + 2(m - 3) + 5 = 2n + 29$.
+\end{lemma}
+
+\begin{proof}
+Set $t' := \mathrm{prune}(t)$. Applying Corollary~\ref{cor:L1p}(iii) to $t'$ yields $\lcnt_{\mathrm{tot}}(t) \ge \lcnt_{\mathrm{tot}}(t') \ge 4b^2 + 2(m - b) + A + 2(q - p)$.
+
+If $A < h$, build the signed multigraph $G_{\mathrm{all}}$ on $B \sqcup \{\star\}$ from all $q$ rows as in Lemma~\ref{lem:C4}, so $|E(G_{\mathrm{all}})| = A$. Letting $c_{\mathrm{tr}}$ denote the number of unpinned tree components $K \subseteq B$, we obtain $A \ge h - c_{\mathrm{tr}}$ and hence $c_{\mathrm{tr}} \ge h - A \ge 1$. For each unpinned tree component $K$, pick a consistent sign map $\tau_K \colon K \to \{0, 1\}$. For each of the $2b$ atoms $c \in A_g$, setting $z_v := P^{\tau_K(v)} c$ on $K$, $z_v := e$ on $B \setminus K$, and $z|_C := x^*|_C$ makes every row outside $K$ evaluate to $e$ (non-defective) and every row $r$ inside $K$ evaluate to $P^{\tau_K(v_{r,1}) \oplus \sigma_{r,1}} c$, which is defective for exactly one choice of $c \in A_g$. By Lemma~\ref{lem:C3}, each choice of $c \in A_g$ produces at least $2$ defective rows in $K$, so $K$ contains at least $4b$ rows. Summing over all $c_{\mathrm{tr}}$ unpinned tree components gives $q \ge 4bc_{\mathrm{tr}}$, and thus
+\[
+A + 2(q - p) \ge (h - c_{\mathrm{tr}}) + 8bc_{\mathrm{tr}} - 2b \ge h + 6b - 1 \ge h + 11 > h + 2.
+\]
+
+If $A \ge h$ and $q > p$, then $q - p \ge 1$ directly yields $A + 2(q - p) \ge h + 2$.
+
+Finally, suppose $A \ge h$ and $q = p$. Because $h \ge 1$ implies $A \ge 1$, at least one row $r_0$ has length $\ell_{r_0} \ge 2$. Lemma~\ref{lem:C4} gives $A \ge h + (\ell_{r_0} - 1) \ge h + 1$. If $A = h + 1$, then~\eqref{eq:row-deletion} forces $\ell_r - 1 \le 1$ for every $r \in \{1, \dots, q\}$, so
+\[
+h + 1 = A = \sum_{r=1}^q (\ell_r - 1) \le q = p \le b,
+\]
+contradicting $h \ge b$. Thus $A \ge h + 2$ whenever $h \ge b$, proving~\eqref{eq:improved-budget}. At $b = h = 3$, substituting $n = m + 3$ gives $36 + 2(n - 6) + 5 = 2n + 29$.
+\end{proof}

@@ -1,0 +1,285 @@
+\section{Complete Raw-Leaf Classification}\label{sec:complete}
+
+Write $\Lstar(b, n) := 4b^2 + 2(n - b)$ for $b \ge 2$. Relaxing condition~(P1) of Definition~\ref{def:admissible-E} to a pure two-bottom requirement determines $\Lmin(k, g)$ for every cell $g \in \Cell(k, n)$ without exception, alongside the exact cost of~(P1) itself and full ambient-rank independence.
+
+\subsection{Two Occupied Blocks with Large Neutral Block}\label{subsec:b2-large-h}
+
+\begin{definition}[Weak selector behavior and weak admissibility]\label{def:weak-E}
+Fix integers $q \ge 3$ and $h \ge 1$, and a neutral block $B \subseteq [n]$ of size $h$. A tuple $(E_0, \dots, E_{q-1})$ of terms in $\Clone(n)$ has \emph{weak $q$-selector behavior} on $B$ if, for every $k \ge 1$ and every $z \in R_k^n$, it satisfies~(P0) ($z|_B = e^h \implies E_r(z) = e$ for all $r$) together with
+\begin{enumerate}[leftmargin=2.8em]
+\item[\textup{(W)}] if $z|_B \ne e^h$, then $\bigl|\{r \in \{0, \dots, q - 1\} : E_r(z) = \bot\}\bigr| \ge 2$.
+\end{enumerate}
+The tuple is \emph{weakly $q$-admissible} if it satisfies~(P0) and~(W) and each $E_r$ is syntactically a nonempty conjunction of $B$-literals ($x_v$ or $Px_v$, $v \in B$).
+\end{definition}
+
+Condition~(W) omits any cap on how many of the remaining $q - 2$ entries may evaluate into $\Anf$. Notice also the \emph{variable-extension property}: if $(E_0, \dots, E_{q-1})$ is a weakly $q$-admissible family on $B$ and $x_w$ is a fresh neutral variable ($w \notin B$), then appending $x_w$ to two distinct conjunctions $E_r$ and $E_s$ produces a weakly $q$-admissible family on $B \sqcup \{w\}$ of length $s_E + 2$. Indeed, if $z|_B \ne e^h$, at least two entries already equal $\bot$ and remain $\bot$ after conjoining $x_w$. If $z|_B = e^h$ and $z_w \in \Anf$, then both $E_r$ and $E_s$ evaluate to $e \wedge z_w = \bot$.
+
+\begin{theorem}[Exact complexity for $b = 2$ and $h \ge 6$]\label{thm:B}
+For every $k \ge 2$, every $h \ge 6$, and every cell $g \in \Cell(k, n)$ with $b = 2$ occupied orbit blocks of arbitrary sizes $c_1, c_2 \ge 1$ ($m = c_1 + c_2$, $n = h + m$),
+\begin{equation}\label{eq:thm-B}
+\Lmin(k, g) = 2n + 11.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The lower bound $\Lmin(k, g) \ge 2n + 11$ is Theorem~\ref{thm:T3}(i). For the upper bound, let $X := \bigwedge_{j \in C_1} y_j$ ($c_1$ leaves) and $Y := \bigwedge_{j \in C_2} y_j$ ($c_2$ leaves) be the sign-normalized block conjunctions, with single representative literals $x := y_{r_1}$ and $y := y_{r_2}$. Labeling the first six coordinates of $B$ by $0, \dots, 5$, take the weakly $3$-admissible family from Theorem~\ref{thm:T4}(ii)(e) (every strictly $3$-admissible family satisfies~(W)), given at $h = 6$ by
+\[
+E_0 = x_0 \wedge x_1 \wedge x_2 \wedge x_3, \qquad E_1 = Px_0 \wedge x_1 \wedge x_4 \wedge x_5, \qquad E_2 = Px_2 \wedge x_3 \wedge Px_4 \wedge x_5,
+\]
+and for $h > 6$ append each remaining variable $x_v$ ($v \ge 6$) to both $E_0$ and $E_1$. Thus $(E_0, E_1, E_2)$ satisfies~(P0) and~(W) with total leaf count $\sum_{r=0}^2 \lcnt(E_r) = 2h$. Placing the two $x$-selectors on opposite arms of the $Y$-join, define
+\begin{align}
+F_X &:= X \vee \bigl(PX \wedge (y \vee E_2)\bigr), \nonumber \\
+F_Y &:= \bigl(Y \wedge (x \vee E_0)\bigr) \vee \bigl(PY \wedge (x \vee E_1)\bigr), \label{eq:gamma-b2} \\
+G &:= F_X \wedge F_Y \wedge D_X(x, y). \nonumber
+\end{align}
+
+The raw-leaf count of $G$ is
+\[
+\lcnt(G) = \bigl(2c_1 + 1 + \lcnt(E_2)\bigr) + \bigl(2c_2 + 2 + \lcnt(E_0) + \lcnt(E_1)\bigr) + 8 = 2m + 3 + 2h + 8 = 2n + 11.
+\]
+To verify exactness on $R_k^n$, fix $z \in R_k^n$ and suppress the argument $z$. If $C_1$ is inconsistent, then $X = PX = \bot$ and $F_X = \bot$. If $C_2$ is inconsistent, then $Y = PY = \bot$ and $F_Y = \bot$. Assume henceforth that $X = x \in R_k$ and $Y = y \in R_k$.
+\begin{itemize}
+\item If $x = y = e$ (disjoint support), then $e \vee E_r \in \{e, \top\}$ for every $r \in \{0, 1, 2\}$, so $F_X = e \vee e = e$, $F_Y = e \vee e = e$, and $D_X(e, e) = e$, yielding $G = e$.
+\item If $x, y \in \Anf$ lie in distinct pairs and $z|_B = e^h$ ($z \in g$), then $E_0 = E_1 = E_2 = e$, so every $y \vee E_2$ and $x \vee E_r$ equals $\top$, giving $F_X = x \vee Px = \top$, $F_Y = y \vee Py = \top$, and $D_X(x, y) = \top$, yielding $G = \top$.
+\item If $x, y \in \Anf$ lie in the same pair, then $D_X(x, y) = \bot$, yielding $G = \bot$.
+\item If $x = e$ and $y \in \Anf$, then $F_X = e \vee (e \wedge (y \vee E_2)) = e$. Either $z|_B = e^h$ (so $E_0 = E_1 = e$) or $z|_B \ne e^h$ (so by~(W) at least one of $E_0, E_1$ equals $\bot$). In either case at least one $r \in \{0, 1\}$ gives $e \vee E_r = e$, collapsing that arm of $F_Y$ to $y \wedge e = \bot$ or $Py \wedge e = \bot$. Since the other arm lies in $\{\bot, y, Py\}$, we get $F_Y \in \{\bot, y, Py\}$ and $F_X \wedge F_Y = \bot$.
+\item If $x \in \Anf$ and $y = e$, then $F_Y = (e \wedge (x \vee E_0)) \vee (e \wedge (x \vee E_1)) \le e$. If $E_2 \in \{e, \bot\}$, then $e \vee E_2 = e$ and $F_X = x \vee (Px \wedge e) = x$, giving $F_X \wedge F_Y \le x \wedge e = \bot$. Otherwise $E_2 \notin \{e, \bot\}$, so $z|_B \ne e^h$ by~(P0), and~(W) forces $E_0 = E_1 = \bot$. Then $x \vee E_0 = x \vee E_1 = x$, giving $F_Y = (e \wedge x) \vee (e \wedge x) = \bot$.
+\item If $x, y \in \Anf$ lie in distinct pairs and $z|_B \ne e^h$, apply~(W). If $E_2 = \bot$, then $y \vee E_2 = y$ and $F_X = x \vee (Px \wedge y) = x$. Moreover at least one of $E_0, E_1$ equals $\bot$, collapsing that arm of $F_Y$ to $y \wedge x = \bot$ or $Py \wedge x = \bot$, so $F_Y \in \{\bot, y, Py\}$ and $F_X \wedge F_Y = \bot$. If $E_2 \ne \bot$, then $E_0 = E_1 = \bot$, giving $F_Y = (y \wedge x) \vee (Py \wedge x) = \bot$.
+\end{itemize}
+Thus $G$ is an exact guard for $g$.
+\end{proof}
+
+At $(b, h, m) = (2, 6, 2)$ (the $8$-ary cell $(0^6, 1, 2)$), formula~\eqref{eq:gamma-b2} gives an explicit $27$-leaf exact guard, saving $1$ leaf relative to $\lcnt(\Gstar) = 28$ and $15$ leaves relative to $L_{\LR} = 42$.
+
+\subsection{Universal Embedding Under Weak Admissibility}\label{subsec:univ-emb}
+
+Given $g \in \Cell(k, n)$ with $k \ge b \ge 3$, an integer $q$ with $3 \le q \le b$, and a tuple $(E_0, \dots, E_{q-1}) \in \Clone(n)^q$ of total leaf count $s_E := \sum_{r=0}^{q-1} \lcnt(E_r)$, index the $b$ occupied blocks cyclically by $i \in \ZZ_b = \{0, \dots, b - 1\}$ with $Z_i := \bigwedge_{j \in C_i} y_j$, representatives $u_i := y_{r_i}$, and selectors $Q_i := E_i \vee u_i$ ($0 \le i < q$) and $Q_i := u_i \vee Pu_i$ ($q \le i < b$). Define the \emph{universal embedded guard} $\Guniv(b, q)$ as the conjunction of the following factors (retaining all untouched $D_X$ clauses):
+\begin{enumerate}
+\item for every $i \in \ZZ_b$, $F_i := Z_i \vee \bigl(PZ_i \wedge (u_{i+1} \vee u_{i+2})\bigr)$ and $H_i := u_{i+1} \vee \bigl(Pu_{i+2} \wedge Q_i\bigr)$, replacing the $b$ distance-$1$ clauses $u_{i+1} \vee u_{i+2}$ of type $(+,+)$ and the $b$ forward distance-$1$ clauses $u_{i+1} \vee Pu_{i+2}$ of type $(+,-)$.
+\item for every \emph{nonadjacent} unordered pair $\{p, r\} \subseteq \ZZ_b$ (meaning $p - r \not\equiv 0, \pm 1 \pmod b$), oriented canonically with $0 \le p < r < b$, the factor
+\begin{equation}\label{eq:Cpr-def}
+C_{p,r} := u_{p+1} \vee \bigl(Pu_{r+1} \wedge (u_p \vee u_r)\bigr),
+\end{equation}
+replacing the $(+,+)$ clause $u_p \vee u_r$ and the ordered $(+,-)$ clause $u_{p+1} \vee Pu_{r+1}$ (this set is empty at $b = 3$).
+\item all remaining untouched $D_X$ clauses (including all $\binom{b}{2}$ clauses of type $(-,-)$, all $b$ backward distance-$1$ clauses $u_{i+2} \vee Pu_{i+1}$, and the $\binom{b}{2} - b$ reverse nonadjacent $(+,-)$ clauses $u_{r+1} \vee Pu_{p+1}$).
+\end{enumerate}
+This uniform construction eliminates the $b = 4$ and even/odd $b \ge 5$ case splits of Section~\ref{subsec:embedded}.
+
+\begin{theorem}[Universal embedding under weak admissibility]\label{thm:D}
+For every $k \ge b \ge 3$, every $q$ with $3 \le q \le b$, every cell $g \in \Cell(k, n)$ with $m = n - h$, and every tuple $(E_0, \dots, E_{q-1}) \in \Clone(n)^q$ having weak $q$-selector behavior on $B$ (and in particular every weakly $q$-admissible family) of total leaf count $s_E$, the term $\Guniv(b, q)$ is an exact guard for $g$ with
+\begin{equation}\label{eq:thm-D}
+\lcnt\bigl(\Guniv(b, q)\bigr) = 4b^2 + 2(m - b) + s_E - q.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Clause disjointness and leaf count.} Because $b \ge 3$, the $b$ distance-$1$ pairs $\{i + 1, i + 2\}$ are pairwise distinct, as are the $b$ ordered pairs $(i + 1, i + 2)$. Every nonadjacent pair $\{p, r\}$ differs from every distance-$1$ pair, and the shift map $\{p, r\} \mapsto \{p + 1, r + 1\}$ is a bijection on nonadjacent pairs of $\ZZ_b$, so the ordered clauses $u_{p+1} \vee Pu_{r+1}$ are nonadjacent and pairwise distinct (if $p + 1 \equiv p' + 1$ and $r + 1 \equiv r' + 1 \pmod b$, then $p = p'$ and $r = r'$). Thus all replaced clauses are pairwise distinct. Moreover, for every nonadjacent pair $\{p, r\}$, the four indices $p, r, p + 1, r + 1$ are pairwise distinct in $\ZZ_b$. Each of the $c_{\mathrm{na}} := \binom{b}{2} - b$ factors $C_{p,r}$ has $4$ leaves, replacing two $2$-leaf $D_X$ clauses for zero net change. Counting untouched clauses, $F_i$, and $H_i$ exactly as in Theorem~\ref{thm:T4}(i) gives~\eqref{eq:thm-D}.
+
+\emph{Exactness on $R_k^n$.} Fix $z \in R_k^n$ and suppress the argument $z$. If some block $C_i$ is inconsistent, then $Z_i = \bot$ and $F_i = \bot$. Assume henceforth that $Z_i = u_i \in R_k$ for all $i \in \ZZ_b$, and set $S := \{i \in \ZZ_b : u_i \in \Anf\}$. The cases $S = \emptyset$ (every factor equals $e$ by absorption), $z \in g$ (every $E_r = e$ by~(P0), making every factor $\top$), and merged non-fixed pairs ($u_p = Pc$ with $u_r = c$ via the two ordered $(+,-)$ clauses and absorption, and $u_p = u_r = c$ via the untouched $(-,-)$ clause $Pu_p \vee Pu_r = Pc$ together with the factor $F_i$ or $C_{p,r}$ enclosing $u_p \vee u_r$, using pairwise distinctness of $p, r, p + 1, r + 1$) follow by the exact same argument as in Theorem~\ref{thm:T4}(i).
+
+Assume now that $\{u_i : i \in S\}$ lie in pairwise distinct pairs of $\Anf$. If $S = \ZZ_b$ and $z|_B \ne e^h$, then~(W) yields distinct $r, s \in \{0, \dots, q - 1\}$ with $E_r = E_s = \bot$. Then $Q_r = u_r$, and since $r + 2 \not\equiv r \pmod b$, we get $H_r = u_{r+1}$ and likewise $H_s = u_{s+1}$, so $H_r \wedge H_s = \bot$.
+
+Finally, suppose $1 \le |S| \le b - 1$. Every missing index $i \in \ZZ_b \setminus S$ supplies $F_i = e$, so it suffices to find a factor evaluating to some $u_j$ with $j \in S$.
+\begin{enumerate}
+\item If $\ZZ_b \setminus S$ contains two cyclically adjacent indices, pick $i \in S$ such that $i + 1, i + 2 \notin S$. Then $F_i = u_i \vee (Pu_i \wedge e) = u_i$.
+\item If $|\ZZ_b \setminus S| \ge 2$ and no two missing indices are cyclically adjacent, pick any two distinct $p, r \in \ZZ_b \setminus S$ with $0 \le p < r < b$. Then $\{p, r\}$ is nonadjacent and $p + 1, r + 1 \in S$, so $C_{p,r} = u_{p+1} \vee (Pu_{r+1} \wedge e) = u_{p+1}$.
+\item If $\ZZ_b \setminus S = \{i\}$ is a singleton, then every index $j \ne i$ lies in $S$. If $i \ge q$ or $E_i \in \{e, \bot\}$, then $Q_i = e$ and $H_i = u_{i+1} \vee (Pu_{i+2} \wedge e) = u_{i+1}$. Otherwise $i < q$ and $E_i \notin \{e, \bot\}$, so $z|_B \ne e^h$ by~(P0). Condition~(W) yields two distinct indices $r, s \in \{0, \dots, q - 1\}$ with $E_r = E_s = \bot$. Both differ from $i$, and at most one of $r + 1, s + 1$ equals $i$ modulo $b$. Choosing $r$ with $r + 1 \not\equiv i \pmod b$, we have $r, r + 1 \in S$ and $r + 2 \not\equiv r \pmod b$, so $Q_r = u_r$ and $Pu_{r+2} \wedge u_r = \bot$ (whether $r + 2 \equiv i$ or $r + 2 \in S$), giving $H_r = u_{r+1}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+As an immediate corollary, Theorem~\ref{thm:D} settles the all-negative complete-graph neutral family for $q \ge 4$ and $h \ge \binom{q}{2}$.
+
+\begin{corollary}[All-negative complete-graph family]\label{cor:kq}
+For $q \ge 4$ and $h \ge \binom{q}{2}$, assign one neutral variable $x_{r,r'}$ to each pair $0 \le r < r' < q$, define (omitting the empty outer index group when $r = 0$ or $r = q - 1$ before parenthesizing)
+\[
+E_r := \left(\bigwedge_{r' > r} x_{r,r'}\right) \wedge \left(\bigwedge_{r' < r} Px_{r',r}\right),
+\]
+and append any remaining $h - \binom{q}{2}$ variables to both $E_0$ and $E_1$. Then $(E_0, \dots, E_{q-1})$ is weakly $q$-admissible of total leaf count $2h$, so $\Guniv(b, q)$ is an exact guard of $4b^2 + 2(n - b) - q$ leaves for every $b \ge q$.
+\end{corollary}
+
+\begin{proof}
+By the variable-extension property, assume $h = \binom{q}{2}$. Clearly $s_E = 2\binom{q}{2} = 2h$ and~(P0) holds. Fix $z \in R_k^n$ with $z|_B \ne e^h$. If some $E_r(z) = c_r \in \Anf$, then for every $s \ne r$ with $E_s(z) \ne \bot$, the shared variable $x_{\min(r,s), \max(r,s)}$ gives $E_s(z) = Pc_r \in \Anf$. Two distinct indices $s_1, s_2 \in \{0, \dots, q - 1\} \setminus \{r\}$ cannot both satisfy $E_{s_1}(z) = E_{s_2}(z) = Pc_r$, because their own shared variable forces $E_{s_2}(z) = PE_{s_1}(z) = c_r \ne Pc_r$. Hence at most two entries lie outside $\{\bot\}$, and since $q \ge 4$, at least $q - 2 \ge 2$ entries equal $\bot$. If no $E_r(z)$ lies in $\Anf$, any $x_{r,r'}$ with $z_{r,r'} \in \Anf$ forces $E_r(z) = E_{r'}(z) = \bot$.
+\end{proof}
+
+\subsection{Optimal Weak Neutral Families and Complete Classification}\label{subsec:weak-and-A}
+
+Define the saving function $\eta(b, h)$ for integers $b \ge 3$ and $h \ge 0$ by
+\begin{equation}\label{eq:eta-def}
+\eta(b, h) := \begin{cases}
+0 & \text{if } h = 0, \\
+h - 1 & \text{if } 1 \le h < b, \\
+h - 2 & \text{if } b \le h \le b + 1, \\
+2 & \text{if } (b, h) = (3, 5), \\
+b & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+\begin{theorem}[Optimal weakly admissible families]\label{thm:E}
+For all integers $q \ge 3$ and $h \ge 1$, the minimum total leaf count $s_{\mathrm{weak}}(q, h)$ of a weakly $q$-admissible family of nonempty conjunctions on $h$ neutral variables is
+\begin{equation}\label{eq:thm-E}
+s_{\mathrm{weak}}(q, h) = 2h + q - \eta(q, h).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Let $(E_0, \dots, E_{q-1})$ be weakly $q$-admissible of row lengths $\ell_0, \dots, \ell_{q-1} \ge 1$, total length $s = \sum_r \ell_r$, and surplus $A := s - q = \sum_r (\ell_r - 1)$. Testing single-variable replacements from $e^h$ shows that every variable $v \in B$ occurs in at least two distinct rows, so $s \ge 2h$. Fix any row $r_0 \in \{0, \dots, q - 1\}$ and form the signed multigraph $G$ on vertex set $B$ with $\ell_r - 1$ edges for each $r \ne r_0$ as in Lemma~\ref{lem:C4} (omitting $\star$). If $A - (\ell_{r_0} - 1) < h$, then $G$ has a nonempty tree component $K \subseteq B$ with a consistent sign map $\tau \colon K \to \{0, 1\}$. Assigning $z_v := P^{\tau(v)} a_1$ on $K$ and $z_v := e$ on $B \setminus K$ yields $E_r(z) \in \{e, a_1, \bar{a}_1\}$ for every $r \ne r_0$, leaving at most $r_0$ equal to $\bot$ and contradicting~(W). Thus $A - (\ell_{r_0} - 1) \ge h$ for every $r_0$. Because $h \ge 1$ forces some $\ell_{r_0} \ge 2$, we get $A \ge h + 1$ (so $s \ge h + q + 1$). If $A = h + 1$, then every $\ell_r \le 2$, giving $h + 1 = A \le q$, so $h \ge q$ forces $A \ge h + 2$ (so $s \ge h + q + 2$). Finally, at $(q, h) = (3, 5)$, suppose $s = 10 = 2h$. Then each of the $5$ variables occurs in exactly two of the three rows, and every row is read-once. By pigeonhole, two rows (say $E_0, E_1$) share at most one variable, while their supports cover all $5$ variables. Choosing consistent sign-aligned assignments from $\{a_1, \bar{a}_1\}$ on the support of $E_0$ and then on the support of $E_1$ makes both $E_0, E_1 \in \{a_1, \bar{a}_1\}$, contradicting~(W). Thus $s \ge 11$ at $(3, 5)$. Comparing these bounds with~\eqref{eq:eta-def} gives $s \ge 2h + q - \eta(q, h)$ in every regime.
+
+\emph{Upper bounds.} Label $B = \{0, \dots, h - 1\}$. Condition~(P0) is automatic. To check~(W), it suffices to show that if all rows except at most one deleted row evaluate into $R_k$ at $z$, then $z|_B = e^h$.
+\begin{enumerate}
+\item \emph{Case $1 \le h < q$ (path with complementary endpoints, $s = h + q + 1$).} Take the $h + 1$ rows
+\[
+x_0 \wedge Px_0, \qquad x_0 \wedge x_1, \quad \dots, \quad x_{h-2} \wedge x_{h-1}, \qquad x_{h-1} \wedge Px_{h-1}
+\]
+(two copies of $x_0 \wedge Px_0$ when $h = 1$), and append $q - (h + 1)$ singleton rows $x_0$. Total leaf count is $2(h + 1) + (q - h - 1) = h + q + 1$. Deleting any one row leaves every $v \in B$ connected along surviving path rows $x_j \wedge x_{j+1}$ to a surviving complementary endpoint row $x_0 \wedge Px_0$ or $x_{h-1} \wedge Px_{h-1}$, forcing $z_v = e$ for all $v \in B$.
+\item \emph{Case $h = q$ ($s = 2q + 2$).} Take the construction of~(i) on the $q - 1$ variables $\{0, \dots, q - 2\}$ and $q$ rows ($2q$ leaves), and append $x_{q-1}$ to the first two rows via the variable-extension property, giving $2q + 2$ leaves.
+\item \emph{Case $h = q + 1$ ($s = 2q + 3 = 2h + 1$).} Take the three rows
+\[
+E_0 = x_0 \wedge x_1 \wedge x_2, \qquad E_1 = x_0 \wedge Px_1 \wedge x_3, \qquad E_2 = x_2 \wedge Px_2 \wedge x_q,
+\]
+together with the $q - 3$ path rows $x_3 \wedge x_4, \dots, x_{q-1} \wedge x_q$ (none when $q = 3$). Total leaf count is $9 + 2(q - 3) = 2q + 3$. If $E_0$ is deleted, $E_2$ forces $z_2 = z_q = e$, the path forces $z_j = e$ for every $3 \le j \le q - 1$ (and $z_3 = z_q = e$ already when $q = 3$), and $E_1$ forces $z_0 = Pz_1 = z_3 = e$. If $E_1$ is deleted, $E_2$ and the path force $z_j = e$ for every $2 \le j \le q$, and $E_0$ forces $z_0 = z_1 = e$. If $E_2$ is deleted, $E_0$ and $E_1$ force $z_1 = z_0 = Pz_1$, hence $z_0 = z_1 = z_2 = z_3 = e$, and the path forces $z_j = e$ for every $4 \le j \le q$. If a path row $x_j \wedge x_{j+1}$ ($3 \le j \le q - 1$) is deleted, $E_0$ and $E_1$ force $z_0 = \dots = z_j = e$ while $E_2$ forces $z_{j+1} = \dots = z_q = e$.
+\item \emph{Case $q \ge 4$ and $h = q + 2$ (subdivided all-negative $K_4$, $s = 2q + 4 = 2h$).} For $q = 4$ ($h = 6$), take the six-edge all-negative $K_4$ family
+\begin{equation}\label{eq:K4-q4}
+\begin{aligned}
+E_0 &= x_0 \wedge x_1 \wedge x_2, & E_1 &= Px_0 \wedge x_3 \wedge x_4, \\
+E_2 &= Px_1 \wedge Px_3 \wedge x_5, & E_3 &= Px_2 \wedge Px_4 \wedge Px_5,
+\end{aligned}
+\end{equation}
+of total length $12$. For $q \ge 5$, subdivide the edge $(2, 3)$ exactly $q - 4$ times by setting
+\begin{align*}
+E_0 &= x_0 \wedge x_1 \wedge x_2, & E_1 &= Px_0 \wedge x_3 \wedge x_4, \\
+E_2 &= Px_1 \wedge Px_3 \wedge x_5, & E_3 &= Px_2 \wedge Px_4 \wedge x_{q+1}, \\
+E_4 &= Px_5 \wedge x_6, & E_r &= x_{r+1} \wedge x_{r+2} \quad (5 \le r \le q - 1),
+\end{align*}
+giving $4 \cdot 3 + 2(q - 4) = 2q + 4 = 2h$ leaves, with every variable $x_0, \dots, x_{q+1}$ occurring in two distinct rows. Suppose one row $E_u$ is deleted and every surviving row $E_r$ evaluates to $c_r \in R_k$. If $u \in \{0, 1\}$, then $E_2, E_3$, and the entire subdivided path survive, forcing $c_3 = Pc_2$ (directly via $x_5$ at $q = 4$, and via $c_2 = z_5$, $c_4 = Pz_5 = Pc_2$, $c_4 = \dots = c_{q-1} = c_3$ at $q \ge 5$), while the surviving vertex $w \in \{0, 1\} \setminus \{u\}$ gives $c_2 = Pc_w$ and $c_3 = Pc_w$, so $c_2 = Pc_2$ and $c_w = c_2 = c_3 = e$ along with every path vertex. If $u \in \{2, 3\}$, the three-cycle among $\{0, 1, 2, 3\} \setminus \{u\}$ has negative sign product (three complementary edge pairs), forcing its three vertices to equal $e$, and the surviving path stub propagates $e$ to all $c_4, \dots, c_{q-1}$. If $u \in \{4, \dots, q - 1\}$, the triangle $\{0, 1, 2\}$ forces $c_0 = c_1 = c_2 = e$, $x_2$ forces $c_3 = Pc_0 = e$, and both path stubs propagate $e$ to all remaining subdivision rows. Because every variable lies in two distinct rows, at least one survives and equals $e$, forcing $z|_B = e^h$.
+\item \emph{Case $q \ge 4$ and $h > q + 2$ ($s = 2h$).} Start from~(iv) at $h' = q + 2$ and append each additional variable to both $E_0$ and $E_1$ by the variable-extension property.
+\item \emph{Exceptional cases $q = 3$, $h \ge 5$.} Take the length-$11$ family of Theorem~\ref{thm:T4}(ii)(d) at $h = 5$, and the length-$2h$ family of Theorem~\ref{thm:T4}(ii)(e) for $h \ge 6$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Complete raw-leaf classification]\label{thm:A}
+For every $k \ge b \ge 1$, every $h \ge 0$, and every cell $g \in \Cell(k, n)$ with arbitrary block sizes $c_1, \dots, c_b \ge 1$ ($m = \sum_{i=1}^b c_i$, $n = h + m$), the exact raw-leaf complexity $\Lmin(k, g)$ is given as follows.
+\begin{enumerate}
+\item For $b = 1$, $\Lmin(k, g) = 2n$ if $h = 0$, $\Lmin(k, g) = 2n + 2$ if $h \ge 1$ and $c_1 = 1$, and $\Lmin(k, g) = 2n + 4$ if $h \ge 1$ and $c_1 \ge 2$.
+\item For $b = 2$, $\Lmin(k, g) = 2n + 12$ if $0 \le h \le 5$, and $\Lmin(k, g) = 2n + 11$ if $h \ge 6$.
+\item For $b \ge 3$, $\Lmin(k, g) = \Lstar(b, n) - \eta(b, h)$, with $\Lstar(b, n) = 4b^2 + 2(n - b)$ and $\eta(b, h)$ given by~\eqref{eq:eta-def}.
+\end{enumerate}
+In particular, for every $b \ge 3$, the equality $\Lmin(k, g) = 4b^2 + 2n - 3b$ holds if and only if $(b = 3 \text{ and } h \ge 6)$ or $(b \ge 4 \text{ and } h \ge b + 2)$, so the exact full-saving threshold is
+\begin{equation}\label{eq:h0-threshold}
+h_0(3) = 6, \qquad h_0(b) = b + 2 \quad (b \ge 4).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is Theorem~\ref{thm:T1}. Part~(ii) combines Theorems~\ref{thm:T2}, \ref{thm:T3}(i), and~\ref{thm:B}. For part~(iii), $h = 0$ is Theorem~\ref{thm:T2}. For $h \ge 1$, applying Theorem~\ref{thm:D} with $q = b$ and the weakly $b$-admissible family of Theorem~\ref{thm:E} yields the upper bound
+\[
+4b^2 + 2(m - b) + s_{\mathrm{weak}}(b, h) - b = 4b^2 + 2(m - b) + 2h - \eta(b, h) = \Lstar(b, n) - \eta(b, h).
+\]
+For the matching lower bound, Lemma~\ref{lem:C5} gives $\Lmin(k, g) \ge \Lstar(b, n) - (h - 1)$ for $1 \le h < b$ and $\Lmin(k, g) \ge \Lstar(b, n) - (h - 2)$ for $b \le h \le b + 1$. Theorem~\ref{thm:T3}(ii) gives $\Lmin(k, g) \ge \Lstar(3, n) - 2$ at $(b, h) = (3, 5)$, and Theorem~\ref{thm:T3}(ii)--(iii) gives $\Lmin(k, g) \ge \Lstar(b, n) - b$ in all remaining cases. Since $\eta(b, h) = b$ holds precisely when $(b = 3, h \ge 6)$ or $(b \ge 4, h \ge b + 2)$ (checking $h - 1 < b$ for $h < b$ and $h - 2 \le b - 1 < b$ for $h \le b + 1$),~\eqref{eq:h0-threshold} follows immediately.
+\end{proof}
+
+Table~\ref{tab:benchmarks} records exact leaf counts across twenty-eight representative cell signatures, including every newly closed boundary case from Theorems~\ref{thm:B} and~\ref{thm:A}.
+
+\begin{table}[t]
+\centering
+\caption{Exact raw variable-leaf counts on twenty-eight representative cell signatures (formula-derived from Theorem~\ref{thm:A}, valid for every $k \ge b$). Columns compare $L_{\LR}$~\cite[Proposition~3.3]{Yang2026R24}, $\Gstar$ (Proposition~\ref{prop:gamma-star}), the exact optimum $\Lmin(k, g)$, and the saving $\Lstar - \Lmin$ for $b \ge 2$.}\label{tab:benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Signature & $b$ & $h$ & $m$ & $n$ & $L_{\LR}$ & $\Gstar$ & Exact $\Lmin$ & Saving vs.\ $\Gstar$ \\
+\midrule
+$(1)$ & $1$ & $0$ & $1$ & $1$ & $4$ & --- & $2$ & --- \\
+$(1, 1, 1)$ & $1$ & $0$ & $3$ & $3$ & $20$ & --- & $6$ & --- \\
+$(0, 1)$ & $1$ & $1$ & $1$ & $2$ & $10$ & --- & $6$ & --- \\
+$(0, 0, 1)$ & $1$ & $2$ & $1$ & $3$ & $14$ & --- & $8$ & --- \\
+$(0, 1, 1)$ & $1$ & $1$ & $2$ & $3$ & $18$ & --- & $10$ & --- \\
+\midrule
+$(1, 2)$ & $2$ & $0$ & $2$ & $2$ & $16$ & $16$ & $16$ & $0$ \\
+$(1, 1, 2)$ & $2$ & $0$ & $3$ & $3$ & $24$ & $18$ & $18$ & $0$ \\
+$(0, 0, 1, 2)$ & $2$ & $2$ & $2$ & $4$ & $26$ & $20$ & $20$ & $0$ \\
+$(0^6, 1, 2)$ & $2$ & $6$ & $2$ & $8$ & $42$ & $28$ & $27$ & $1$ \\
+\midrule
+$(0, 0, 1, 2, 3)$ & $3$ & $2$ & $3$ & $5$ & $46$ & $40$ & $39$ & $1$ \\
+$(0, 0, 1, -1, 2, 3)$ & $3$ & $2$ & $4$ & $6$ & $54$ & $42$ & $41$ & $1$ \\
+$(0^3, 1, 2, 3)$ & $3$ & $3$ & $3$ & $6$ & $50$ & $42$ & $41$ & $1$ \\
+$(0^4, 1, 2, 3)$ & $3$ & $4$ & $3$ & $7$ & $54$ & $44$ & $42$ & $2$ \\
+$(0^5, 1, 2, 3)$ & $3$ & $5$ & $3$ & $8$ & $58$ & $46$ & $44$ & $2$ \\
+$(0^6, 1, 2, 3)$ & $3$ & $6$ & $3$ & $9$ & $62$ & $48$ & $45$ & $3$ \\
+\midrule
+$(0^2, 1, 2, 3, 4)$ & $4$ & $2$ & $4$ & $6$ & $74$ & $68$ & $67$ & $1$ \\
+$(0^2, 1, -1, 2, 3, 4)$ & $4$ & $2$ & $5$ & $7$ & $82$ & $70$ & $69$ & $1$ \\
+$(0^3, 1, 2, 3, 4)$ & $4$ & $3$ & $4$ & $7$ & $78$ & $70$ & $68$ & $2$ \\
+$(0^4, 1, 2, 3, 4)$ & $4$ & $4$ & $4$ & $8$ & $82$ & $72$ & $70$ & $2$ \\
+$(0^5, 1, 2, 3, 4)$ & $4$ & $5$ & $4$ & $9$ & $86$ & $74$ & $71$ & $3$ \\
+$(0^6, 1, 2, 3, 4)$ & $4$ & $6$ & $4$ & $10$ & $90$ & $76$ & $72$ & $4$ \\
+$(0^7, 1, 2, 3, 4)$ & $4$ & $7$ & $4$ & $11$ & $94$ & $78$ & $74$ & $4$ \\
+$(0^{11}, 1, 2, 3, 4)$ & $4$ & $11$ & $4$ & $15$ & $110$ & $86$ & $82$ & $4$ \\
+$(0^{12}, 1, 2, 3, 4)$ & $4$ & $12$ & $4$ & $16$ & $114$ & $88$ & $84$ & $4$ \\
+\midrule
+$(0^4, 1, 2, 3, 4, 5)$ & $5$ & $4$ & $5$ & $9$ & $118$ & $108$ & $105$ & $3$ \\
+$(0^5, 1, 2, 3, 4, 5)$ & $5$ & $5$ & $5$ & $10$ & $122$ & $110$ & $107$ & $3$ \\
+$(0^6, 1, 2, 3, 4, 5)$ & $5$ & $6$ & $5$ & $11$ & $126$ & $112$ & $108$ & $4$ \\
+$(0^7, 1, 2, 3, 4, 5)$ & $5$ & $7$ & $5$ & $12$ & $130$ & $114$ & $109$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Cost of Strict Admissibility and Rank Independence}\label{subsec:strict-and-rank}
+
+The gap between the quadratic threshold $q(q - 1)$ of Theorem~\ref{thm:T4} and the linear threshold~\eqref{eq:h0-threshold} of Theorem~\ref{thm:A} is an intrinsic consequence of strengthening~(W) to~(P1).
+
+\begin{theorem}[Exact cost of strict admissibility]\label{thm:F}
+For all integers $q \ge 3$ and $h \ge 1$, the minimum total leaf count $s_{\mathrm{strict}}(q, h)$ of a strictly $q$-admissible family of nonempty conjunctions on $h$ neutral variables is
+\begin{equation}\label{eq:thm-F}
+s_{\mathrm{strict}}(q, h) = \begin{cases}
+2q - 1 & \text{if } h = 1, \\[4pt]
+\max\!\Bigl(2q,\; 2h + \max\bigl(0,\, q - \lfloor h / (q - 1) \rfloor\bigr)\Bigr) & \text{if } h \ge 2.
+\end{cases}
+\end{equation}
+In particular, $s_{\mathrm{strict}}(q, h) = 2h$ if and only if $h \ge q(q - 1)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Let $(E_0, \dots, E_{q-1})$ be strictly $q$-admissible of total length $s$ on $B$ ($|B| = h$). Call a row \emph{dead} if it contains both $x_v$ and $Px_v$ for some $v \in B$ (so it takes values only in $\{e, \bot\}$), and \emph{live} otherwise. Let $d$ be the number of dead rows and $l := q - d$ the number of live rows. Every dead row has length at least $2$.
+
+Every variable $v \in B$ appears in $d_v \ge 2$ distinct rows (otherwise replacing $v$ alone from $e^h$ violates~(P1)). Every pair of distinct live rows must share at least two variables: if their variable sets were disjoint or met at a single vertex, assigning aligned values from $\{a_1, \bar{a}_1\}$ on their union and $e$ elsewhere would make both rows simultaneously lie in $\{a_1, \bar{a}_1\}$, violating~(P1)(a). Every live-dead pair must share at least one variable, since otherwise assigning aligned values from $\{a_1, \bar{a}_1\}$ on the live row and $e$ elsewhere would make the live row non-fixed while keeping the dead row equal to $e$, violating~(P1)(a). Counting shared variables over all pairs of rows yields
+\begin{equation}\label{eq:strict-inc}
+\sum_{v \in B} \binom{d_v}{2} \ge 2\binom{l}{2} + ld = l(l - 1 + d) = (q - d)(q - 1).
+\end{equation}
+Set $r := s - 2h$. Each dead row contains at least one repeated-variable occurrence (from its complementary pair), so $s \ge d + \sum_{v \in B} d_v = d + 2h + \sum_{v \in B} (d_v - 2)$, giving $\sum_{v \in B} (d_v - 2) \le r - d$ (and $r \ge 0$). For every integer $2 \le d_v \le q$ (with $q \ge 3$), we have $d_v + 1 \le q + 1 \le 2(q - 1)$, so
+\[
+\binom{d_v}{2} = 1 + \frac{(d_v - 2)(d_v + 1)}{2} \le 1 + (q - 1)(d_v - 2).
+\]
+Summing over $v \in B$ and combining with~\eqref{eq:strict-inc} gives
+\[
+(q - d)(q - 1) \le h + (q - 1)(r - d),
+\]
+so $(q - r)(q - 1) \le h$, and therefore $r \ge q - \lfloor h / (q - 1) \rfloor$.
+
+When $h = 1$, no two live rows can share two variables, so $l \le 1$, $d \ge q - 1$, and $s \ge 2(q - 1) + 1 = 2q - 1$. When $h \ge 2$, we also claim $s \ge 2q$. If $l = 0$, every row is dead and has length at least $2$. If $l \ge 2$, every live row shares at least two variables with another live row, so again every row has length at least $2$. If $l = 1$ and the unique live row has length $1$, say $P^\sigma x_{v_0}$, then $v_0$ appears in all $q - 1$ dead rows. Any second variable $v_1 \in B \setminus \{v_0\}$ must appear in at least two dead rows, each of which already contains $v_0$ plus a complementary pair, giving length at least $3$ in those two dead rows and length at least $2$ in the remaining $q - 3$ dead rows, so $s \ge 1 + 6 + 2(q - 3) = 2q + 1 > 2q$.
+
+\emph{Attainment.} For $h = 1$, take $E_0 = x_0$ and $E_1 = \dots = E_{q-1} = x_0 \wedge Px_0$ (length $2q - 1$).
+
+For $h \ge q - 1$, put $l := \min(q, \lfloor h / (q - 1) \rfloor) \ge 1$ and $d := q - l$. Then $2\binom{l}{2} + ld = l(q - 1) \le h$. Allocate two distinct variables with conflicting relative signs to each pair among the first $l$ (live) rows, and allocate one distinct variable (positively) to each pair consisting of a live row and one of the last $d$ (dead) rows. Every live row receives $(q - 1) + (l - 1) \ge 2$ literals, and every dead row receives $l \ge 1$ literals. In each dead row, conjoin the negation of one of its assigned literals (adding $d$ leaves). Finally, append each of the remaining $h - l(q - 1)$ variables to two distinct rows (adding $2(h - l(q - 1))$ leaves). The total length is $2h + d = 2h + \max(0, q - \lfloor h / (q - 1) \rfloor)$, which is at least $2q$ (since $h \ge q - 1$ implies $2h + d \ge 2(q - 1) + (q - 1) = 3q - 3 \ge 2q$ when $l = 1$, and $2h \ge 4(q - 1) > 2q$ when $l \ge 2$). Any two live rows share a conflicting pair and cannot both be non-fixed, any non-fixed live row forces every dead row to $\bot$ via their shared variable, and when no row is non-fixed, any non-fixed coordinate in $B$ forces both of its incident rows to $\bot$.
+
+For $2 \le h < q - 1$, construct $q$ dead rows. If $2h \le q$, place $x_v \wedge Px_v$ in rows $2v$ and $2v + 1$ for $0 \le v < h$, and place $x_0 \wedge Px_0$ in every remaining row $2h, \dots, q - 1$, giving total length $2q = \max(2q, 2h + q)$. If $2h > q$, place $x_v$ once in row $(2v \bmod q)$ and once in row $(2v + 1 \bmod q)$ (distinct rows since $q \ge 3$) for each $0 \le v < h$. Because $2h > q$, every row is nonempty, and conjoining the negation of one variable in each row produces $q$ dead rows of total length $2h + q = \max(2q, 2h + q)$. In both subcases every row takes values in $\{e, \bot\}$ and every variable lies in at least two distinct rows, establishing~(P1)(b).
+
+Finally, for $h = 1$, $2q - 1 \ge 5 > 2$ and $1 < q(q - 1)$. For $h \ge 2$, if $h \ge q(q - 1)$, then $\lfloor h / (q - 1) \rfloor \ge q$ and $2h \ge 2q(q - 1) > 2q$, giving $s_{\mathrm{strict}}(q, h) = 2h$. Conversely, if $h < q(q - 1)$, then $q - \lfloor h / (q - 1) \rfloor \ge 1$, giving $s_{\mathrm{strict}}(q, h) \ge 2h + 1 > 2h$.
+\end{proof}
+
+\begin{theorem}[Ambient-rank independence and failure of guard lifting]\label{thm:G}
+\begin{enumerate}
+\item For every $k \ge b \ge 1$ and every cell $g \in \Cell(b, n)$ (viewed as a cell $g_k \in \Cell(k, n)$ with the same canonical signed representative), $\Lmin(k, g_k) = \Lmin(b, g)$.
+\item Individual exact guards do not extend automatically to higher rank: whenever $n \ge b + 1$ and $g \in \Cell(b, n)$, there exists a term $T \in \Clone(n)$ that is an exact guard for $g$ on $R_b^n$ yet fails to be an exact guard for $g_{b+1}$ on $R_{b+1}^n$.
+\item For every $b \ge 1$, there is no lattice homomorphism $\rho \colon M_{b+1} \to M_b$ fixing $M_b$ pointwise.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows from Theorem~\ref{thm:A}. Writing $r$ ($1 \le r \le b$) for the number of occupied orbit blocks of $g \in \Cell(b, n)$, applying Theorem~\ref{thm:A} with fixed $r$ at both ranks $b \ge r$ and $k \ge b \ge r$ yields the same value, since $\Lmin$ depends only on $r, h, m$ and (when $r = 1$, $h \ge 1$) whether $c_1 = 1$.
+
+For~(ii), since $n \ge b + 1$, pick an even cell $f \in \Cell(b + 1, n)$ with $h_f = 0$ and $b + 1$ occupied orbit blocks. Let $G_g, G_f \in \Clone(n)$ be rank-uniform exact guards for $g$ (valid for all $k \ge b$) and $f$ (valid for all $k \ge b + 1$), for instance from Theorem~\ref{thm:T1} or Proposition~\ref{prop:gamma-star}, and set $T := G_g \vee G_f$. For any $z \in R_b^n \subseteq R_{b+1}^n$, the tuple $z$ occupies at most $b < b + 1$ non-fixed pairs, so $z \notin f$, and since $h_f = 0$, $z$ has disjoint support from $f$ if and only if $z = e^n$. Thus $G_f(e^n) = e$ and $G_f(z) = \bot$ for all $z \in R_b^n \setminus \{e^n\}$. Because $G_g(e^n) = e$, we have $T(z) = G_g(z)$ for all $z \in R_b^n$, so $T$ is an exact guard for $g$ at rank $b$. On the other hand, picking any $z \in f \subseteq R_{b+1}^n$, we have $z \notin g_{b+1}$ and $z|_C \ne e^m$ (no entry of $z$ equals $e$), whereas $T(z) = \bot \vee \top = \top$.
+
+For~(iii), suppose $\rho \colon M_{b+1} \to M_b$ preserves $\wedge$ and $\vee$ and fixes $M_b$ pointwise, and put $w := \rho(a_{b+1}) \in M_b$. For every $u \in R_b$, we have $a_{b+1} \wedge u = \bot$ and $a_{b+1} \vee u = \top$ in $M_{b+1}$, so $w \wedge u = \bot$ and $w \vee u = \top$ in $M_b$. Taking $u = e$ rules out $w \in \{\bot, e, \top\}$, and taking $u = w$ rules out $w \in R_b$, exhausting $M_b$.
+\end{proof}
+\FloatBarrier

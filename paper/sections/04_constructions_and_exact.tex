@@ -1,0 +1,307 @@
+\section{Constructions and Exact Classification}\label{sec:constructions}
+
+We construct exact guards matching the lower bounds of Section~\ref{sec:lower-bounds} and assemble the resulting classification.
+
+\subsection{Single Occupied Block}\label{subsec:b1}
+
+\begin{theorem}[Exact complexity for $b = 1$]\label{thm:T1}
+For every $k \ge 1$, $h \ge 0$, $c_1 \ge 1$ (with $n = h + c_1$), and every cell $g \in \Cell(k, n)$ with $b = 1$ occupied orbit block,
+\begin{equation}\label{eq:T1}
+\Lmin(k, g) = \begin{cases}
+2c_1 = 2n & \text{if } h = 0,\; c_1 \ge 1, \\
+2h + 4 = 2n + 2 & \text{if } h \ge 1,\; c_1 = 1, \\
+2h + 2c_1 + 4 = 2n + 4 & \text{if } h \ge 1,\; c_1 \ge 2.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bounds.} Let $y_j := P^{\sigma_j} x_j$ ($j \in C_1$) be the sign-normalized literals, set $Z := \bigwedge_{j \in C_1} y_j$ ($c_1$ leaves), and choose one representative $r_1 \in C_1$. When $h \ge 1$, fix an arbitrary $v_0 \in B$ and define
+\[
+E := \left(\bigwedge_{v \in B} x_v\right) \wedge Px_{v_0},
+\]
+which has $h + 1$ raw leaves. For every $z \in R_k^n$, we have $E(z) = e$ if $z|_B = e^h$ and $E(z) = \bot$ otherwise (if $z_v = c \in \Anf$ and $z_{v_0} = e$, then $c \wedge e = \bot$, while if $z_{v_0} = c \in \Anf$, then $c \wedge Pc = \bot$). We verify~\eqref{eq:exact-guard} on all $z \in R_k^n$ in the three regimes.
+\begin{enumerate}
+\item For $h = 0$ and $c_1 \ge 1$, put $t := Z \vee PZ$ ($2c_1$ leaves). If $z \in g$, then $Z(z) = c \in \Anf$ and $t(z) = c \vee Pc = \top$. If $z = e^n$, then $Z(z) = e$ and $t(z) = e$. Otherwise the literals $\{y_j(z) : j \in C_1\}$ take at least two distinct values in $R_k$, so $Z(z) = \bot$ and $t(z) = \bot$.
+\item For $h \ge 1$ and $c_1 = 1$, put $t := (E \vee y_{r_1}) \wedge (E \vee Py_{r_1})$ ($2(h + 2) = 2h + 4$ leaves). If $y_{r_1}(z) = e$ (disjoint support), then $E(z) \in \{e, \bot\}$ gives $E(z) \vee e = e$ and $t(z) = e$. If $y_{r_1}(z) = c \in \Anf$ and $z|_B = e^h$ (so $z \in g$), then $t(z) = (e \vee c) \wedge (e \vee Pc) = \top$. If $y_{r_1}(z) = c \in \Anf$ and $z|_B \ne e^h$, then $t(z) = (\bot \vee c) \wedge (\bot \vee Pc) = c \wedge Pc = \bot$.
+\item For $h \ge 1$ and $c_1 \ge 2$, put $t := (Z \vee PZ) \wedge (E \vee y_{r_1}) \wedge (E \vee Py_{r_1})$ ($2c_1 + 2h + 4$ leaves). If $z|_C = e^{c_1}$, then $Z(z) = y_{r_1}(z) = e$, yielding $t(z) = e$. If the literals $\{y_j(z) : j \in C_1\}$ are inconsistent, then $Z(z) = \bot$, so $Z(z) \vee PZ(z) = \bot$ and $t(z) = \bot$. Otherwise $Z(z) = y_{r_1}(z) = c \in \Anf$, so $Z(z) \vee PZ(z) = \top$ and $t(z)$ reduces to case~(ii).
+\end{enumerate}
+
+\emph{Lower bounds.} Let $t$ be any $P$-normalized exact guard for $g$.
+\begin{enumerate}
+\item If $h = 0$ and $c_1 = 1$, any $1$-leaf term is a literal $P^\sigma x_0$, which evaluates at $x^*$ to an element of $\{a_1, \bar{a}_1\}$ differing from $\top$. Hence $\lcnt(t) \ge 2$.
+\item If $h = 0$ and $c_1 \ge 2$, Proposition~\ref{prop:leaf-accounting} and Corollary~\ref{cor:L1p}(i) give $\lcnt(t) \ge B_1^{\mathrm{int}}(t) \ge 2c_1$.
+\item If $h \ge 1$ and $c_1 = 1$, Proposition~\ref{prop:leaf-accounting} and Lemma~\ref{lem:L2} give $\lcnt(t) \ge \cA_B(t) + 2\cE_1(t) = B_B(t) \ge 2h + 4$.
+\item If $h \ge 1$ and $c_1 \ge 2$, Proposition~\ref{prop:leaf-accounting}, Corollary~\ref{cor:L1p}(i), and Lemma~\ref{lem:L2} give $\lcnt(t) \ge \cA_B(t) + B_1^{\mathrm{int}}(t) + 2\cE_1(t) = B_B(t) + B_1^{\mathrm{int}}(t) \ge 2h + 2c_1 + 4$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Cyclic-Selector Guards}\label{subsec:gamma-star}
+
+For the cyclic constructions in the remainder of Section~\ref{sec:constructions} (with $b \ge 2$), we index the $b$ occupied orbit blocks by elements of $\ZZ_b = \{0, 1, \dots, b - 1\}$, writing $C_0, \dots, C_{b-1}$ with $|C_i| = c_i$ and taking index arithmetic modulo $b$. For each $i \in \ZZ_b$, set $Z_i := \bigwedge_{j \in C_i} y_j$, select one representative $r_i \in C_i$, and put $u_i := y_{r_i}$. When $h \ge 1$, fix $v_0 \in B$ and put $E := \bigl(\bigwedge_{v \in B} x_v\bigr) \wedge Px_{v_0}$ ($h + 1$ leaves). Define
+\begin{equation}\label{eq:gamma-star-Qi}
+Q_i := \begin{cases}
+E \vee u_{i+1} & \text{if } h \ge 1 \text{ and } i \in \{0, 1\}, \\
+u_{i+1} \vee Pu_{i+1} & \text{otherwise,}
+\end{cases}
+\qquad
+F_i := Z_i \vee (PZ_i \wedge Q_i),
+\end{equation}
+and set
+\begin{equation}\label{eq:gamma-star}
+\Gstar := \left(\bigwedge_{i=0}^{b-1} F_i\right) \wedge \left(\bigwedge_{0 \le i < j < b} D_X(u_i, u_j)\right).
+\end{equation}
+
+\begin{proposition}[Cyclic-selector guard]\label{prop:gamma-star}
+For every $k \ge b \ge 2$, $h \ge 0$, and $g \in \Cell(k, n)$ with $m = n - h$, the term $\Gstar$ is an exact guard for $g$ with
+\[
+\lcnt(\Gstar) = 4b^2 + 2(n - b).
+\]
+Relative to the baseline guard of Proposition~\ref{prop:r24}, $\Gstar$ saves exactly $6(m - b) + 2h + 2$ leaves when $h \ge 1$, and exactly $6(m - b) = 6(n - b)$ leaves when $h = 0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Leaf count.} Each $F_i$ has $2c_i + \lcnt(Q_i)$ leaves. When $h = 0$, every $Q_i$ has $2$ leaves, so $\sum_i \lcnt(Q_i) = 2b$. When $h \ge 1$, $Q_0$ and $Q_1$ each have $h + 2$ leaves while the remaining $b - 2$ terms $Q_i$ each have $2$ leaves, so $\sum_i \lcnt(Q_i) = 2b + 2h$. In both cases,
+\[
+\lcnt(\Gstar) = 2m + 2b + 2h + 8\binom{b}{2} = 2n + 2b + 4b^2 - 4b = 4b^2 + 2(n - b).
+\]
+Subtracting from $L_{\LR}(g) = 4b^2 + 8m - 8b + \one_{h \ge 1}(4h + 2)$ gives $6(m - b) + 2h + 2$ for $h \ge 1$ and $6(m - b)$ for $h = 0$.
+
+\emph{Exactness on $R_k^n$.} Let $z \in R_k^n$. If some block $C_i$ is inconsistent under $z$, then $Z_i(z) = \bot$, so $F_i(z) = \bot \vee (\bot \wedge Q_i(z)) = \bot$ and $\Gstar(z) = \bot$. Assume henceforth that $Z_i(z) = u_i(z) \in R_k$ for every $i \in \ZZ_b$, and set $S := \{i \in \ZZ_b : u_i(z) \in \Anf\}$.
+\begin{enumerate}
+\item If $S = \emptyset$ (so $z|_C = e^m$), then $u_i(z) = e$ for all $i$. By lattice absorption, $F_i(z) = e \vee (e \wedge Q_i(z)) = e$ for every $i$ (whether $E(z)$ equals $e$ or $\bot$), and $D_X(e, e) = e$ for all $i < j$, giving $\Gstar(z) = e$.
+\item If $S = \ZZ_b$, the atoms $\{u_i(z)\}$ lie in pairwise distinct pairs of $\Anf$, and $z|_B = e^h$ (so $z \in g$), then $E(z) = e$ when $h \ge 1$. For every $i$, $Q_i(z) = \top$ and $F_i(z) = u_i(z) \vee (Pu_i(z) \wedge \top) = \top$, and every $D_X(u_i(z), u_j(z)) = \top$, yielding $\Gstar(z) = \top$.
+\item If two distinct indices $i, j \in S$ satisfy $u_i(z) \in \{u_j(z), Pu_j(z)\}$, then $D_X(u_i(z), u_j(z)) = \bot$, yielding $\Gstar(z) = \bot$.
+\item If the atoms $\{u_i(z) : i \in S\}$ lie in pairwise distinct pairs and $1 \le |S| \le b - 1$, pick $i \in S$ with $i + 1 \notin S$. Then $u_{i+1}(z) = e$, so $F_{i+1}(z) = e$. Since $E(z) \in \{e, \bot\}$ when $h \ge 1$, both branches of~\eqref{eq:gamma-star-Qi} give $Q_i(z) = e$. Hence $F_i(z) = u_i(z) \vee (Pu_i(z) \wedge e) = u_i(z)$, and $F_i(z) \wedge F_{i+1}(z) = u_i(z) \wedge e = \bot$, giving $\Gstar(z) = \bot$.
+\item If $S = \ZZ_b$, all $u_i(z)$ lie in pairwise distinct pairs, and $z|_B \ne e^h$ (so $h \ge 1$), then $E(z) = \bot$. Thus $Q_0(z) = u_1(z)$ and $F_0(z) = u_0(z) \vee (Pu_0(z) \wedge u_1(z)) = u_0(z)$. Likewise $Q_1(z) = u_2(z)$ and $F_1(z) = u_1(z) \vee (Pu_1(z) \wedge u_2(z)) = u_1(z)$ (using $1 \not\equiv 2 \pmod b$, even when $b = 2$ where $u_2 = u_0$). Since $u_0(z)$ and $u_1(z)$ lie in distinct pairs, $F_0(z) \wedge F_1(z) = \bot$, giving $\Gstar(z) = \bot$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Exact complexity for $b \ge 2$ and $h \in \{0, 1\}$]\label{thm:T2}
+For every $k \ge b \ge 2$, $h \in \{0, 1\}$, and every cell $g \in \Cell(k, n)$ with arbitrary block sizes $c_1, \dots, c_b \ge 1$,
+\[
+\Lmin(k, g) = 4b^2 + 2(n - b).
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound is Proposition~\ref{prop:gamma-star}. For the lower bound, let $t$ be any $P$-normalized exact guard for $g$. When $h = 0$, we have $B = \emptyset$, so $\cE_B(t) = p(t) = 0$ and $m = n$. Corollary~\ref{cor:L1p}(iii) gives $\lcnt(t) \ge 4b^2 + 2(n - b)$. When $h = 1$, Lemma~\ref{lem:L5} gives $\lcnt(t) \ge 4b^2 + 2(n - b) - (1 - 1) = 4b^2 + 2(n - b)$.
+\end{proof}
+
+\subsection{Universal Lower Bounds}\label{subsec:universal-lb}
+
+\begin{theorem}[Universal lower bounds for $b \ge 2$ and $h \ge 1$]\label{thm:T3}
+For every $k \ge b \ge 2$, $h \ge 1$, and every cell $g \in \Cell(k, n)$ with arbitrary block sizes $c_1, \dots, c_b \ge 1$, the following bounds hold.
+\begin{enumerate}
+\item If $b = 2$, then $\Lmin(k, g) = 2n + 12$ for $1 \le h \le 5$, and $\Lmin(k, g) \ge 2n + 11$ for $h \ge 6$.
+\item If $b = 3$, then $\Lmin(k, g) \ge 2n + 30 - \min(h - 1, 2)$ for $1 \le h \le 5$, and $\Lmin(k, g) \ge 2n + 27$ for $h \ge 6$.
+\item If $b \ge 4$, then $\Lmin(k, g) \ge 4b^2 + 2(n - b) - \min(h - 1, b)$ for all $h \ge 1$. In particular, $\Lmin(k, g) \ge 4b^2 + 2n - 3b$ for all $h \ge b + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $t$ be any $P$-normalized exact guard for $g$. By Corollary~\ref{cor:L1p}(iii) and $n = m + h$, the surplus above $\Gstar$ satisfies
+\[
+\Delta(t) := \lcnt(t) - \bigl(4b^2 + 2(n - b)\bigr) \ge B_B(t) - 2p(t) - 2h.
+\]
+Using $p(t) \le \min(b, \cE_B(t))$, we combine three lower bounds on $\Delta(t)$.
+\begin{itemize}
+\item Lemma~\ref{lem:L3} gives $B_B(t) - 2p(t) = (\cA_B(t) + \cE_B(t)) + \cE_B(t) - 2p(t) \ge 2h - p(t) \ge 2h - b$, hence $\Delta(t) \ge -b$.
+\item Lemma~\ref{lem:L4} gives $B_B(t) - 2p(t) \ge 2h + 3 + \one_{h \le 5} - 2b$, hence $\Delta(t) \ge 3 + \one_{h \le 5} - 2b$.
+\item Lemma~\ref{lem:L5} gives $\Delta(t) \ge -(h - 1)$.
+\end{itemize}
+Therefore $\Delta(t) \ge \max\bigl(-b,\; 3 + \one_{h \le 5} - 2b,\; -(h - 1)\bigr)$.
+
+When $b = 2$, we have $4b^2 + 2(n - b) = 2n + 12$ and $3 + \one_{h \le 5} - 4 = -\one_{h \ge 6}$, which dominates $-2$ and matches or dominates $-(h - 1)$ for all $h \ge 1$. Combining with Proposition~\ref{prop:gamma-star} gives $\Lmin(k, g) = 2n + 12$ for $1 \le h \le 5$ and $\Lmin(k, g) \ge 2n + 11$ for $h \ge 6$.
+
+When $b = 3$, we have $4b^2 + 2(n - b) = 2n + 30$ and $\max(-3, 3 + \one_{h \le 5} - 6) = -3 + \one_{h \le 5}$, which equals $-2$ for $h \le 5$ and $-3$ for $h \ge 6$. Taking the maximum with $-(h - 1)$ gives $-\min(h - 1, 2)$ for $1 \le h \le 5$ and $-3$ for $h \ge 6$.
+
+When $b \ge 4$, we have $3 + \one_{h \le 5} - 2b \le 4 - 2b \le -b$, leaving $\Delta(t) \ge \max(-b, -(h - 1)) = -\min(h - 1, b)$.
+\end{proof}
+
+\subsection{Embedded Distinct-Orbit Guards}\label{subsec:embedded}
+
+Whenever $b \ge 3$ and $h \ge 2$, the bound $4b^2 + 2(n - b)$ is no longer optimal. Savings come from embedding the per-block factors $F_i$ and neutral-selector factors directly inside selected clauses of the detectors $D_X(u_p, u_r)$ from~\eqref{eq:DX-def}.
+
+\begin{definition}[Strict selector behavior and strict admissibility]\label{def:admissible-E}
+Fix integers $q \ge 3$ and $h \ge 1$, and a neutral block $B \subseteq [n]$ of size $h$. A tuple $(E_0, \dots, E_{q-1}) \in \Clone(n)^q$ has \emph{strict $q$-selector behavior} on $B$ if, for every $k \ge 1$ and every $z \in R_k^n$, the following two conditions hold (with $z_B := z|_B$).
+\begin{enumerate}[leftmargin=2.8em]
+\item[\textup{(P0)}] If $z_B = e^h$, then $E_r(z) = e$ for every $r \in \{0, \dots, q - 1\}$ (automatic for nonempty conjunctions of $B$-literals).
+\item[\textup{(P1)}] If $z_B \ne e^h$, then either
+  \begin{enumerate}
+  \item exactly one index $r \in \{0, \dots, q - 1\}$ satisfies $E_r(z) \in \Anf$ while every $s \ne r$ satisfies $E_s(z) = \bot$, or
+  \item every index $r \in \{0, \dots, q - 1\}$ satisfies $E_r(z) \in \{e, \bot\}$ and $\bigl|\{r : E_r(z) = \bot\}\bigr| \ge 2$.
+  \end{enumerate}
+\end{enumerate}
+The tuple is \emph{strictly $q$-admissible} (or simply \emph{$q$-admissible}) if it has strict $q$-selector behavior on $B$ and each $E_r$ is syntactically a nonempty conjunction of $B$-literals ($x_v$ or $Px_v$, $v \in B$).
+\end{definition}
+
+We now define the embedded guard $\Gemb(b, q)$ for a cell $g \in \Cell(k, n)$ with $k \ge b \ge 3$, an integer $q$ with $3 \le q \le b$, and a tuple $(E_0, \dots, E_{q-1}) \in \Clone(n)^q$ of total leaf count $s_E := \sum_{r=0}^{q-1} \lcnt(E_r)$. Keep the $\ZZ_b$-indexed blocks $C_0, \dots, C_{b-1}$, conjunctions $Z_i = \bigwedge_{j \in C_i} y_j$, and representatives $u_i = y_{r_i}$. Set
+\[
+Q_i := \begin{cases}
+E_i \vee u_i & \text{if } 0 \le i < q, \\
+u_i \vee Pu_i & \text{if } q \le i < b.
+\end{cases}
+\]
+Call a clause of $D_X(u_p, u_r)$ ($p \ne r$) of type $(+,+)$ if it is $u_p \vee u_r$, of type $(+,-)$ if it is $u_p \vee Pu_r$ (ordered with the positive literal first), and of type $(-,-)$ if it is $Pu_p \vee Pu_r$. Across all $\binom{b}{2}$ pairs, there are $\binom{b}{2}$ clauses of type $(+,+)$, $2\binom{b}{2}$ ordered clauses of type $(+,-)$, and $\binom{b}{2}$ clauses of type $(-,-)$, totaling $4\binom{b}{2}$ clauses. Define $\Gemb(b, q)$ as the conjunction of the following factors (with no $(-,-)$ clause ever replaced).
+\begin{enumerate}
+\item \emph{Case $b = 3$ ($q = 3$).} For each $i \in \ZZ_3$, include
+\[
+F_i := Z_i \vee \bigl(PZ_i \wedge (u_{i+1} \vee u_{i+2})\bigr), \qquad H_i := u_{i+1} \vee \bigl(Pu_{i+2} \wedge Q_i\bigr),
+\]
+replacing the $3$ clauses $u_{i+1} \vee u_{i+2}$ of type $(+,+)$ and the $3$ clauses $u_{i+1} \vee Pu_{i+2}$ of type $(+,-)$, together with all $12 - 6 = 6$ untouched $D_X$ clauses (namely $Pu_{i+1} \vee u_{i+2}$ and $Pu_{i+1} \vee Pu_{i+2}$).
+\item \emph{Case $b = 4$ ($q \in \{3, 4\}$).} For each $i \in \ZZ_4$, include
+\[
+F_i := Z_i \vee \bigl(PZ_i \wedge (u_{i+2} \vee u_{i+3})\bigr),
+\]
+replacing the $4$ distance-$1$ clauses of type $(+,+)$. For the four triples
+\[
+(i, j_1(i), j_2(i)) \in \bigl\{(0, 1, 3),\; (1, 0, 2),\; (2, 3, 1),\; (3, 2, 0)\bigr\},
+\]
+include $H_i := u_{j_1(i)} \vee \bigl(Pu_{j_2(i)} \wedge Q_i\bigr)$, replacing the $4$ diagonal clauses $u_1 \vee Pu_3$, $u_0 \vee Pu_2$, $u_3 \vee Pu_1$, and $u_2 \vee Pu_0$ of type $(+,-)$. Include all $24 - 8 = 16$ untouched $D_X$ clauses (both diagonal $(+,+)$ clauses, all $6$ $(-,-)$ clauses, and all $8$ distance-$1$ $(+,-)$ clauses).
+\item \emph{Case $b \ge 5$ ($3 \le q \le b$).} For each $i \in \ZZ_b$, include
+\[
+F_i := Z_i \vee \bigl(PZ_i \wedge (u_{i+1} \vee u_{i+2})\bigr), \qquad H_i := u_{i+1} \vee \bigl(Pu_{i+2} \wedge Q_i\bigr),
+\]
+replacing the $b$ distance-$1$ clauses of type $(+,+)$ and the $b$ forward distance-$1$ clauses $u_{i+1} \vee Pu_{i+2}$ of type $(+,-)$. If $q < b$ or $b$ is even, also include
+\[
+C_* := u_{q-2} \vee \bigl(Pu_q \wedge (u_{q-3} \vee u_{q-1})\bigr),
+\]
+replacing $u_{q-2} \vee Pu_q$ and $u_{q-3} \vee u_{q-1}$. If $b$ is even (so $b \ge 6$), also include
+\[
+C_{\mathrm{alt}} := u_{q-1} \vee \bigl(Pu_{q+1} \wedge (u_q \vee u_{q+2})\bigr),
+\]
+replacing $u_{q-1} \vee Pu_{q+1}$ and $u_q \vee u_{q+2}$. Include all remaining untouched $D_X$ clauses. Because $b \ge 5$ gives $2 \not\equiv \pm 1 \pmod b$, the distance-$2$ clauses replaced by $C_*$ and $C_{\mathrm{alt}}$ are disjoint from all distance-$1$ clauses. When $b \ge 6$ is even, $\{q - 3, q - 1\} \ne \{q, q + 2\}$ in $\ZZ_b$ (since $b \nmid 3$ and $b \nmid 5$) and $q - 2 \not\equiv q - 1 \pmod b$, so all replaced clauses are pairwise distinct.
+\end{enumerate}
+In all three cases, $H_i$ has the uniform form $u_{j_1(i)} \vee (Pu_{j_2(i)} \wedge Q_i)$ where $i, j_1(i), j_2(i)$ are pairwise distinct in $\ZZ_b$ and the map $i \mapsto j_1(i)$ is a bijection on $\ZZ_b$.
+
+\begin{theorem}[Embedded distinct-orbit construction]\label{thm:T4}
+Let $k \ge b \ge 3$ and $3 \le q \le b$, and let $g \in \Cell(k, n)$ have $h \ge 1$ and $m = n - h$.
+\begin{enumerate}
+\item For every tuple $(E_0, \dots, E_{q-1}) \in \Clone(n)^q$ having strict $q$-selector behavior on $B$ (and in particular every strictly $q$-admissible family) of total leaf count $s_E$, the term $\Gemb(b, q)$ is an exact guard for $g$ with
+\begin{equation}\label{eq:T4-leaves}
+\lcnt\bigl(\Gemb(b, q)\bigr) = 4b^2 + 2(m - b) + s_E - q.
+\end{equation}
+\item Labeling the coordinates of $B$ by $\{0, \dots, h - 1\}$, explicit $q$-admissible families exist for all $k \ge 1$ in the following five regimes.
+  \begin{enumerate}
+  \item For $q = 3$ and $h = 2$ ($s_E = 6$, yielding $4b^2 + 2(n - b) - 1$ leaves), take
+  \[
+  E_0 = x_0 \wedge x_1, \qquad E_1 = x_0 \wedge Px_1, \qquad E_2 = x_0 \wedge Px_0.
+  \]
+  \item For $q = 3$ and $h = 3$ ($s_E = 8$, yielding $4b^2 + 2(n - b) - 1$ leaves), take
+  \[
+  E_0 = x_0 \wedge x_1, \qquad E_1 = x_0 \wedge Px_1 \wedge x_2, \qquad E_2 = x_0 \wedge Px_0 \wedge x_2.
+  \]
+  \item For $q = 3$ and $h = 4$ ($s_E = 9$, yielding $4b^2 + 2(n - b) - 2$ leaves), take
+  \[
+  E_0 = x_0 \wedge x_1 \wedge x_2, \qquad E_1 = x_0 \wedge Px_1 \wedge x_3, \qquad E_2 = x_2 \wedge Px_2 \wedge x_3.
+  \]
+  \item For $q = 3$ and $h = 5$ ($s_E = 11$, yielding $4b^2 + 2(n - b) - 2$ leaves), take
+  \[
+  E_0 = x_0 \wedge x_1 \wedge x_2 \wedge x_3, \qquad E_1 = x_0 \wedge Px_1 \wedge x_4, \qquad E_2 = x_2 \wedge Px_2 \wedge x_3 \wedge x_4.
+  \]
+  \item For any $q \ge 3$ and $h \ge q(q - 1) = 2\binom{q}{2}$ ($s_E = 2h$, yielding $4b^2 + 2(n - b) - q$ leaves), partition $B$ into $\binom{q}{2}$ pairwise disjoint sets $S_{r,r'}$ ($0 \le r < r' < q$) each satisfying $|S_{r,r'}| \ge 2$, distinguish one element $v_{r,r'} \in S_{r,r'}$, and set (omitting the empty outer index group when $r = 0$ or $r = q - 1$ before parenthesizing)
+  \begin{equation}\label{eq:T4-general-E}
+  E_r := \left(\bigwedge_{r' > r} \bigwedge_{v \in S_{r,r'}} x_v\right) \wedge \left(\bigwedge_{r' < r} \Bigl(Px_{v_{r',r}} \wedge \bigwedge_{v \in S_{r',r} \setminus \{v_{r',r}\}} x_v\Bigr)\right).
+  \end{equation}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (i), leaf count.} Let $c_{\mathrm{free}} \in \{0, 1, 2\}$ denote the number of $C$-factors ($C_*$, $C_{\mathrm{alt}}$) included in $\Gemb(b, q)$. There are $4\binom{b}{2} - 2b - 2c_{\mathrm{free}}$ untouched $D_X$ clauses of $2$ leaves each, $c_{\mathrm{free}}$ $C$-factors of $4$ leaves each (which cancel the $-4c_{\mathrm{free}}$), factors $F_0, \dots, F_{b-1}$ summing to $2m + 2b$ leaves, factors $H_0, \dots, H_{q-1}$ summing to $s_E + 3q$ leaves, and factors $H_q, \dots, H_{b-1}$ summing to $4(b - q)$ leaves. Adding yields
+\[
+8\binom{b}{2} - 4b + 2m + 2b + s_E + 3q + 4b - 4q = 4b^2 + 2(m - b) + s_E - q.
+\]
+
+\emph{Part (i), exactness on $R_k^n$.} Let $z \in R_k^n$. If some block $C_i$ is inconsistent under $z$, then $Z_i(z) = \bot$ and $F_i(z) = \bot$, so $\Gemb(b, q)(z) = \bot$. Assume henceforth that $Z_i(z) = u_i(z) \in R_k$ for all $i \in \ZZ_b$, and suppress the argument $z$ when writing evaluations. Let $S := \{i \in \ZZ_b : u_i \in \Anf\}$.
+
+\emph{Disjoint support ($S = \emptyset$).} Every $u_i = Pu_i = e$. Every $F_i$, $H_i$, and $C$-factor has the form $e \vee (e \wedge \cdots) = e$ by absorption, and every untouched $D_X$ clause equals $e \vee e = e$. Hence $\Gemb(b, q) = e$.
+
+\emph{Target cell ($z \in g$).} By~(P0), $E_r = e$ for $0 \le r < q$, so $Q_i = \top$ for every $i \in \ZZ_b$. Because the atoms $u_0, \dots, u_{b-1}$ lie in pairwise distinct pairs of $\Anf$, every disjunction $u_p \vee u_r$ ($p \ne r$) equals $\top$, so every $F_i$, $H_i$, $C$-factor, and untouched $D_X$ clause equals $\top$. Thus $\Gemb(b, q) = \top$.
+
+\emph{Merged non-fixed pair.} Suppose there exist distinct $p, r \in S$ with $u_p \in \{u_r, Pu_r\}$. First consider the opposite-sign case $u_p = c \in \Anf$ and $u_r = Pc$. Examine the two clauses $u_p \vee Pu_r$ and $u_r \vee Pu_p$. Each is either untouched (evaluating to $c \vee c = c$ and $Pc \vee Pc = Pc$, respectively) or forms the outer pair of an $H$-factor or $C$-factor $\ell_1 \vee (\ell_2 \wedge M)$ with $\ell_1 = \ell_2$ (evaluating to $c \vee (c \wedge M) = c$ and $Pc \vee (Pc \wedge M') = Pc$ by absorption). Hence $\Gemb(b, q) \le c \wedge Pc = \bot$.
+
+Next consider the same-sign case $u_p = u_r = c \in \Anf$. Because no $(-,-)$ clause is ever replaced, the untouched clause $Pu_p \vee Pu_r$ evaluates to $Pc$. Examine the $(+,+)$ clause $u_p \vee u_r$, which equals $c$.
+\begin{itemize}
+\item If $u_p \vee u_r$ is untouched, it evaluates to $c$, giving $\Gemb(b, q) \le c \wedge Pc = \bot$.
+\item If $u_p \vee u_r$ is the inner pair of $F_i = u_i \vee (Pu_i \wedge (u_p \vee u_r))$ (where $i \notin \{p, r\}$), then if $u_i = Pc$ we reduce to the opposite-sign case on $\{i, p\}$. Otherwise $Pu_i \ne c$, so $Pu_i \wedge c = \bot$ and $F_i = u_i \ne Pc$, giving $F_i \wedge (Pu_p \vee Pu_r) = u_i \wedge Pc = \bot$.
+\item If $u_p \vee u_r$ is the inner pair of $C_*$ or $C_{\mathrm{alt}}$, written $u_\alpha \vee (Pu_\gamma \wedge (u_p \vee u_r))$ (which occurs only for $b \ge 5$, so $\alpha, \gamma, p, r$ are pairwise distinct in $\ZZ_b$), then if $u_\alpha = Pc$ or $u_\gamma = Pc$ we reduce to the opposite-sign case with $p$. Otherwise $Pu_\gamma \ne c$ and $u_\alpha \ne Pc$, so the factor equals $u_\alpha$ and meets $Pc$ to $\bot$.
+\end{itemize}
+
+\emph{Distinct pairs, full support ($S = \ZZ_b$), $z|_B \ne e^h$.} By~(P1) and $q \ge 3$, there exist distinct $r, r' \in \{0, \dots, q - 1\}$ with $E_r = E_{r'} = \bot$. Then $Q_r = \bot \vee u_r = u_r$, and since $j_2(r) \ne r$, we have $Pu_{j_2(r)} \wedge u_r = \bot$, giving $H_r = u_{j_1(r)}$. Likewise $H_{r'} = u_{j_1(r')}$. Because $i \mapsto j_1(i)$ is injective, $u_{j_1(r)}$ and $u_{j_1(r')}$ lie in distinct pairs, so $H_r \wedge H_{r'} = \bot$.
+
+\emph{Distinct pairs, proper nonempty support ($1 \le |S| \le b - 1$).} Pick any $i_* \in \ZZ_b \setminus S$. Then $F_{i_*} = e \vee (e \wedge \cdots) = e$. It therefore suffices to exhibit a factor evaluating to some $u_j$ with $j \in S$, since $e \wedge u_j = \bot$. Write $w \in \{0, 1\}^{\ZZ_b}$ with $w_i := [i \in S]$. Direct evaluation (using that $\{u_i : i \in S\}$ lie in pairwise distinct pairs) shows that a factor evaluates to an element of $\{u_j : j \in S\}$ whenever any of the following four firing conditions holds.
+\begin{itemize}[leftmargin=3.0em]
+\item[(R1)] For some $F_i = u_i \vee (Pu_i \wedge (u_{p_1} \vee u_{p_2}))$, we have $(w_i, w_{p_1}, w_{p_2}) = (1, 0, 0)$ (yielding $u_i$).
+\item[(R2a)] For some $H_i = u_{j_1(i)} \vee (Pu_{j_2(i)} \wedge Q_i)$, we have $(w_i, w_{j_1(i)}, w_{j_2(i)}) = (0, 1, 1)$ and either $i \ge q$ or $E_i \in \{e, \bot\}$ (then $Q_i = e$, $Pu_{j_2(i)} \wedge e = \bot$, yielding $u_{j_1(i)}$).
+\item[(R2b)] For some $H_i$ with $i < q$, we have $(w_i, w_{j_1(i)}) = (1, 1)$ and $E_i = \bot$ (then $Q_i = u_i$, and $Pu_{j_2(i)} \wedge u_i = \bot$ whether $w_{j_2(i)}$ is $0$ or $1$, yielding $u_{j_1(i)}$).
+\item[(R3)] For a present $C$-factor $u_\alpha \vee (Pu_\gamma \wedge (u_\delta \vee u_\zeta))$, we have $w_\alpha = w_\gamma = 1$ and $w_\delta = w_\zeta = 0$ (yielding $u_\alpha$).
+\end{itemize}
+Note that by~(P0)--(P1), whether $z|_B = e^h$ or $z|_B \ne e^h$, at most one $r \in \{0, \dots, q - 1\}$ satisfies $E_r \notin \{e, \bot\}$ (in which case $E_r \in \Anf$), and whenever one does, every $s \in \{0, \dots, q - 1\} \setminus \{r\}$ satisfies $E_s = \bot$. We check that at least one rule fires in each of the three cases for $b$.
+\begin{itemize}
+\item \emph{$b = 3$ ($q = 3$).} If $|S| = 1$, say $S = \{i\}$, then~(R1) fires at $F_i$. If $|S| = 2$, say $S = \{i + 1, i + 2\}$, then either $E_i \in \{e, \bot\}$ (so~(R2a) fires at $H_i$) or $E_i \notin \{e, \bot\}$, which forces $E_{i+1} = \bot$ and triggers~(R2b) at $H_{i+1}$ since $(w_{i+1}, w_{i+2}) = (1, 1)$.
+\item \emph{$b = 4$ ($q \in \{3, 4\}$).} If $|S| = 1$, (R1) fires at the unique element of $S$. If $|S| = 2$ and $S = \{i, i + 1\}$ is adjacent, (R1) fires at $F_i$. If $S = \{1, 3\}$, both $H_0$ and $H_2$ satisfy $(w_i, w_{j_1(i)}, w_{j_2(i)}) = (0, 1, 1)$, and at most one of $E_0, E_2$ lies outside $\{e, \bot\}$, so~(R2a) fires. If $S = \{0, 2\}$, both $H_1$ and $H_3$ satisfy $(0, 1, 1)$. When $q = 3$, $H_3$ fires via $3 \ge q$, and when $q = 4$, at most one of $E_1, E_3$ lies outside $\{e, \bot\}$, so~(R2a) fires. If $|S| = 3$, let $i_0$ be the unique index with $w_{i_0} = 0$. If $i_0 \ge q$ or $E_{i_0} \in \{e, \bot\}$, (R2a) fires at $H_{i_0}$. Otherwise $i_0 < q$ and $E_{i_0} \notin \{e, \bot\}$, forcing $E_r = \bot$ for all $r \in \{0, \dots, q - 1\} \setminus \{i_0\}$. Choose $r = 2$ if $i_0 \in \{0, 1\}$, $r = 0$ if $i_0 = 2$, and $r = 1$ if $i_0 = 3$ (which forces $q = 4$). In every case $r < q$ and $i_0 \notin \{r, j_1(r)\}$, so $(w_r, w_{j_1(r)}) = (1, 1)$ and~(R2b) fires at $H_r$.
+\item \emph{$b \ge 5$ ($3 \le q \le b$).} Suppose for contradiction that no rule fires. Since~(R1) does not fire, $w$ contains no cyclic triple $(1, 0, 0)$. Because $w$ is neither all-$0$ nor all-$1$, $w$ contains no cyclic pair $(0, 0)$ either. If $w$ also contains no cyclic triple $(0, 1, 1)$, then $w$ avoids both $(0, 0)$ and $(1, 1)$, so $w$ strictly alternates between $0$ and $1$. Thus $b$ is even ($b \ge 6$), and either $(w_{q-3}, w_{q-2}, w_{q-1}, w_q) = (0, 1, 0, 1)$ (so $C_*$ fires by~(R3)) or $(w_{q-1}, w_q, w_{q+1}, w_{q+2}) = (1, 0, 1, 0)$ (so $C_{\mathrm{alt}}$ fires by~(R3)), a contradiction.
+
+Otherwise $w$ contains a cyclic triple $(w_{i_0}, w_{i_0 + 1}, w_{i_0 + 2}) = (0, 1, 1)$ for some $i_0 \in \{0, \dots, b - 1\}$. Because~(R2a) fails at $H_{i_0}$, we must have $i_0 \in \{0, \dots, q - 1\}$ and $E_{i_0} \notin \{e, \bot\}$, forcing $E_j = \bot$ for all $j \in \{0, \dots, q - 1\} \setminus \{i_0\}$. Since $(w_{i_0 + 1}, w_{i_0 + 2}) = (1, 1)$ and $i_0 + 1 \not\equiv i_0 \pmod b$, failure of~(R2b) forces $i_0 + 1 \bmod b \notin \{0, \dots, q - 1\}$. This is already impossible if $q = b$. If $q < b$, it forces $i_0 = q - 1$, giving $w_{q-1} = 0$, $w_q = 1$, and $w_{q+1} = 1$. Since $w$ avoids $(0, 0)$, we have $w_{q-2} = 1$. Because $q \ge 3$, the index $q - 3$ lies in $\{0, \dots, q - 2\} = \{0, \dots, q - 1\} \setminus \{i_0\}$, so $E_{q-3} = \bot$. Failure of~(R2b) at $H_{q-3}$ gives $(w_{q-3}, w_{q-2}) \ne (1, 1)$, hence $w_{q-3} = 0$. Therefore $(w_{q-3}, w_{q-2}, w_{q-1}, w_q) = (0, 1, 0, 1)$, and because $q < b$, the factor $C_*$ is present and fires by~(R3), a contradiction.
+\end{itemize}
+
+\emph{Part (ii), admissibility.} Every conjunction of literals is nonempty and evaluates on $R_k^h$ into $R_k \cup \{\bot\}$, with~(P0) immediate. Substituting each $s_E$ into~\eqref{eq:T4-leaves} using $m = n - h$ produces the stated leaf counts. Fix $z_B \in R_k^h \setminus \{e^h\}$.
+
+In family~(e), each $v \in S_{r,r'}$ appears once in $E_r$ and once in $E_{r'}$, so $s_E = 2h$, and each $E_r$ has at least $2(q - 1) \ge 4$ literals. For any $0 \le r < r' < q$, choose $w_{r,r'} \in S_{r,r'} \setminus \{v_{r,r'}\}$. If both $E_r(z_B) = c_r \in R_k$ and $E_{r'}(z_B) = c_{r'} \in R_k$, then every literal of $E_r$ evaluates to $c_r$ and every literal of $E_{r'}$ evaluates to $c_{r'}$, giving $c_r = z_{v_{r,r'}} = z_{w_{r,r'}}$ and $c_{r'} = Pz_{v_{r,r'}} = z_{w_{r,r'}}$. Hence $Pc_r = c_r$, forcing $c_r = c_{r'} = e$. Therefore at most one $E_r(z_B)$ lies in $\Anf$, and if one does, every other $E_{r'}(z_B)$ equals $\bot$. If no $E_r(z_B)$ lies in $\Anf$, pick $v^* \in B$ with $z_{v^*} \in \Anf$, say $v^* \in S_{r,r'}$. Both $E_r$ and $E_{r'}$ contain a literal of $v^*$, so neither can equal $e$, forcing $E_r(z_B) = E_{r'}(z_B) = \bot$.
+
+In families~(a)--(d), $E_2$ contains a complementary pair $x_u \wedge Px_u$, so $E_2(z_B) \in \{e, \bot\}$ always.
+\begin{itemize}
+\item If $E_0(z_B) = c \in \Anf$, then $z_0 = z_1 = c$, forcing $E_1(z_B) = \bot$ (since $E_1$ contains $x_0 \wedge Px_1$), and $z_0 = c$ (for $h \in \{2, 3\}$) or $z_2 = c$ (for $h \in \{4, 5\}$) forces $E_2(z_B) = \bot$.
+\item If $E_1(z_B) = c \in \Anf$, then $z_0 = c$ and $z_1 = Pc$, forcing $E_0(z_B) = \bot$ (since $E_0$ contains $x_0 \wedge x_1$), and $z_0 = c$ (for $h \in \{2, 3\}$), $z_3 = c$ (for $h = 4$), or $z_4 = c$ (for $h = 5$) together with $E_2(z_B) \in \{e, \bot\}$ forces $E_2(z_B) = \bot$.
+\item If none of $E_0(z_B), E_1(z_B), E_2(z_B)$ lies in $\Anf$, then every variable $x_v$ ($0 \le v < h$) appears in at least two of $\{E_0, E_1, E_2\}$. Explicitly, for $h = 2$ the index sets containing $x_0, x_1$ are $\{0, 1, 2\}, \{0, 1\}$, for $h = 3$ the index sets containing $x_0, x_1, x_2$ are $\{0, 1, 2\}, \{0, 1\}, \{1, 2\}$, for $h = 4$ they are $\{0, 1\}, \{0, 1\}, \{0, 2\}, \{1, 2\}$, and for $h = 5$ they are $\{0, 1\}, \{0, 1\}, \{0, 2\}, \{0, 2\}, \{1, 2\}$. Any $v^* \in B$ with $z_{v^*} \in \Anf$ therefore forces at least two entries of $(E_0, E_1, E_2)$ to equal $\bot$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Explicit Benchmark Guards}\label{subsec:examples}
+
+\begin{example}[Optimal embedded guards]\label{ex:benchmarks}
+Theorem~\ref{thm:T4} yields the following explicit optimal exact guards, each matching Theorem~\ref{thm:T3} for every $k \ge b$.
+\begin{enumerate}
+\item \emph{Cell $(0, 0, 1, 2, 3)$ ($b = 3$, $h = 2$, $m = 3$, $n = 5$, $39$ leaves).} Here $L_{\LR} = 46$ and $\lcnt(\Gstar) = 40$. Put $E_0 = x_0 \wedge x_1$, $E_1 = x_0 \wedge Px_1$, $E_2 = x_0 \wedge Px_0$, and $(u_0, u_1, u_2) = (x_2, x_3, x_4)$. The guard $\Gemb(3, 3)$ is
+\begin{align*}
+&\bigl(u_1 \vee (Pu_2 \wedge (E_0 \vee u_0))\bigr) \wedge \bigl(u_2 \vee (Pu_0 \wedge (E_1 \vee u_1))\bigr) \\
+&\quad \wedge \bigl(u_0 \vee (Pu_1 \wedge (E_2 \vee u_2))\bigr) \wedge \bigl(u_0 \vee (Pu_0 \wedge (u_1 \vee u_2))\bigr) \\
+&\quad \wedge \bigl(u_1 \vee (Pu_1 \wedge (u_2 \vee u_0))\bigr) \wedge \bigl(u_2 \vee (Pu_2 \wedge (u_0 \vee u_1))\bigr) \\
+&\quad \wedge (Pu_1 \vee u_2) \wedge (Pu_1 \vee Pu_2) \wedge (Pu_2 \vee u_0) \\
+&\quad \wedge (Pu_2 \vee Pu_0) \wedge (Pu_0 \vee u_1) \wedge (Pu_0 \vee Pu_1),
+\end{align*}
+with $(5 + 5 + 5) + (4 + 4 + 4) + 12 = 39$ leaves.
+\item \emph{Cell $(0, 0, 1, -1, 2, 3)$ ($b = 3$, $h = 2$, $m = 4$, $n = 6$, $41$ leaves).} Here $L_{\LR} = 54$ and $\lcnt(\Gstar) = 42$. Set $(u_0, u_1, u_2) = (x_2, x_4, x_5)$ and $Z_0 = x_2 \wedge Px_3$. Replacing $u_0$ by $Z_0$ in the first two positions of $F_0 = Z_0 \vee (PZ_0 \wedge (u_1 \vee u_2))$ inside the formula above adds $2$ leaves, giving $41$ leaves.
+\item \emph{Cell $(0^6, 1, 2, 3)$ ($b = 3$, $h = 6$, $m = 3$, $n = 9$, $45$ leaves).} Here $L_{\LR} = 62$ and $\lcnt(\Gstar) = 48$. Using the same $b = 3$ skeleton with the partition $S_{0,1} = \{0, 1\}$, $S_{0,2} = \{2, 3\}$, $S_{1,2} = \{4, 5\}$ and distinguished vertices $0, 2, 4$ in~\eqref{eq:T4-general-E} gives
+\[
+E_0 = x_0 \wedge x_1 \wedge x_2 \wedge x_3, \qquad E_1 = Px_0 \wedge x_1 \wedge x_4 \wedge x_5, \qquad E_2 = Px_2 \wedge x_3 \wedge Px_4 \wedge x_5,
+\]
+with $s_E = 12$ and leaf count $36 + 0 + 12 - 3 = 45$. In this guard, $\cA_B(t) = 3 + 3 + 3 = 9$ and $\cE_B(t) = 3$, so $B_B(t) = 15 = 2 \cdot 6 + 3$, attaining Lemma~\ref{lem:L4} at $h = 6$.
+\item \emph{Cell $(0^{12}, 1, 2, 3, 4)$ ($b = 4$, $h = 12$, $m = 4$, $n = 16$, $84$ leaves).} Here $L_{\LR} = 114$ and $\lcnt(\Gstar) = 88$. Partitioning $\{0, \dots, 11\}$ into $\binom{4}{2} = 6$ disjoint pairs $S_{r,r'}$ gives $s_E = 24$, and $\Gemb(4, 4)$ has $64 + 0 + 24 - 4 = 84$ leaves.
+\end{enumerate}
+\end{example}
+
+\subsection{Initial Classification from Strict Admissibility}\label{subsec:classification}
+
+\begin{theorem}[Classification of strict-admissibility exact regimes]\label{thm:T5}
+For every $k \ge b \ge 1$, every $h \ge 0$, and every cell $g \in \Cell(k, n)$ with arbitrary block sizes $c_1, \dots, c_b \ge 1$ ($m = \sum_{i=1}^b c_i$, $n = h + m$), the exact raw-leaf complexity is given in six regimes as follows.
+\begin{enumerate}
+\item For $b = 1$, $\Lmin(k, g) = 2n$ if $h = 0$, $\Lmin(k, g) = 2n + 2$ if $h \ge 1$ and $c_1 = 1$, and $\Lmin(k, g) = 2n + 4$ if $h \ge 1$ and $c_1 \ge 2$.
+\item For $b = 2$ and $0 \le h \le 5$, $\Lmin(k, g) = 4b^2 + 2(n - b) = 2n + 12$.
+\item For $b \ge 3$ and $h \in \{0, 1\}$, $\Lmin(k, g) = 4b^2 + 2(n - b)$.
+\item For $b \ge 3$ and $h = 2$, $\Lmin(k, g) = 4b^2 + 2(n - b) - 1$.
+\item For $b = 3$ and $h \in \{4, 5\}$, $\Lmin(k, g) = 4b^2 + 2(n - b) - 2 = 2n + 28$.
+\item For $b \ge 3$ and $h \ge b(b - 1)$, $\Lmin(k, g) = 4b^2 + 2n - 3b = 4b^2 + 2(n - b) - b$.
+\end{enumerate}
+For the remaining regimes under strict admissibility alone, Proposition~\ref{prop:gamma-star} gives $\Lmin(k, g) \le 2n + 12$ for $b = 2$ and $h \ge 6$, while Theorem~\ref{thm:T4} gives $\Lmin(k, g) \le 4b^2 + 2(n - b) - \delta(b, h)$ for $b \ge 3$ and $3 \le h < b(b - 1)$, where $\delta(b, 3) = 1$, $\delta(b, 4) = \delta(b, 5) = 2$, and $\delta(b, h) = \max\{3 \le q \le b : q(q - 1) \le h\}$ for $h \ge 6$. Section~\ref{sec:complete} closes all of these remaining regimes exactly.
+\end{theorem}
+
+\begin{proof}
+Part~(i) is Theorem~\ref{thm:T1}. Parts~(ii) and~(iii) combine Theorems~\ref{thm:T2} and~\ref{thm:T3}(i). Part~(iv) combines Theorem~\ref{thm:T3}(ii)--(iii) with Theorem~\ref{thm:T4}(ii)(a). Part~(v) combines Theorem~\ref{thm:T3}(ii) with Theorem~\ref{thm:T4}(ii)(c)--(d). Part~(vi) combines Theorem~\ref{thm:T3}(ii)--(iii) (using $b(b - 1) \ge 6$ for $b = 3$, and $b(b - 1) \ge b + 1$ for $b \ge 4$) with Theorem~\ref{thm:T4}(ii)(e) at $q = b$. In the remaining regimes, Proposition~\ref{prop:gamma-star} supplies the upper bound for $b = 2$ and $h \ge 6$, and Theorem~\ref{thm:T4}(ii)(b)--(e) supplies the upper bound $4b^2 + 2(n - b) - \delta(b, h)$ for $b \ge 3$ and $3 \le h < b(b - 1)$.
+\end{proof}
+
+\begin{remark}[Independence of the ambient carrier rank]\label{rem:k-indep}
+In every regime~(i)--(vi) of Theorem~\ref{thm:T5}, $\Lmin(k, g)$ depends only on $(b, h, m)$ (and on whether $c_1 = 1$ when $b = 1$, $h \ge 1$), taking the same value at $k = b$ and at every $k > b$. Theorem~\ref{thm:G} extends this rank independence to all cells without exception. Note also that in regime~(vi), $\Gemb(b, b)$ saves $b$ leaves over $\Gstar$ and $6(m - b) + 2h + b + 2$ leaves over $L_{\LR}(g)$.
+\end{remark}

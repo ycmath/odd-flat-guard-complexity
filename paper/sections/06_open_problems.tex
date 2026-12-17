@@ -1,0 +1,15 @@
+\section{Open Problems}\label{sec:open}
+
+Theorems~\ref{thm:A}, \ref{thm:G}, and~\ref{thm:H} completely resolve raw-leaf formula complexity for exact guards on odd flat carriers, both in the constant-free clone $\Clone(n)$ and over $\{\wedge, \vee, P, e\}$, together with full ambient-rank independence. Three natural problems remain open.
+
+\begin{openproblem}[Exact circuit binary-gate complexity]\label{op:dag}
+Theorem~\ref{thm:T6}(ii) shows $\max(n - 1, b^2) \le \SDAG(k, g) \le 3b^2 + n - 1$ and $\SDAGp(k, g) \le 4b^2 + n + m - 2b - 1$ for $b \ge 2$, together with linear bounds for $b = 1$. Determine the exact values of $\SDAG(k, g)$ (with unrestricted free unary $P$-gates) and $\SDAGp(k, g)$ (with unary $P$ restricted to input literals) across all cell signatures, including any residual additive gap beyond the leading quadratic term in $b$.
+\end{openproblem}
+
+\begin{openproblem}[Sharpening the additive formula-depth constant]\label{op:depth}
+Theorem~\ref{thm:T6}(i) proves $\lceil \log_2 \Lmin(k, g) \rceil \le \Dmin(k, g) \le \lceil \log_2 \Lmin(k, g) \rceil + 4$ uniformly for all $k \ge b \ge 1$ and $g \in \Cell(k, n)$ (and already achieves gap at most $2$ when $b = 1$). Determine the least absolute constant $C_{\mathrm{depth}} \in \{0, 1, 2, 3, 4\}$ such that $\Dmin(k, g) \le \lceil \log_2 \Lmin(k, g) \rceil + C_{\mathrm{depth}}$ holds for all cells, or determine $\Dmin(k, g)$ exactly.
+\end{openproblem}
+
+\begin{openproblem}[Raw-leaf complexity of general clone operations]\label{op:general-clone}
+Exact guards isolate a single $W_k$-orbit in $R_k^n$ and form the basic components of constant-free normal forms on $(M_k, \wedge, \vee, P)$~\cite{Yang2026R20,Yang2026R24}. Determine the minimum raw-leaf formula size (and corresponding circuit size) of general $W_k$-equivariant operations in the constant-free clone over $M_k$, including Boolean combinations of multiple cell guards and worst-case clone operations as a function of $n$ and $k$.
+\end{openproblem}

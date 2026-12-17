@@ -1,0 +1,160 @@
+\section{Secondary Complexity Measures and Constants}\label{sec:secondary}
+
+Beyond raw-leaf formula size, we record quantitative bounds on formula depth, directed acyclic graph (circuit) size, and formula size when carrier constants are adjoined to the signature. Throughout this section, $\lceil \log_2 1 \rceil = 0$.
+
+\subsection{Formula Depth and Circuit Size}\label{subsec:depth-dag}
+
+\begin{definition}[Formula depth and circuit size]\label{def:depth-dag}
+The \emph{binary-gate formula depth} is the map $\depth \colon \Clone(n) \to \NN$ given recursively by
+\[
+\depth(x_v) := 0, \qquad \depth(Pt) := \depth(t), \qquad \depth(u \circ v) := 1 + \max\bigl(\depth(u), \depth(v)\bigr)
+\]
+for $\circ \in \{\wedge, \vee\}$. For $g \in \Cell(k, n)$, set
+\[
+\Dmin(k, g) := \min\bigl\{\depth(t) : t \in \Clone(n) \text{ is an exact guard for } g\bigr\}.
+\]
+A \emph{constant-free circuit} (DAG) over $\{x_0, \dots, x_{n-1}\}$ is a finite straight-line program whose gates are binary meets $\wedge$, binary joins $\vee$, and unary involutions $P$, with arbitrary fan-out and a designated output gate. Let $\SDAG(k, g)$ be the minimum number of binary gates in a constant-free circuit computing an exact guard for $g$ on $R_k^n$, and let $\SDAGp(k, g)$ be the corresponding minimum when unary $P$ is permitted only on input variables $x_v$.
+\end{definition}
+
+\begin{theorem}[Depth, circuit size, and adjoined constants]\label{thm:T6}
+Let $k \ge b \ge 1$, $h \ge 0$, and $g \in \Cell(k, n)$ with block sizes $c_1, \dots, c_b \ge 1$ ($m = \sum_{i=1}^b c_i$, $n = h + m$).
+\begin{enumerate}
+\item \emph{Formula depth.} For every $n \ge 1$, the minimum binary-gate depth satisfies the uniform additive bound
+\begin{equation}\label{eq:depth-uniform}
+\bigl\lceil \log_2 \Lmin(k, g) \bigr\rceil \le \Dmin(k, g) \le \bigl\lceil \log_2 \Lmin(k, g) \bigr\rceil + 4.
+\end{equation}
+In particular, $\Dmin(k, g) = \Theta(\log n)$ for all $n \ge 2$. More explicitly, balancing each individual associative conjunction of the constructions in Theorem~\ref{thm:T1} and Proposition~\ref{prop:gamma-star} yields the following upper bounds.
+  \begin{enumerate}
+  \item For $b = 1$ and $h = 0$, $\Dmin(k, g) \le \lceil \log_2 n \rceil + 1$.
+  \item For $b = 1$, $h \ge 1$, and $c_1 = 1$, $\Dmin(k, g) \le \lceil \log_2(h + 1) \rceil + 2$.
+  \item For $b = 1$, $h \ge 1$, and $c_1 \ge 2$, $\Dmin(k, g) \le \max\bigl(\lceil \log_2 c_1 \rceil + 1,\; \lceil \log_2(h + 1) \rceil + 2\bigr) + 1$.
+  \item For $b \ge 2$, writing $d_Q := 1$ if $h = 0$ and $d_Q := \lceil \log_2(h + 1) \rceil + 1$ if $h \ge 1$,
+  \[
+  \Dmin(k, g) \le \max\!\Bigl(4 + \Bigl\lceil \log_2 \binom{b}{2} \Bigr\rceil,\;\; 3 + \lceil \log_2 b \rceil + \max\!\bigl(\max_i \lceil \log_2 c_i \rceil,\; d_Q\bigr)\Bigr).
+  \]
+  \end{enumerate}
+\item \emph{Circuit binary-gate size.} Globally, $\SDAG(k, g) = \Theta(n + b^2)$. Specifically, for all $b \ge 1$,
+\[
+\SDAG(k, g) \ge \max(n - 1, b^2).
+\]
+For $b = 1$, the upper bounds are
+\[
+\begin{aligned}
+\SDAG(k, g) &\le \begin{cases} n & \text{if } h = 0, \\ n + 1 & \text{if } h \ge 1,\; c_1 = 1, \\ n + 3 & \text{if } h \ge 1,\; c_1 \ge 2, \end{cases} \\[6pt]
+\SDAGp(k, g) &\le \begin{cases} 2n - 1 & \text{if } h = 0, \\ n + 2 & \text{if } h \ge 1,\; c_1 = 1, \\ n + c_1 + 3 & \text{if } h \ge 1,\; c_1 \ge 2. \end{cases}
+\end{aligned}
+\]
+For $b \ge 2$ and all $h \ge 0$,
+\[
+\SDAG(k, g) \le 3b^2 + n - 1, \qquad \SDAGp(k, g) \le 4b^2 + n + m - 2b - 1.
+\]
+\item \emph{Adjoining constants.}
+  \begin{enumerate}
+  \item Extending the term signature by the nullary constants $\bot$ and $\top$ (counting each constant leaf as $1$ in total leaf count and $0$ in variable-leaf count) preserves every attainable threshold $L \in \NN$ for both measures: an exact guard over $\{\wedge, \vee, P, \bot, \top\}$ of variable-leaf count (respectively total leaf count) at most $L$ exists if and only if an exact guard in $\Clone(n)$ of leaf count at most $L$ exists. Thus both minima equal $\Lmin(k, g)$.
+  \item Extending the term signature by the nullary constant $e$ (counting each occurrence of $e$ as $1$ in total leaf count and $0$ in variable-leaf count) yields $T_0$-safe exact guards on $R_k^n$ achieving $4b^2 + 2n - 3b$ variable leaves and $4b^2 + 2(n - b)$ total leaves for every $b \ge 2$ and $h \ge 0$ (while the constant-free optimal guards of Theorem~\ref{thm:A} supply the separate total-leaf bound $\Lmin(k, g)$). For $b = 1$, the single-guard variable-leaf and total-leaf counts match Table~\ref{tab:e-exact}, with every witness except $y_0 \vee e$ at $b = 1$, $h = 0$, $c_1 = 1$ satisfying boundary safety $t(\bot^n) = \bot$. (Theorem~\ref{thm:H} shows that all variable-leaf and total-leaf bounds in Table~\ref{tab:e-exact} are exact, with separate witnesses in general for $b \ge 2$.)
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Proof of Theorem~\ref{thm:T6}}\label{subsec:proof-T6}
+
+\begin{proof}
+\emph{Part (i).} Structural induction gives $\lcnt(t) \le 2^{\depth(t)}$ for every $t \in \Clone(n)$, yielding $\Dmin(k, g) \ge \lceil \log_2 \Lmin(k, g) \rceil \ge \lceil \log_2 n \rceil$. (For $n = 1$, $b = 1$, $h = 0$, $c_1 = 1$, Theorem~\ref{thm:T1} gives $\Lmin = 2$ and $\Dmin = 1$.) For the upper bounds, parenthesize every associative conjunction of $r \ge 1$ operands as a balanced binary tree of depth $\lceil \log_2 r \rceil$.
+\begin{itemize}
+\item For $b = 1$, $h = 0$, the guard $Z \vee PZ$ of Theorem~\ref{thm:T1} has depth $\lceil \log_2 n \rceil + 1$.
+\item For $b = 1$, $h \ge 1$, $c_1 = 1$, $E$ has depth $\lceil \log_2(h + 1) \rceil$, so $(E \vee y_{r_1}) \wedge (E \vee Py_{r_1})$ has depth $\lceil \log_2(h + 1) \rceil + 2$.
+\item For $b = 1$, $h \ge 1$, $c_1 \ge 2$, meeting $Z \vee PZ$ with $(E \vee y_{r_1}) \wedge (E \vee Py_{r_1})$ gives depth $\max(\lceil \log_2 c_1 \rceil + 1, \lceil \log_2(h + 1) \rceil + 2) + 1$.
+\item For $b \ge 2$, each $D_X(u_i, u_j)$ has depth $3$ (four depth-$1$ joins combined by a balanced meet of depth $2$), so the balanced meet over all $\binom{b}{2}$ pairs has depth $3 + \lceil \log_2 \binom{b}{2} \rceil$. Each $Q_i$ in~\eqref{eq:gamma-star-Qi} has depth at most $d_Q$, so each $F_i = Z_i \vee (PZ_i \wedge Q_i)$ has depth at most $2 + \max(\lceil \log_2 c_i \rceil, d_Q)$. Taking a balanced meet of $F_0, \dots, F_{b-1}$ adds $\lceil \log_2 b \rceil$, and the final meet in~\eqref{eq:gamma-star} adds $1$ to both branches. Since $b, c_i, h \le n$, this upper bound is $O(\log n)$ for $n \ge 2$.
+\end{itemize}
+
+To establish the uniform additive bound~\eqref{eq:depth-uniform}, we first record the binary prefix-tree (Kraft) weighted-meet lemma: if terms $t_1, \dots, t_r \in \Clone(n)$ ($r \ge 1$) have depths $d_1, \dots, d_r$ and $M \in \NN$ satisfies $\sum_{j=1}^r 2^{d_j} \le 2^M$, then some binary meet tree over $\{t_1, \dots, t_r\}$ has depth at most $M$. By induction on $r$, the base case $r = 1$ gives $d_1 \le M$. For $r \ge 2$, reorder the operands (using associativity and commutativity of $\wedge$) so that $d_1 \le d_2 \le \dots \le d_r$, and replace $t_1, t_2$ by $t_1 \wedge t_2$ of depth $d_2 + 1$. Because $2^{d_2} < 2^{d_1} + 2^{d_2} \le 2^M$, we have $d_2 < M$, so $2^{M - d_2}$ and $2^{d_j - d_2}$ ($j \ge 3$) are integers while $0 < 2^{d_1 - d_2} \le 1$. Dividing $\sum_{j=1}^r 2^{d_j} \le 2^M$ by $2^{d_2}$ gives $1 + \sum_{j=3}^r 2^{d_j - d_2} < 2^{M - d_2}$, hence $2 + \sum_{j=3}^r 2^{d_j - d_2} \le 2^{M - d_2}$ by integrality, and multiplying back by $2^{d_2}$ yields $2^{d_2 + 1} + \sum_{j=3}^r 2^{d_j} \le 2^M$, completing the induction.
+
+For $b \ge 2$, apply this lemma to the $\binom{b}{2} + b$ balanced factors of $\Gstar$ in~\eqref{eq:gamma-star}. Note that $2^{\lceil \log_2 r \rceil} \le 2r$ for all $r \ge 1$, and for $h \ge 1$, the strict inequality $2^{\lceil \log_2(h + 1) \rceil} < 2(h + 1)$ between even integers gives $2^{\lceil \log_2(h + 1) \rceil} \le 2h$. Each of the $\binom{b}{2}$ factors $D_X(u_i, u_j)$ has depth $3$, contributing $8\binom{b}{2} = 4b(b - 1)$ in total. Each $F_i = Z_i \vee (PZ_i \wedge Q_i)$ satisfies $2^{\depth(F_i)} = 4\max(2^{\depth(Z_i)}, 2^{\depth(Q_i)})$. When $\depth(Q_i) = 1$ (either $h = 0$ or $i \ge 2$), $2^{\depth(F_i)} = 4\max(2^{\lceil \log_2 c_i \rceil}, 2) \le 8c_i$ for all $c_i \ge 1$. When $h \ge 1$ and $i \in \{0, 1\}$, we have $\depth(Q_i) = 1 + \lceil \log_2(h + 1) \rceil$, so $4 \cdot 2^{\depth(Q_i)} = 8 \cdot 2^{\lceil \log_2(h + 1) \rceil} \le 16h$, giving $2^{\depth(F_i)} \le 8c_i + 16h$. Summing over all factors and using $\Lmin(k, g) \ge 4b^2 + 2m + 2h - 3b$ (Theorem~\ref{thm:A}), we obtain
+\[
+\sum_j 2^{d_j} \le 4b(b - 1) + 8m + 32h \le 16(4b^2 + 2m + 2h - 3b) \le 16\,\Lmin(k, g),
+\]
+since the middle difference is $4b(15b - 11) + 24m > 0$. Taking $M := \lceil \log_2 \Lmin(k, g) \rceil + 4$ gives $2^M \ge 16\,\Lmin(k, g) \ge \sum_j 2^{d_j}$, proving~\eqref{eq:depth-uniform} for $b \ge 2$. For $b = 1$, Theorem~\ref{thm:T1} together with parts~(i)(a)--(c) directly gives $\lceil \log_2 n \rceil + 1 = \lceil \log_2 \Lmin \rceil$ when $h = 0$, $\lceil \log_2 n \rceil + 2 \le \lceil \log_2(2n + 2) \rceil + 1 = \lceil \log_2 \Lmin \rceil + 1$ when $h \ge 1$ and $c_1 = 1$, and $\max(\lceil \log_2 c_1 \rceil + 1, \lceil \log_2(h + 1) \rceil + 2) + 1 \le \lceil \log_2(2n + 4) \rceil + 2 = \lceil \log_2 \Lmin \rceil + 2$ when $h \ge 1$ and $c_1 \ge 2$ (using $c_1 < n + 2$ and $h + 1 < n + 2$).
+
+\emph{Part (ii), lower bound.} Let $\mathcal{C}$ be a constant-free circuit with $s$ binary gates computing an exact guard $f$ for $g$ on $R_k^n$. We first show $s \ge n - 1$ (trivial for $n = 1$). For $n \ge 2$, every coordinate $v \in [n]$ is essential for $f$ on $R_k^n$. We have $f(x^*) = \top$. If $v \in C$, replacing $x^*_v$ by $e$ exits $g$, yielding $\bot$ when $m \ge 2$ (at least one coordinate in $C$ stays non-fixed) and $e$ when $m = 1$ (disjoint support). Both outcomes differ from $\top$. If $v \in B$, replacing $x^*_v$ by $a_1$ leaves $x^*|_C$ unchanged and exits $g$, again giving value $\bot$. Consider the undirected graph on the $n$ input vertices and all gates of $\mathcal{C}$, connecting each gate to its direct operands. Unary $P$-gates have in-degree $1$, so adding a unary gate never decreases the number of connected components, whereas adding a binary gate (with its two incoming edges) reduces the number of connected components by at most $1$. Starting from $n$ isolated input vertices, after adding $s$ binary gates at least $n - s$ connected components remain. Because every input is essential, all $n$ inputs lie in the single connected component of the output gate, so $1 \ge n - s$, giving $s \ge n - 1$.
+
+Next we show $s \ge b^2$. For $b = 1$, a circuit with $0$ binary gates computes $P^\sigma x_v$ for some $v \in [n]$ and $\sigma \in \{0, 1\}$, which maps $x^*$ into $R_k$ and differs from $\top$, so $s \ge 1 = b^2$. Now assume $b \ge 2$, and classify the binary gates of $\mathcal{C}$ by the unordered pair of values $\{u(x^*), v(x^*)\}$ of their two input gates at $x^*$, using the pairwise disjoint buckets $d_{i,j}^+$, $d_{i,j}^-$ ($1 \le i < j \le b$), and $d_i^{\mathrm{int}} \cup \cE_i$ ($1 \le i \le b$). For each $1 \le i < j \le b$ and $\sigma \in \{0, 1\}$ ($\tau \in \{+, -\}$), let $\varphi \colon M_k \to M_k$ and $z \in R_k^n$ be the orbit-collapse map and word from the proof of Proposition~\ref{prop:cross-class}. Because $\varphi$ commutes with $P$ and preserves $p \circ q$ on every pair outside the $d_{i,j}^\tau$-bucket, if $\mathcal{C}$ contained zero binary gates in $d_{i,j}^\tau$, then induction in topological order would yield $\varphi(\gamma(x^*)) = \gamma(z)$ for every gate $\gamma$ of $\mathcal{C}$, contradicting $f(z) = \bot \ne \top = \varphi(f(x^*))$. (Notice that fan-out combined with internal $P$ prevents raising this count from $1$ to $2$ per bucket, because a single binary gate $\gamma = u_i \vee u_j$ together with $P\gamma = Pu_i \vee Pu_j$ yields $a_j \wedge \bar{a}_j = \bot$.)
+
+Similarly, for each $i \in \{1, \dots, b\}$, define $\psi_i \colon M_k \to M_k$ by $\psi_i(a_i) := \psi_i(\bar{a}_i) := e$ and $\psi_i(w) := w$ for all $w \in M_k \setminus \{a_i, \bar{a}_i\}$. Then $\psi_i$ commutes with $P$, and satisfies $\psi_i(p \circ q) = \psi_i(p) \circ \psi_i(q)$ on every pair $(p, q) \in M_k^2$ whose unordered pair lies outside $\bigl\{\{a_i, \bar{a}_i\}, \{e, a_i\}, \{e, \bar{a}_i\}\bigr\}$ (when $p \in \{a_i, \bar{a}_i\}$ and $q = p$, both sides equal $e$, when $q \in \{\bot, \top\}$, both sides agree for all four combinations of operation and bound, and when $q \in \Anf \setminus \{a_i, \bar{a}_i\}$, both sides equal $\bot$ for $\wedge$ and $\top$ for $\vee$). If $\mathcal{C}$ contained zero binary gates in $d_i^{\mathrm{int}} \cup \cE_i$, topological induction would yield $\psi_i(\gamma(x^*)) = \gamma(x^{(-i)})$ for every gate $\gamma$, contradicting $f(x^{(-i)}) = \bot \ne \top = \psi_i(f(x^*))$. Summing $1$ gate across each of the $2\binom{b}{2} + b = b^2$ pairwise disjoint buckets gives $s \ge b^2$.
+
+\emph{Part (ii), upper bounds.} For $b = 1$, share subexpressions in the guards of Theorem~\ref{thm:T1}. When $h = 0$, compute $Z$ in $c_1 - 1 = n - 1$ meets and output $Z \vee PZ$ ($n$ binary gates). With leaf-only $P$, also compute $PZ$ in $n - 1$ meets ($2n - 1$ binary gates). When $h \ge 1$ and $c_1 = 1$, compute $E$ in $h$ meets, compute $\gamma_1 := E \vee y_{r_1}$ in $1$ join, and use $PE(z) = E(z)$ (since $E(z) \in \{e, \bot\}$ on $R_k^n$) to write $E \vee Py_{r_1} = P\gamma_1$, outputting $\gamma_1 \wedge P\gamma_1$ ($h + 2 = n + 1$ binary gates). With leaf-only $P$, compute $E \vee Py_{r_1}$ explicitly ($n + 2$ binary gates). When $h \ge 1$ and $c_1 \ge 2$, combining the two pieces with one final meet uses $(c_1 - 1) + 1 + h + 2 + 1 = n + 3$ binary gates with internal $P$, and $(2c_1 - 1) + (h + 3) + 1 = n + c_1 + 3$ with leaf-only $P$.
+
+For $b \ge 2$, share subexpressions in $\Gstar$ from~\eqref{eq:gamma-star} in four stages.
+\begin{itemize}
+\item Compute all $Z_i$ in $\sum_{i=0}^{b-1} (c_i - 1) = m - b$ meets, and compute $E$ in $h$ meets (taking $0$ gates when $h = 0$).
+\item Compute all $Q_i$ in $b$ joins, and compute all $F_i = Z_i \vee (PZ_i \wedge Q_i)$ in $2b$ binary gates (obtaining $PZ_i$ via an internal $P$-gate).
+\item For each pair $0 \le i < j < b$, compute $u_i \vee u_j$ and $u_i \vee Pu_j$ in $2\binom{b}{2}$ joins, deriving $Pu_i \vee Pu_j = P(u_i \vee u_j)$ and $Pu_i \vee u_j = P(u_i \vee Pu_j)$ via internal $P$-gates.
+\item Combine the $b$ factors $F_i$ and $4\binom{b}{2}$ clauses of the $D_X$ factors in $b + 4\binom{b}{2} - 1$ outer meets.
+\end{itemize}
+The total binary-gate count (valid for both $h = 0$ and $h \ge 1$) is
+\[
+(m - b) + h + 3b + 2\binom{b}{2} + b + 4\binom{b}{2} - 1 = n + 3b + 3b(b - 1) - 1 = 3b^2 + n - 1.
+\]
+When $P$ is restricted to leaves, add $m - b$ meets to compute each $PZ_i$ and $2\binom{b}{2} = b^2 - b$ joins to compute each $Pu_i \vee Pu_j$ and $Pu_i \vee u_j$, yielding $4b^2 + n + m - 2b - 1$ binary gates. Because $b \le m \le n$, we have $3b^2 + n - 1 = O(n + b^2)$.
+
+\emph{Part (iii).} For~(a), the reverse implication holds directly by embedding $\Clone(n)$ into the extended term algebra without changing evaluation or leaf count. For the forward implication, apply the identity-preserving rewrites $u \wedge \bot \to \bot$, $\bot \wedge u \to \bot$, $u \vee \top \to \top$, $\top \vee u \to \top$, $u \wedge \top \to u$, $\top \wedge u \to u$, $u \vee \bot \to u$, $\bot \vee u \to u$, $P\bot \to \bot$, and $P\top \to \top$ until a normal form is reached. Each step strictly decreases the total number of symbols and never increases either the variable-leaf count or the total leaf count (and the variable-leaf count is always at most the total leaf count). Because every exact guard satisfies $t(x^*) = \top$ and $t(e^n) = e$, the normal form cannot be the constant $\bot$ or $\top$, so it lies in $\Clone(n)$ with leaf count at most the original variable-leaf count.
+
+For~(b), define $E_e := \bigl(\bigwedge_{v \in B} x_v\bigr) \wedge e$ whenever $h \ge 1$, having $h$ variable leaves and $h + 1$ total leaves. On $R_k^n$, $E_e(z) = e$ if $z|_B = e^h$ and $E_e(z) = \bot$ otherwise, and $E_e(\bot^n) = \bot$. For $b \ge 2$, replace each $u_{i+1} \vee Pu_{i+1}$ in $\Gstar$ by $u_{i+1} \vee e$ ($1$ variable leaf, $2$ total leaves) and replace $E \vee u_{i+1}$ by $E_e \vee u_{i+1}$ ($h + 1$ variable leaves, $h + 2$ total leaves). Because $u_{i+1} \vee e$ equals $\top$ when $u_{i+1} \in \Anf$ and equals $e$ when $u_{i+1} = e$, every evaluation step in the proof of Proposition~\ref{prop:gamma-star} remains unchanged on $R_k^n$. Each of the $b$ indices saves $1$ variable leaf while preserving total leaf count, yielding $4b^2 + 2(n - b) - b = 4b^2 + 2n - 3b$ variable leaves and $4b^2 + 2(n - b)$ total leaves. Since $Z_i(\bot^n) = \bot$, each $F_i(\bot^n) = \bot$, preserving boundary safety. For example, the $2$-ary cell $(1, 2)$ takes $14$ variable leaves and $16$ total leaves, strictly below the constant-free minimum $16$.
+
+For $b = 1$, taking $y_0 \vee e$ ($h = 0$, $c_1 = 1$) gives $1$ variable leaf and $2$ total leaves, sending $\Anf \to \top$ and $e \to e$. For $h = 0$, $c_1 \ge 2$, retain $Z \vee PZ$ ($2n$ variable leaves, $2n$ total leaves). For $h \ge 1$, $c_1 = 1$, take $(E_e \vee y_{r_1}) \wedge (E_e \vee Py_{r_1})$ ($2(h + 1) = 2n$ variable leaves, $2(h + 2) = 2n + 2$ total leaves). For $h \ge 1$, $c_1 \ge 2$, take $(Z \vee PZ) \wedge (E_e \vee y_{r_1}) \wedge (E_e \vee Py_{r_1})$ ($2n + 2$ variable leaves, $2n + 4$ total leaves). Each of the last three evaluates to $\bot$ at $\bot^n$.
+\end{proof}
+
+\begin{remark}[Boundary safety with the neutral constant]\label{rem:e-safety}
+Adjoining $e$ leaves the constant-free clone $\Clone(n)$ because it breaks closure of the even subcarrier $M_k \setminus \{e\}$. At $b = 1$, $h = 0$, $c_1 = 1$, the single-variable term $y_0 \vee e$ uses $1$ variable leaf and $2$ total leaves, and satisfies $(y_0 \vee e)(\bot) = \bot \vee e = e \ne \bot$, failing boundary safety ($T_0$-safety). Conversely, for every cell $g \in \Cell(k, n)$ (and in particular every $b = 1$ cell), any term $t$ over $\{\wedge, \vee, P, e\}$ satisfying both $t(x^*) = \top$ and $t(\bot^n) = \bot$ requires at least $2$ variable leaves. Indeed, a term with $0$ variable leaves evaluates identically to $e$. For a term $t$ with a single variable leaf $P^\sigma x_v$, structural induction shows that the pair $(t(x^*), t(\bot^n))$ remains inside $\{(e, e), (\bot, \bot), (\top, e)\} \cup (R_k \times \{\bot\})$, which omits $(\top, \bot)$. Every binary gate in such a term combines its variable-bearing operand with a $0$-variable subterm evaluating to $(e, e)$, and the base pairs in $R_k \times \{\bot\}$ map under $\wedge (e, e)$ to $(e, \bot)$ or $(\bot, \bot)$ and under $\vee (e, e)$ to $(e, e)$ or $(\top, e)$, while the entire union stays closed under $\wedge (e, e)$, $\vee (e, e)$, and $P$. Thus the four remaining regimes of Theorem~\ref{thm:T6}(iii)(b) are $T_0$-safe, and at $b = 1$, $h = 0$, $c_1 = 1$ the constant-free guard $y_0 \vee Py_0$ attains the minimum of $2$ variable leaves among $T_0$-safe exact guards.
+\end{remark}
+
+\subsection{Exact Complexity After Adjoining the Neutral Constant}\label{subsec:e-exact}
+
+For $g \in \Cell(k, n)$, let $\Levar(k, g)$ and $\Letot(k, g)$ denote the minimum variable-leaf count and minimum total leaf count, respectively, over all terms in the signature $\{\wedge, \vee, P, e\}$ computing an exact guard for $g$ on $R_k^n$ (counting each variable as $1$, each $e$ as $0$ in $\Levar$ and $1$ in $\Letot$, and unary $P$ as $0$).
+
+\begin{theorem}[Exact complexity with the neutral constant]\label{thm:H}
+For every $k \ge b \ge 1$, every $h \ge 0$, and every cell $g \in \Cell(k, n)$ with $m = n - h$, the exact minima $\Levar(k, g)$ and $\Letot(k, g)$ are given in Table~\ref{tab:e-exact}. Each individual minimum is attained by a $T_0$-safe guard ($t(\bot^n) = \bot$), except $\Levar(k, g) = 1$ at $b = 1$, $h = 0$, $c_1 = 1$, where requiring $T_0$-safety raises the variable-leaf minimum to $2$. For $b \ge 2$, the two minima $\Levar(k, g)$ and $\Letot(k, g)$ are attained separately and in general by two distinct guards (Remark~\ref{rem:e-separate}).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact variable-leaf and total-leaf minima of exact guards over $\{\wedge, \vee, P, e\}$ (Theorem~\ref{thm:H}, formula-derived and valid for all $k \ge b$).}\label{tab:e-exact}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Exact $\Levar(k, g)$ & Exact $\Letot(k, g)$ & $T_0$-safe witness \\
+\midrule
+$b \ge 2,\; h \ge 0$ & $4b^2 + 2n - 3b$ & $\Lmin(k, g)$ & Yes (separate) \\
+$b = 1,\; h = 0,\; c_1 = 1$ & $1$ ($2$ if $T_0$-safe) & $2$ & $y_0 \vee Py_0$ for $T_0$-safe \\
+$b = 1,\; h = 0,\; c_1 \ge 2$ & $2n$ & $2n$ & Yes ($Z \vee PZ$) \\
+$b = 1,\; h \ge 1,\; c_1 = 1$ & $2n$ & $2n + 2$ & Yes (Thm.~\ref{thm:T6}(iii)(b)) \\
+$b = 1,\; h \ge 1,\; c_1 \ge 2$ & $2n + 2$ & $2n + 4$ & Yes (Thm.~\ref{thm:T6}(iii)(b)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For $b = 1$, all variable-leaf and total-leaf upper bounds follow from Theorem~\ref{thm:T6}(iii)(b). For $b \ge 2$, the variable-leaf upper bound $\Levar(k, g) \le 4b^2 + 2n - 3b$ is witnessed by the $e$-augmented $\Gstar$ guard of Theorem~\ref{thm:T6}(iii)(b) (which has $4b^2 + 2(n - b)$ total leaves), and the separate total-leaf upper bound $\Letot(k, g) \le \Lmin(k, g)$ is witnessed by the constant-free optimal guards of Theorem~\ref{thm:A} (both $T_0$-safe).
+
+For the lower bounds, let $t$ be any $P$-normalized $e$-term computing an exact guard for $g$ on $R_k^n$, and set $t' := \mathrm{prune}(t)$ (Lemma~\ref{lem:C1}). For every subterm $w$ of $t'$, write $\lcnt_C(w)$ for its count of $C$-variable leaves, so $\lcnt_{\mathrm{var}}(w) = \lcnt_C(w) + s_{\mathrm{var}}(w)$ where $s_{\mathrm{var}}(w)$ counts $B$-variable leaves. Structural induction identical to Proposition~\ref{prop:leaf-accounting} (replacing $[w(x^*) \in R_g]$ by $[w(x^*) \in A_g]$, so constant $e$-leaves contribute $0$ on both sides and neutral joins contribute $+1$ to $\cE_B$ while dropping $[A_g]$ from $1$ to $0$) gives
+\begin{equation}\label{eq:C-leaf-acc}
+\lcnt_C(t') \ge \cE_B(t') + \sum_{i=1}^b B_i^{\mathrm{int}}(t') + 2 \sum_{1 \le i < j \le b} \bigl(d_{i,j}^+(t') + d_{i,j}^-(t')\bigr).
+\end{equation}
+Write $q := \cE_B(t')$, $p := |\{i : \cE_i(t') \ge 1\}|$, $A := \cA_B(t')$, and $s := A + q$ (Lemma~\ref{lem:C2}).
+
+\emph{Case $b \ge 2$, variable leaves.} By Proposition~\ref{prop:cross-class} and Corollary~\ref{cor:L1p}(ii) (which gives $B_i^{\mathrm{int}}(t') + 2\cE_i(t') \ge 2c_i + \max(2, 2\cE_i(t'))$, hence $B_i^{\mathrm{int}}(t') \ge 2c_i + 2[\cE_i(t') = 0]$), summing in~\eqref{eq:C-leaf-acc} and adding $s_{\mathrm{var}}(t')$ yields
+\[
+\lcnt_{\mathrm{var}}(t) \ge 4b^2 - 4b + 2m + 2(b - p) + q + s_{\mathrm{var}}(t') = 4b^2 + 2(m - b) + s_{\mathrm{var}}(t') + q - 2p.
+\]
+We have $s_{\mathrm{var}}(t') \ge 2h$ (trivially for $h = 0$, and by Lemma~\ref{lem:C3} for $h \ge 1$). Since $q \ge p$ and $p \le b$, we get $s_{\mathrm{var}}(t') + q - 2p \ge 2h - p \ge 2h - b$, giving $\lcnt_{\mathrm{var}}(t) \ge 4b^2 + 2n - 3b$.
+
+\emph{Case $b \ge 2$, total leaves.} By Corollary~\ref{cor:L1p}(iii) applied to $t'$, $\lcnt_{\mathrm{tot}}(t) \ge 4b^2 + 2(m - b) + A + 2(q - p) = 4b^2 + 2(m - b) + s + q - 2p$. At $h = 0$, $A \ge 0$ and $q \ge p$ immediately give $4b^2 + 2(n - b) = \Lmin(k, g)$. Assume $h \ge 1$. Lemma~\ref{lem:C5} gives $A + 2(q - p) \ge h + 1$ for $h < b$ and $h + 2$ for $h \ge b$, while $s \ge 2h$ and $p \le b$ give $s + q - 2p \ge 2h - b$. Comparing with Theorem~\ref{thm:A}, these bounds already match $\Lmin(k, g)$ everywhere except $(b = 2, 1 \le h \le 5)$ (requiring $s + q \ge 2h + 2p$) and $(b = 3, h = 5)$ (requiring $s + q \ge 8 + 2p$). Note that in both exceptional regimes $1 \le h \le 5$, and whenever $q = 3$ and $s = 2h$ we obtain a contradiction: since $s_{\mathrm{var}}(t') \ge 2h$, zero constant $e$-leaves occur across all three rows $R_1, R_2, R_3$, every variable in $B$ appears in exactly two of the three rows, each row is read-once (forcing $h \ge 2$), and by pigeonhole some pair (say $R_1, R_2$) shares at most one variable while $R_1 \cup R_2 = B$. Since $|A_g| = 2b \ge 4$, the same sign-aligned assignment from $A_g$ as in Case~2 of Lemma~\ref{lem:L4} gives $\mathrm{core}(u_1, z) \in A_g \setminus \{c_1\}$ and $\mathrm{core}(u_2, z) \in A_g \setminus \{c_2\}$, leaving at most $R_3$ defective and contradicting Lemma~\ref{lem:C3}. Thus $q = 3$ forces $s \ge 2h + 1$, giving $s + q \ge 2h + 4$. For $(b = 2, 1 \le h \le 5)$, if $q \ge 4$ or $q = 3$, then $s + q \ge 2h + 4 \ge 2h + 2p$. If $q = 2$ and $p \le 1$, then $s + 2 \ge 2h + 2 \ge 2h + 2p$. If $q = p = 2$, then Lemma~\ref{lem:C4} gives $\ell_1 - 1 \ge h$ and $\ell_2 - 1 \ge h$, so $s \ge 2h + 2$ and $s + q \ge 2h + 4$. For $(b = 3, h = 5)$, if $q \ge 4$ or $q = 3$, then $s + q \ge 14 = 8 + 2 \cdot 3 \ge 8 + 2p$. If $q = 2$, then $p \le 2$ and $s + 2 \ge 12 = 8 + 2 \cdot 2 \ge 8 + 2p$. Hence $\Letot(k, g) = \Lmin(k, g)$.
+
+\emph{Case $b = 1$.} At $h = 0$, $c_1 = 1$, a $0$-variable term evaluates constantly to $e \ne \top$ and a $1$-total-leaf term is a literal or $e$ (never $\top$ at $x^*$), giving $\Levar \ge 1$ and $\Letot \ge 2$, while Remark~\ref{rem:e-safety} gives $\Levar \ge 2$ under $T_0$-safety. At $h = 0$, $c_1 \ge 2$, \eqref{eq:C-leaf-acc} and Corollary~\ref{cor:L1p}(i) give $\lcnt_{\mathrm{tot}}(t) \ge \lcnt_{\mathrm{var}}(t) \ge B_1^{\mathrm{int}}(t') \ge 2c_1 = 2n$.
+
+Now assume $b = 1$ and $h \ge 1$, so Lemma~\ref{lem:C3} gives $q \ge 2$ and $s_{\mathrm{var}}(t') \ge 2h$. By~\eqref{eq:C-leaf-acc} (and Corollary~\ref{cor:L1p}(i) when $c_1 \ge 2$), $\lcnt_{\mathrm{var}}(t) \ge s_{\mathrm{var}}(t') + q + B_1^{\mathrm{int}}(t')$, yielding at least $2h + 2 = 2n$ when $c_1 = 1$ and $2h + 2 + 2c_1 = 2n + 2$ when $c_1 \ge 2$. For total leaves, Proposition~\ref{prop:leaf-accounting} gives $\lcnt_{\mathrm{tot}}(t) \ge A + 2q + B_1^{\mathrm{int}}(t') = (s + q) + B_1^{\mathrm{int}}(t')$, so it suffices to prove $s + q \ge 2h + 4$. If $q \ge 4$, then $s + q \ge 2h + 4$. If $q = 2$, both rows contain every variable in $B$, so $\ell_1, \ell_2 \ge h$. If $\ell_r = h$ for some $r \in \{1, 2\}$, then $R_r$ is read-once and free of constant $e$-leaves. Aligning every literal of $R_r$ to $Pc_r \in \{a_1, \bar{a}_1\}$ leaves $R_r$ non-defective with $z|_B \ne e^h$, contradicting Lemma~\ref{lem:C3}. Thus $\ell_1, \ell_2 \ge h + 1$ and $s + q \ge 2h + 4$. If $q = 3$, assume for contradiction that $s = 2h$. Then all three rows are read-once, contain zero constant $e$-leaves (so each row has length $\ell_r \ge 1$ because $u_r(x^*) = e$ contains no constant $e$-leaf), and partition the $2h$ occurrences of variables in $B$ so each variable lies in exactly two rows. Choose $c \in \{a_1, \bar{a}_1\}$ occurring as the partner atom of at least two of the three neutral joins. If the remaining neutral join $r_3$ has partner $Pc$, align every literal of $R_{r_3}$ to $c$ and set all remaining variables of $B$ to $c$ (otherwise set every variable of $B$ to $c$), keeping $z|_C = x^*|_C$. Since $z|_B \in \{a_1, \bar{a}_1\}^h$ and $h \ge 1$, we have $z|_B \ne e^h$. Structural induction on subterms $w$ of $t'$ shows that $w(z) \in \upE c = \{c, \top\}$ whenever $w(x^*) \in \{\top, c\}$. Specifically, every $C$-literal with $w(x^*) = c$ equals $c$, meets in $\{\top, c\}$ preserve the filter $\upE c$, every surviving join $(c, Pc)$ has its $c$-arm in $\upE c$, and every neutral join with partner $c$ has its $c$-arm in $\upE c$. Moreover, if $r_3$ has partner $Pc$, then its $e$-arm $u_{r_3}$ is built by meets of direct literals evaluating to $c$ and attached $\top$-subterms evaluating into $\upE c$, so $u_{r_3}(z) = c \in \upE c$ and the join lies in $\upE c$. Thus $t'(z) \in \upE c$, contradicting $t'(z) = \bot$.
+\end{proof}
+
+\begin{remark}[Separate attainment of the two neutral-constant minima]\label{rem:e-separate}
+For $g = (0^6, 1, 2)$ ($b = 2$, $h = 6$, $m = 2$, $n = 8$), Theorem~\ref{thm:H} gives $\Levar(k, g) = 26$ and $\Letot(k, g) = 27$, witnessed separately by the $e$-augmented $\Gstar$ guard with $(26, 28)$ leaves and the constant-free guard of Theorem~\ref{thm:B} with $(27, 27)$ leaves. No single guard $t$ over $\{\wedge, \vee, P, e\}$ attains $(26, 27)$ simultaneously, because the variable-leaf bound $26 \ge 16 + s_{\mathrm{var}}(t') + q - 2p \ge 16 + 12 - 2 = 26$ forces $q = p = 2$ after pruning $t' := \mathrm{prune}(t)$. Lemma~\ref{lem:C4} then forces $\ell_1, \ell_2 \ge 7$, yielding $\lcnt_{\mathrm{tot}}(t) \ge 16 + (\ell_1 - 1) + (\ell_2 - 1) \ge 28 > 27$.
+\end{remark}

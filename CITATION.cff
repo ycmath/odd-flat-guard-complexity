@@ -1,0 +1,158 @@
+cff-version: 1.2.0
+type: software
+title: "Raw-Leaf Formula Complexity of Exact Guards on Odd Flat Carriers"
+message: "If you use this software, Lean 4 formalization, or JSON verification data (Apache-2.0, LICENSE) or the companion manuscript and documentation (CC BY 4.0, LICENSE-text), please cite Companion Release 28 as below."
+authors:
+  - family-names: Yang
+    given-names: Won Chul
+    orcid: "https://orcid.org/0009-0004-6447-2688"
+    email: wcy0969@gmail.com
+    affiliation: Independent Researcher
+version: "1.0.0"
+date-released: "2026-12-17"
+repository-code: "https://github.com/ycmath/odd-flat-guard-complexity"
+license: Apache-2.0
+abstract: >-
+  Companion Release 28 (v1.0.0) of the Dual-Rail Carrier Program, extending
+  Companion Release 24 (ycmath/odd-flat-clone-counting v1.0.1,
+  10.5281/zenodo.25265560; all-distinct even baseline 4n^2 for k >= n >= 2) to
+  determine the complete unrestricted raw-leaf formula complexity L_min(k, g) of
+  constant-free exact guards over the odd flat carrier algebras (M_k, meet,
+  join, P) for every cell g in Cell(k, n) with zero open raw-leaf windows
+  (including 2n + 11 for b = 2, h >= 6 and L_*(b, n) - eta(b, h) for b >= 3
+  with exact full-saving threshold h_0(3) = 6 and h_0(b) = b + 2 for b >= 4),
+  full ambient-rank independence L_min(k, g) = L_min(b, g) for all k >= b, the
+  uniform Kraft-balanced binary-gate formula-depth bound ceil(log_2 L_min) <=
+  D_min <= ceil(log_2 L_min) + 4, two-sided circuit binary-gate size bounds,
+  and exact separately attained variable-leaf and total-leaf minima upon
+  adjoining {bot, top} or the neutral constant e. Accompanied by a standalone
+  12-submodule core-only Lean 4 (v4.35.0, zero mathlib, 18,968 lines)
+  formalization auditing 4,841 total package declarations (3,583 theorems),
+  1,346 non-internal declarations (730 theorems), and 821 curated public
+  declarations (419 theorems) with 95 mapped theorems strictly within [propext,
+  Quot.sound] and zero Classical.choice, a 49-page manuscript, and
+  deterministic pure-stdlib Python verification. Dual-licensed: code, Lean
+  proofs, tests, and JSON data under Apache-2.0 (LICENSE); companion manuscript
+  and prose under CC BY 4.0 (LICENSE-text).
+keywords:
+  - "dual-rail carrier"
+  - "odd flat carriers"
+  - "clone theory"
+  - "constant-free terms"
+  - "formula complexity"
+  - "exact guards"
+  - "Hasse metric"
+  - "hyperoctahedral group"
+  - "Lean 4"
+references:
+  - type: software
+    title: "Exact Clone Counting on Odd Flat Carriers and the Covering One-Hot Law"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.1"
+    year: 2026
+    month: 12
+    doi: 10.5281/zenodo.25265560
+    repository-code: "https://github.com/ycmath/odd-flat-clone-counting"
+    notes: "Dual-Rail Carrier Program, Companion Release 24 (extended by Companion Release 28)"
+  - type: software
+    title: "Direct All-Strata Normal Form, Exact Counting, and the Odd Flat Carrier Assembly Theorem"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.0"
+    year: 2026
+    month: 12
+    doi: 10.5281/zenodo.25179277
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25179276
+        description: "Zenodo Concept DOI (all versions of Release 20)"
+    repository-code: "https://github.com/ycmath/odd-carrier-all-strata-assembly"
+  - type: software
+    title: "The One-Hot Law and the Assembly Dichotomy on Odd Flat Carriers"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.22069704
+    repository-code: "https://github.com/ycmath/onehot-assembly-dichotomy"
+    notes: "Dual-Rail Carrier Program, Companion Release 14 (Zenodo concept DOI)"
+  - type: software
+    title: "Clone Counting on Flat Carriers: Corrections and the Per-Signature Theory"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21887403
+    repository-code: "https://github.com/ycmath/flat-clone-counting-corrected"
+    notes: "Dual-Rail Carrier Program, Companion Release 13 (Zenodo concept DOI)"
+  - type: software
+    title: "Exact Selector Counting on the Odd Flat Carrier: Refutation of the Linear Routing Law and the Count 103,275"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21868044
+    repository-code: "https://github.com/ycmath/odd-flat-selector-count"
+    notes: "Dual-Rail Carrier Program, Companion Release 7 (Zenodo concept DOI)"
+  - type: software
+    title: "The Resolved-Face Crown of the Dual-Rail Carrier: Self-Dual Completeness, the Exact Count, and One-Constant Completion"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21866741
+    repository-code: "https://github.com/ycmath/dual-rail-crown"
+    notes: "Dual-Rail Carrier Program, Companion Release 6 (Zenodo concept DOI)"
+  - type: software
+    title: "Finite-Energy Epistemic Logic with Conservative Pointed Extension and Negation Geometry"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21800031
+    repository-code: "https://github.com/ycmath/finite-energy-epistemic-logic"
+    notes: "Dual-Rail Carrier Program, Companion Release 3, Paper I (Zenodo concept DOI)"
+  - type: article
+    title: "Polynomial Interpolation and the Chinese Remainder Theorem for Algebraic Systems"
+    authors:
+      - family-names: Baker
+        given-names: Kirby A.
+      - family-names: Pixley
+        given-names: Alden F.
+    journal: "Mathematische Zeitschrift"
+    volume: 143
+    issue: 2
+    start: 165
+    end: 174
+    year: 1975
+    doi: 10.1007/BF01187059
+  - type: book
+    title: "The Two-Valued Iterative Systems of Mathematical Logic"
+    authors:
+      - family-names: Post
+        given-names: Emil L.
+    publisher:
+      name: "Princeton University Press"
+    year: 1941
+    doi: 10.1515/9781400882366
+  - type: article
+    title: "Complete Sets for Finite Algebras"
+    authors:
+      - family-names: Rosenberg
+        given-names: Ivo G.
+    journal: "Mathematische Nachrichten"
+    volume: 44
+    start: 253
+    end: 258
+    year: 1970
+    doi: 10.1002/mana.19700440120

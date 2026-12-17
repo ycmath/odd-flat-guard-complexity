@@ -1,0 +1,93 @@
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, write $[n] := \{0, 1, \dots, n - 1\}$ for $n \in \NN$, $[\Phi] \in \{0, 1\}$ for the Iverson bracket of a proposition $\Phi$, and $\one_Q \in \{0, 1\}$ for the indicator of a condition $Q$.
+
+\subsection{Odd Flat Carriers and Constant-Free Terms}\label{subsec:carrier}
+
+\begin{definition}[Odd flat carrier]\label{def:carrier}
+For an integer $k \ge 1$, the \emph{odd flat carrier} $M_k$ is the finite set of cardinality $2k + 3$ consisting of a bottom element $\bot$, a top element $\top$, a unique fixed carrier atom $e$, and $2k$ paired non-fixed atoms
+\[
+\Anf := \{a_1, \bar{a}_1, \dots, a_k, \bar{a}_k\}.
+\]
+The set of \emph{carrier atoms} is $R_k := \{e\} \cup \Anf$, of cardinality $2k + 1$, and the \emph{even subcarrier} is $M_k \setminus \{e\}$. We equip $M_k$ with three operations.
+\begin{enumerate}
+\item The lattice meet $\wedge$ and join $\vee$ of the flat partial order defined by $\bot < u < \top$ for all $u \in R_k$, with distinct elements of $R_k$ pairwise incomparable. Thus $u \wedge v = \bot$ and $u \vee v = \top$ whenever $u, v \in R_k$ are distinct.
+\item The unary involution $P \colon M_k \to M_k$ fixing $\bot$, $\top$, and $e$, and swapping $a_j \leftrightarrow \bar{a}_j$ for each $j \in \{1, \dots, k\}$.
+\end{enumerate}
+\end{definition}
+
+Because $P$ fixes $\bot$ and $\top$ and permutes $R_k$, the map $P$ is an involutive lattice automorphism of $(M_k, \wedge, \vee)$, satisfying
+\begin{equation}\label{eq:P-aut}
+P(u \wedge v) = Pu \wedge Pv, \qquad P(u \vee v) = Pu \vee Pv, \qquad P(Pu) = u
+\end{equation}
+for all $u, v \in M_k$. For $\sigma \in \{0, 1\}$, we write $P^0 u := u$ and $P^1 u := Pu$, and use $\oplus$ for addition modulo $2$ on $\{0, 1\}$. The \emph{hyperoctahedral group} $W_k = \ZZ_2^k \rtimes S_k$ acts on $\Anf$ by permuting the $k$ pairs $\{a_j, \bar{a}_j\}$ and independently swapping elements within each pair, while fixing $\bot$, $\top$, and $e$. Every element of $W_k$ is an automorphism of $(M_k, \wedge, \vee, P)$.
+
+\begin{definition}[Constant-free terms and raw-leaf count]\label{def:terms}
+For $n \ge 0$, the set $\Clone(n)$ of constant-free terms of arity $n$ is generated inductively from variables $x_v$ ($v \in [n]$) by applying unary $P$ and binary $\wedge, \vee$. Given $z = (z_0, \dots, z_{n-1}) \in M_k^n$, the evaluation $t(z) \in M_k$ interprets $x_v$ as $z_v$ and $P, \wedge, \vee$ as the operations of Definition~\ref{def:carrier}. The \emph{raw-leaf count} $\lcnt \colon \Clone(n) \to \NN$ is defined recursively by
+\[
+\lcnt(x_v) := 1, \qquad \lcnt(Pt) := \lcnt(t), \qquad \lcnt(t_1 \circ t_2) := \lcnt(t_1) + \lcnt(t_2)
+\]
+for $\circ \in \{\wedge, \vee\}$.
+\end{definition}
+
+Every term $t \in \Clone(n)$ satisfies four standard identities obtained immediately by structural induction~\cite{Yang2026R24}: boundary safety $t(\bot^n) = \bot$ (and dually $t(\top^n) = \top$), neutral preservation $t(e^n) = e$, even-subcarrier closure ($t(z) \in M_k \setminus \{e\}$ whenever $z \in (M_k \setminus \{e\})^n$), and $W_k$-equivariance ($\pi(t(z)) = t(\pi(z))$ for every $\pi \in W_k$, acting coordinatewise). In addition, whenever $t(z) \in R_k$, there exists $i \in [n]$ such that $t(z) \in \{z_i, Pz_i\}$.
+
+A building block in guard constructions is the binary \emph{distinct-orbit detector}
+\begin{equation}\label{eq:DX-def}
+D_X(u, v) := \bigl((u \vee v) \wedge (u \vee Pv)\bigr) \wedge \bigl((Pu \vee v) \wedge (Pu \vee Pv)\bigr),
+\end{equation}
+which contains $8$ raw variable leaves whenever $u$ and $v$ are literals ($x_i$ or $Px_i$). For $(u, v) \in R_k^2$, direct evaluation yields $D_X(e, e) = e$, $D_X(u, v) = \top$ whenever $u$ and $v$ lie in distinct pairs of $\Anf$ or one equals $e$ while the other lies in $\Anf$, and $D_X(u, v) = \bot$ whenever $u, v \in \Anf$ lie in the same pair ($u = v$ or $u = Pv$).
+
+\subsection{Cells, Exact Guards, and Hasse Distance}\label{subsec:cells}
+
+\begin{definition}[Cells and exact guards]\label{def:cells}
+Let $k \ge 1$ and $n \ge 1$. A \emph{cell} $g \in \Cell(k, n)$ is a $W_k$-orbit of words in $R_k^n \setminus \{e^n\}$, represented by its canonical signed restricted-growth-string word $x^* \in R_k^n$. Its coordinate partition consists of
+\begin{enumerate}
+\item the \emph{neutral block} $B := \{v \in [n] : x^*_v = e\}$, of cardinality $h := |B| \ge 0$, and
+\item the \emph{non-fixed support} $C := [n] \setminus B$, of cardinality $m := |C| = n - h \ge 1$, partitioned into $b \in \{1, \dots, \min(m, k)\}$ nonempty \emph{occupied orbit blocks} $C_1, \dots, C_b$ of sizes $c_i := |C_i| \ge 1$ (so $\sum_{i=1}^b c_i = m$), with signs $\sigma_j \in \{0, 1\}$ such that $x^*_j = P^{\sigma_j} a_i$ for every $j \in C_i$.
+\end{enumerate}
+A cell is \emph{even} if $h = 0$ and \emph{mixed} if $h \ge 1$. A word $z \in R_k^n$ has \emph{disjoint support} from $g$ if $z_j = e$ for all $j \in C$ (leaving the coordinates $z_v$ for $v \in B$ arbitrary in $R_k$). A term $t \in \Clone(n)$ is an \emph{exact guard} for $g$ if, for every $z \in R_k^n$,
+\begin{equation}\label{eq:exact-guard}
+t(z) = \begin{cases}
+\top & \text{if } z \in g, \\
+e & \text{if } z|_C = e^m, \\
+\bot & \text{otherwise.}
+\end{cases}
+\end{equation}
+The \emph{exact raw-leaf complexity} of $g$ is
+\[
+\Lmin(k, g) := \min\bigl\{\lcnt(t) : t \in \Clone(n) \text{ is an exact guard for } g\bigr\}.
+\]
+\end{definition}
+
+Condition~\eqref{eq:exact-guard} quantifies strictly over $R_k^n$, while boundary safety $t(\bot^n) = \bot$ holds automatically for every $t \in \Clone(n)$. When $h \ge 1$, the disjoint-support branch includes tuples with arbitrary non-fixed entries on $B$, such as $(a_1, e, e)$ when $B = \{0\}$ and $C = \{1, 2\}$. In concrete examples we write a cell by its signed integer signature, where $0$ denotes $e$, a positive integer $r \in \{1, \dots, b\}$ denotes $a_r$, and $-r$ denotes $\bar{a}_r$, using $0^h$ for $h$ consecutive zeros. Whenever $\Lmin(k, g)$ is independent of $k \ge b$, we write $\Lmin(g)$.
+
+\begin{definition}[Hasse distance]\label{def:hasse}
+The \emph{Hasse distance} $d_H \colon M_k \times M_k \to \{0, 1, 2\}$ is defined by $d_H(u, u) := 0$, $d_H(u, v) := 1$ if one of $u, v$ lies in $R_k$ and the other lies in $\{\bot, \top\}$, and $d_H(u, v) := 2$ otherwise (when $u, v$ are distinct elements of $R_k$ or $\{u, v\} = \{\bot, \top\}$).
+\end{definition}
+
+\begin{lemma}[Properties of Hasse distance]\label{lem:hasse}
+The function $d_H$ is a metric on $M_k$, is invariant under $P$ and under swapping $\bot$ with $\top$, and is subadditive under both $\wedge$ and $\vee$ in the sense that
+\begin{equation}\label{eq:hasse-subadd}
+d_H(u_1 \circ v_1,\, u_2 \circ v_2) \le d_H(u_1, u_2) + d_H(v_1, v_2)
+\end{equation}
+for all $u_1, u_2, v_1, v_2 \in M_k$ and both $\circ \in \{\wedge, \vee\}$.
+\end{lemma}
+
+\begin{proof}
+Because $d_H$ is the graph-theoretic shortest-path metric on the Hasse diagram of $M_k$ (a complete bipartite graph between $R_k$ and $\{\bot, \top\}$), symmetry, identity of indiscernibles, the triangle inequality, $P$-invariance, and $\bot \leftrightarrow \top$ invariance are immediate. For~\eqref{eq:hasse-subadd}, the bound is trivial when the right-hand side is $0$ (by equality) or at least $2$ (since $d_H \le 2$). Suppose the right-hand side equals $1$. By symmetry of arguments and of the two pairs, assume $d_H(u_1, u_2) = 1$, $u_1 = p \in R_k$, and $v_1 = v_2 = v \in M_k$. If $u_2 = \top$ and $\circ = \wedge$, then $p \wedge v$ equals $v$ when $v \in \{p, \bot\}$, equals $p$ when $v = \top$, and equals $\bot$ when $v \in R_k \setminus \{p\}$, yielding $d_H(p \wedge v, v) \in \{0, 1\}$ in all cases. If $u_2 = \bot$ and $\circ = \wedge$, then $p \wedge v \in \{p, \bot\}$ while $\bot \wedge v = \bot$, so $d_H(p \wedge v, \bot) \in \{0, 1\}$. The cases with $\circ = \vee$ follow by exchanging $\bot$ and $\top$.
+\end{proof}
+
+\subsection{Baseline Cyclic Guard and Notation}\label{subsec:baseline}
+
+\begin{proposition}[Baseline guard~\cite{Yang2026R24}]\label{prop:r24}
+For every $k \ge 1$, $n \ge 1$, and $g \in \Cell(k, n)$ with parameters $(b, m, h)$, there exists an exact guard $t \in \Clone(n)$ for $g$ with
+\[
+\lcnt(t) = L_{\LR}(g) = 4m + \one_{h \ge 1}(4h + 2) + 4(m - b) + 8\binom{b}{2} = 4b^2 + 8m - 8b + \one_{h \ge 1}(4h + 2).
+\]
+Furthermore, every exact guard $t$ for $g$ satisfies $\lcnt(t) \ge n$, and $\lcnt(t) \ge 4b^2$ whenever $b \ge 2$. In particular, if $h = 0$ and $b = m = n \ge 2$, then $\Lmin(k, g) = 4n^2$.
+\end{proposition}
+
+\begin{remark}[Notation bridge and degenerate case]\label{rem:bridge}
+In~\cite[Proposition~3.3]{Yang2026R24}, the number of occupied orbit blocks is denoted $r$ (here $b$) and the non-fixed support size is denoted $s$ or $|C|$ (here $m$, with $h = |B|$ and $n = h + m$). The degenerate parameters $b = 0$, $m = 0$, $h = n$ correspond to the singleton orbit $\{e^n\}$, which is excluded from $\Cell(k, n)$ because every $t \in \Clone(n)$ satisfies $t(e^n) = e \ne \top$ (and $\Clone(0) = \emptyset$). Also, the signature of a cell is determined up to permutation of coordinates by $(h, b, c_1, \dots, c_b)$ and the signs $\sigma_j \in \{0, 1\}$. Setting $y_j := P^{\sigma_j} x_j$ for each $j \in C$ gives $y_j(x^*) = a_i$ for all $j \in C_i$, and since $P$ adds zero leaves, $\Lmin(k, g)$ depends only on $k$, $h$, $b$, and the multiset $\{c_1, \dots, c_b\}$, independent of the signs $\sigma_j$.
+\end{remark}

@@ -1,0 +1,6 @@
+name = "oddflatguardcomplexity"
+version = "1.0.0"
+defaultTargets = ["OddFlatGuardComplexity"]
+
+[[lean_lib]]
+name = "OddFlatGuardComplexity"

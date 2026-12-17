@@ -1,0 +1,690 @@
+{
+  "schema_version": "2.0",
+  "release": "odd-flat-guard-complexity",
+  "companion_release": 28,
+  "version": "1.0.0",
+  "extends_release": {
+    "number": 24,
+    "repository": "ycmath/odd-flat-clone-counting",
+    "version": "1.0.1",
+    "doi": "10.5281/zenodo.25265560"
+  },
+  "status": "PASS",
+  "headline_counts": {
+    "hasse_subadditivity_checks": 48456,
+    "b0_term_cases": 80,
+    "b0_total_scalar_evaluations": 160,
+    "gamma_star_exhaustive_cases": 28,
+    "gamma_star_rn_evaluations": 57140,
+    "b1_exhaustive_triples": 51,
+    "b1_rn_evaluations": 154791,
+    "guard_39_r3_5_evaluations": 16807,
+    "guard_39_r4_5_evaluations": 59049,
+    "guard_41_r3_6_evaluations": 117649,
+    "gamma_emb_subset_x_e_checks": 197328,
+    "gamma_emb_merged_pair_checks": 42000,
+    "admissible_e_q4_h12_structured_and_seeded_inputs": 50005,
+    "h3_conjunction_triples_le_7": 53289,
+    "h3_conjunction_triples_eq_7": 29448,
+    "theorem_b_27_leaf_r2_8_words": 390625,
+    "theorem_b_c22_k2_checks": 10625,
+    "theorem_b_c22_k3_checks": 55223,
+    "theorem_d_symbolic_weak_w_checks": 167368,
+    "theorem_d_merged_pair_checks": 21000,
+    "theorem_e_k4_r4_6_words": 531441,
+    "theorem_f_enumerated_families": 59122,
+    "theorem_f_threshold_pairs": 1500,
+    "executed_ast_benchmark_count": 21,
+    "s02_depth_configs_verified": 14746,
+    "t6_dag_input_words_per_variant": 10786,
+    "theorem_h_b1_e_rn_evaluations": 154791,
+    "theorem_h_b_ge2_e_rn_evaluations": 3068,
+    "kq_two_atom_checks": 187812
+  },
+  "hasse_metric": {
+    "k_range": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "pair_checks": 276,
+    "triple_checks": 2528,
+    "subadditivity_checks": 48456,
+    "failures": 0
+  },
+  "b0_impossibility": {
+    "k_range": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_range": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "term_cases": 80,
+    "total_scalar_evaluations": 160,
+    "all_neut_always_e": true,
+    "all_bot_always_bot": true
+  },
+  "gamma_star_vs_r24": {
+    "formula_grid_cases": 120,
+    "exhaustive_cases": 28,
+    "exhaustive_rn_evaluations": 57140,
+    "disjoint_support_a_e_e_verified": true,
+    "failures": 0
+  },
+  "b1_exact_guards_and_dp": {
+    "parameter_grid": "k in {1,2,3}, 0 <= h <= 4, 1 <= c_1 <= 4, |R_k|^n <= 50000",
+    "exhaustive_parameter_triples": 51,
+    "exhaustive_rn_evaluations": 154791,
+    "dp_exact_optima": {
+      "[1]": 2,
+      "[1, 1]": 4,
+      "[1, 1, 1]": 6,
+      "[0, 1]": 6,
+      "[0, 0, 1]": 8
+    },
+    "failures": 0
+  },
+  "gamma_emb_and_admissible_e": {
+    "guard_39_00123_r3_5_evals": 16807,
+    "guard_39_00123_r4_5_evals": 59049,
+    "guard_41_001m123_r3_6_evals": 117649,
+    "symbolic_subset_x_e_checks": 197328,
+    "merged_pair_checks": 42000,
+    "admissible_e_q3_exhaustive": {
+      "q3_h2": {
+        "leaf_sum": 6,
+        "rk_inputs_checked": 25
+      },
+      "q3_h3": {
+        "leaf_sum": 8,
+        "rk_inputs_checked": 125
+      },
+      "q3_h4": {
+        "leaf_sum": 9,
+        "rk_inputs_checked": 625
+      },
+      "q3_h5": {
+        "leaf_sum": 11,
+        "rk_inputs_checked": 3125
+      },
+      "q3_h6": {
+        "leaf_sum": 12,
+        "rk_inputs_checked": 15625
+      }
+    },
+    "admissible_e_q4_h12_structured_inputs": 5,
+    "admissible_e_q4_h12_seeded_inputs": 50000,
+    "admissible_e_q4_h12_checks": 50005,
+    "h3_conjunction_triple_search": {
+      "distinct_nonempty_conjunctions": 63,
+      "triples_leaf_sum_le_7": 53289,
+      "triples_leaf_sum_eq_7": 29448,
+      "found_ge_2_bot": 0,
+      "found_3_admissible": 0
+    },
+    "failures": 0
+  },
+  "theorem_b_b2_large_h": {
+    "guard_27_06_12_leaves": 27,
+    "r2_8_total_words": 390625,
+    "r2_6_distinct_e_states": 17,
+    "r2_8_compressed_ast_evaluations": 425,
+    "r2_8_output_histogram": {
+      "bot": 374992,
+      "top": 8,
+      "e": 15625
+    },
+    "c22_selector_pattern_checks": {
+      "k=2": 10625,
+      "k=3": 55223
+    },
+    "larger_h_leaf_counts": {
+      "h=7_m=2": 29,
+      "h=8_m=2": 31
+    },
+    "failures": 0
+  },
+  "theorem_d_universal_embedding": {
+    "ast_bq_pairs_verified": 21,
+    "symbolic_weak_w_checks_b3_to_6": 167368,
+    "merged_pair_checks_b3_to_8": 21000,
+    "kq_universal_embedding_corollary": {
+      "status": "proved_corollary_of_theorem_D",
+      "proved": true,
+      "b_range": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "total_two_atom_checks": 187812,
+      "failures": 0
+    },
+    "old_skeleton_comparison": {
+      "description": "Historical T4 skeleton tested against two-atom K_b tuples (b = 4..8)",
+      "passed_b": [
+        6,
+        8
+      ],
+      "failed_b": [
+        4,
+        5,
+        7
+      ],
+      "total_two_atom_checks": 187812,
+      "total_failures": 180,
+      "per_b": {
+        "4": {
+          "h_binom_b_2": 6,
+          "checks": 840,
+          "failures": 20
+        },
+        "5": {
+          "h_binom_b_2": 10,
+          "checks": 3600,
+          "failures": 55
+        },
+        "6": {
+          "h_binom_b_2": 15,
+          "checks": 13020,
+          "failures": 0
+        },
+        "7": {
+          "h_binom_b_2": 21,
+          "checks": 42336,
+          "failures": 105
+        },
+        "8": {
+          "h_binom_b_2": 28,
+          "checks": 128016,
+          "failures": 0
+        }
+      }
+    },
+    "failures": 0
+  },
+  "theorems_e_f_g": {
+    "theorem_e_grid_pairs": 45,
+    "theorem_e_exhaustive_rk_evaluations": 34105,
+    "k4_r4_6_total_inputs": 531441,
+    "k4_r4_6_nonfixed_row_distribution": [
+      508545,
+      22464,
+      432,
+      0
+    ],
+    "theorem_f_enumerated_families": 59122,
+    "theorem_f_small_optima": [
+      {
+        "h": 1,
+        "q": 3,
+        "families": 10,
+        "s_strict": 5,
+        "s_weak": 5
+      },
+      {
+        "h": 1,
+        "q": 4,
+        "families": 15,
+        "s_strict": 7,
+        "s_weak": 6
+      },
+      {
+        "h": 1,
+        "q": 5,
+        "families": 21,
+        "s_strict": 9,
+        "s_weak": 7
+      },
+      {
+        "h": 1,
+        "q": 6,
+        "families": 28,
+        "s_strict": 11,
+        "s_weak": 8
+      },
+      {
+        "h": 2,
+        "q": 3,
+        "families": 680,
+        "s_strict": 6,
+        "s_weak": 6
+      },
+      {
+        "h": 2,
+        "q": 4,
+        "families": 3060,
+        "s_strict": 8,
+        "s_weak": 7
+      },
+      {
+        "h": 2,
+        "q": 5,
+        "families": 11628,
+        "s_strict": 10,
+        "s_weak": 8
+      },
+      {
+        "h": 3,
+        "q": 3,
+        "families": 43680,
+        "s_strict": 8,
+        "s_weak": 8
+      }
+    ],
+    "theorem_f_threshold_pairs_checked": 1500,
+    "theorem_g_union_witness": {
+      "r1_2_words_exact": 9,
+      "r2_2_words_checked": 25,
+      "r2_2_fresh_orbit_failures": 8
+    },
+    "failures": 0
+  },
+  "benchmarks_t6_and_theorem_h": {
+    "executed_ast_benchmarks": [
+      {
+        "label": "(0,0,1,2)",
+        "b": 2,
+        "h": 2,
+        "m": 2,
+        "n": 4,
+        "r24_leaves": 26,
+        "gamma_star_leaves": 20,
+        "exact_min_leaves": 20,
+        "constructed_leaves": 20,
+        "exact": true
+      },
+      {
+        "label": "(0^6,1,2)",
+        "b": 2,
+        "h": 6,
+        "m": 2,
+        "n": 8,
+        "r24_leaves": 42,
+        "gamma_star_leaves": 28,
+        "exact_min_leaves": 27,
+        "constructed_leaves": 27,
+        "exact": true
+      },
+      {
+        "label": "(0,0,1,2,3)",
+        "b": 3,
+        "h": 2,
+        "m": 3,
+        "n": 5,
+        "r24_leaves": 46,
+        "gamma_star_leaves": 40,
+        "exact_min_leaves": 39,
+        "constructed_leaves": 39,
+        "exact": true
+      },
+      {
+        "label": "(0,0,1,-1,2,3)",
+        "b": 3,
+        "h": 2,
+        "m": 4,
+        "n": 6,
+        "r24_leaves": 54,
+        "gamma_star_leaves": 42,
+        "exact_min_leaves": 41,
+        "constructed_leaves": 41,
+        "exact": true
+      },
+      {
+        "label": "(0,0,0,1,2,3)",
+        "b": 3,
+        "h": 3,
+        "m": 3,
+        "n": 6,
+        "r24_leaves": 50,
+        "gamma_star_leaves": 42,
+        "exact_min_leaves": 41,
+        "constructed_leaves": 41,
+        "exact": true
+      },
+      {
+        "label": "(0^4,1,2,3)",
+        "b": 3,
+        "h": 4,
+        "m": 3,
+        "n": 7,
+        "r24_leaves": 54,
+        "gamma_star_leaves": 44,
+        "exact_min_leaves": 42,
+        "constructed_leaves": 42,
+        "exact": true
+      },
+      {
+        "label": "(0^5,1,2,3)",
+        "b": 3,
+        "h": 5,
+        "m": 3,
+        "n": 8,
+        "r24_leaves": 58,
+        "gamma_star_leaves": 46,
+        "exact_min_leaves": 44,
+        "constructed_leaves": 44,
+        "exact": true
+      },
+      {
+        "label": "(0^6,1,2,3)",
+        "b": 3,
+        "h": 6,
+        "m": 3,
+        "n": 9,
+        "r24_leaves": 62,
+        "gamma_star_leaves": 48,
+        "exact_min_leaves": 45,
+        "constructed_leaves": 45,
+        "exact": true
+      },
+      {
+        "label": "(0,0,1,2,3,4)",
+        "b": 4,
+        "h": 2,
+        "m": 4,
+        "n": 6,
+        "r24_leaves": 74,
+        "gamma_star_leaves": 68,
+        "exact_min_leaves": 67,
+        "constructed_leaves": 67,
+        "exact": true
+      },
+      {
+        "label": "(0,0,1,-1,2,3,4)",
+        "b": 4,
+        "h": 2,
+        "m": 5,
+        "n": 7,
+        "r24_leaves": 82,
+        "gamma_star_leaves": 70,
+        "exact_min_leaves": 69,
+        "constructed_leaves": 69,
+        "exact": true
+      },
+      {
+        "label": "(0,0,0,1,2,3,4)",
+        "b": 4,
+        "h": 3,
+        "m": 4,
+        "n": 7,
+        "r24_leaves": 78,
+        "gamma_star_leaves": 70,
+        "exact_min_leaves": 68,
+        "constructed_leaves": 68,
+        "exact": true
+      },
+      {
+        "label": "(0^4,1,2,3,4)",
+        "b": 4,
+        "h": 4,
+        "m": 4,
+        "n": 8,
+        "r24_leaves": 82,
+        "gamma_star_leaves": 72,
+        "exact_min_leaves": 70,
+        "constructed_leaves": 70,
+        "exact": true
+      },
+      {
+        "label": "(0^5,1,2,3,4)",
+        "b": 4,
+        "h": 5,
+        "m": 4,
+        "n": 9,
+        "r24_leaves": 86,
+        "gamma_star_leaves": 74,
+        "exact_min_leaves": 71,
+        "constructed_leaves": 71,
+        "exact": true
+      },
+      {
+        "label": "(0^6,1,2,3,4)",
+        "b": 4,
+        "h": 6,
+        "m": 4,
+        "n": 10,
+        "r24_leaves": 90,
+        "gamma_star_leaves": 76,
+        "exact_min_leaves": 72,
+        "constructed_leaves": 72,
+        "exact": true
+      },
+      {
+        "label": "(0^7,1,2,3,4)",
+        "b": 4,
+        "h": 7,
+        "m": 4,
+        "n": 11,
+        "r24_leaves": 94,
+        "gamma_star_leaves": 78,
+        "exact_min_leaves": 74,
+        "constructed_leaves": 74,
+        "exact": true
+      },
+      {
+        "label": "(0^11,1,2,3,4)",
+        "b": 4,
+        "h": 11,
+        "m": 4,
+        "n": 15,
+        "r24_leaves": 110,
+        "gamma_star_leaves": 86,
+        "exact_min_leaves": 82,
+        "constructed_leaves": 82,
+        "exact": true
+      },
+      {
+        "label": "(0^12,1,2,3,4)",
+        "b": 4,
+        "h": 12,
+        "m": 4,
+        "n": 16,
+        "r24_leaves": 114,
+        "gamma_star_leaves": 88,
+        "exact_min_leaves": 84,
+        "constructed_leaves": 84,
+        "exact": true
+      },
+      {
+        "label": "(0^4,1,2,3,4,5)",
+        "b": 5,
+        "h": 4,
+        "m": 5,
+        "n": 9,
+        "r24_leaves": 118,
+        "gamma_star_leaves": 108,
+        "exact_min_leaves": 105,
+        "constructed_leaves": 105,
+        "exact": true
+      },
+      {
+        "label": "(0^5,1,2,3,4,5)",
+        "b": 5,
+        "h": 5,
+        "m": 5,
+        "n": 10,
+        "r24_leaves": 122,
+        "gamma_star_leaves": 110,
+        "exact_min_leaves": 107,
+        "constructed_leaves": 107,
+        "exact": true
+      },
+      {
+        "label": "(0^6,1,2,3,4,5)",
+        "b": 5,
+        "h": 6,
+        "m": 5,
+        "n": 11,
+        "r24_leaves": 126,
+        "gamma_star_leaves": 112,
+        "exact_min_leaves": 108,
+        "constructed_leaves": 108,
+        "exact": true
+      },
+      {
+        "label": "(0^7,1,2,3,4,5)",
+        "b": 5,
+        "h": 7,
+        "m": 5,
+        "n": 12,
+        "r24_leaves": 130,
+        "gamma_star_leaves": 114,
+        "exact_min_leaves": 109,
+        "constructed_leaves": 109,
+        "exact": true
+      }
+    ],
+    "executed_ast_benchmark_count": 21,
+    "benchmark_spot_evaluations": 42000,
+    "s02_uniform_depth_plus_4": {
+      "b_ge2_configs_verified": 11716,
+      "b1_configs_verified": 3030,
+      "kraft_ast_cases_verified": 6,
+      "additive_constant": 4
+    },
+    "t6_dag_records": [
+      {
+        "sig": [
+          1,
+          1,
+          1
+        ],
+        "dag_lb": 2,
+        "internal_p_gates": 3,
+        "leaf_p_gates": 5,
+        "rn_input_words": 27
+      },
+      {
+        "sig": [
+          0,
+          0,
+          1
+        ],
+        "dag_lb": 2,
+        "internal_p_gates": 4,
+        "leaf_p_gates": 5,
+        "rn_input_words": 27
+      },
+      {
+        "sig": [
+          0,
+          1,
+          1
+        ],
+        "dag_lb": 2,
+        "internal_p_gates": 6,
+        "leaf_p_gates": 8,
+        "rn_input_words": 27
+      },
+      {
+        "sig": [
+          1,
+          2
+        ],
+        "dag_lb": 4,
+        "internal_p_gates": 13,
+        "leaf_p_gates": 15,
+        "rn_input_words": 25
+      },
+      {
+        "sig": [
+          0,
+          1,
+          2
+        ],
+        "dag_lb": 4,
+        "internal_p_gates": 14,
+        "leaf_p_gates": 16,
+        "rn_input_words": 125
+      },
+      {
+        "sig": [
+          1,
+          -1,
+          2,
+          2
+        ],
+        "dag_lb": 4,
+        "internal_p_gates": 15,
+        "leaf_p_gates": 19,
+        "rn_input_words": 625
+      },
+      {
+        "sig": [
+          0,
+          1,
+          -1,
+          2
+        ],
+        "dag_lb": 4,
+        "internal_p_gates": 15,
+        "leaf_p_gates": 18,
+        "rn_input_words": 625
+      },
+      {
+        "sig": [
+          1,
+          2,
+          3
+        ],
+        "dag_lb": 9,
+        "internal_p_gates": 29,
+        "leaf_p_gates": 35,
+        "rn_input_words": 343
+      },
+      {
+        "sig": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "dag_lb": 9,
+        "internal_p_gates": 30,
+        "leaf_p_gates": 36,
+        "rn_input_words": 2401
+      },
+      {
+        "sig": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dag_lb": 16,
+        "internal_p_gates": 51,
+        "leaf_p_gates": 63,
+        "rn_input_words": 6561
+      }
+    ],
+    "t6_dag_input_words_per_variant": 10786,
+    "t6_dag_variants": 2,
+    "t6_dag_total_word_evaluations": 21572,
+    "t6_bot_top_absorption_checks": 300,
+    "theorem_h_e_augmented": {
+      "b1_grid_triples_verified": 51,
+      "b1_safe_rn_evaluations": 154791,
+      "b1_unsafe_single_even_cases": 3,
+      "b1_one_var_state_closure_k_range": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "b_ge2_12_variable_leaves": 14,
+      "b_ge2_12_total_leaves": 16,
+      "b_ge2_rn_evaluations": 3068,
+      "t0_safe": true
+    },
+    "failures": 0
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "upload_type": "software",
+  "title": "Raw-Leaf Formula Complexity of Exact Guards on Odd Flat Carriers (Companion Release 28)",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "creators": [
+    {
+      "name": "Yang, Won Chul",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-6447-2688"
+    }
+  ],
+  "description": "Companion Release 28 (v1.0.0, 2026-12-17) of the Dual-Rail Carrier Program (ycmath/odd-flat-guard-complexity), extending Companion Release 24 (ycmath/odd-flat-clone-counting v1.0.1, 10.5281/zenodo.25265560) from the cyclic-guard baseline L_R24(g) = 4b^2 + 8(m - b) + 1_{h >= 1}(4h + 2) (Proposition 2.6, adapting Release 24 Proposition 3.3) and all-distinct even optimum 4n^2 for h = 0, b = m = n >= 2 (k >= n >= 2) to a complete determination of the unrestricted raw-leaf formula complexity L_min(k, g) of constant-free exact guards over the odd flat carrier algebras (M_k, meet, join, P) for every cell g in Cell(k, n) with neutral block size h = |B| >= 0, occupied block count 1 <= b <= min(m, k), and block sizes c_1, ..., c_b >= 1 (m = sum_{i=1}^b c_i >= 1, n = h + m, k >= b >= 1), leaving zero open raw-leaf windows. Establishes: (1) all-neutral (b = 0, m = 0, h = n) impossibility t(e^n) = e != top (Remark 2.7) and leaf-preserving P-normalization; (2) cyclic-selector guard Gamma_* (Proposition 4.2) achieving L_*(b, n) := 4b^2 + 2(n - b) leaves for all b >= 2 and h >= 0 (saving 6(m - b) + 2h + 2 leaves over L_R24(g) when h >= 1 and 6(m - b) leaves when h = 0), together with an opposite-arm neutral-selector guard achieving 2n + 11 leaves for b = 2 and all h >= 6 (Theorem 5.2 [B], e.g., 27 leaves on (0^6, 1, 2) versus 28 for Gamma_*); (3) strict single-atom D_X-embedded guard Gamma_emb(b, q) (3 <= q <= b, h >= 2, Theorem 4.6 [T4]) and universal shifted-clause embedding Gamma_univ(b, q) replacing nonadjacent (+,+) detector clauses by C_{p,r} = u_{p+1} v (Pu_{r+1} ^ (u_p v u_r)) (3 <= q <= b, h >= 1, Theorem 5.3 [D]), requiring only the weak two-bottom neutral condition |{r : E_r(z|_B) = bot}| >= 2 on R_k^h \\ {e^h} — under which the all-negative K_q family at h >= C(q, 2) is weakly q-admissible for all q >= 4 (Corollary 5.4; q = 3 fails two-bottomness) — and combining for b >= 3, h >= 1 with optimal two-bottom neutral conjunction families from signed paths and subdivided all-negative K_4 graphs (Theorem 5.5 [E]) to achieve L_*(b, n) - eta(b, h) (while h = 0 is covered directly by Gamma_* in Theorem 4.3 [T2]); (4) structural-induction and target-pruned row-deletion lower bounds for constant-free exact guards t in CloneTerm(n), each under its explicit domain hypothesis: B_1^int(t) >= 2c_1 for b = 1, c_1 >= 2 (and B_1^int(t) >= 0 for b = 1, c_1 = 1) and B_i(t) = B_i^int(t) + 2e_i(t) >= 2c_i + max(2, 2e_i(t)) for all b >= 2 and 1 <= i <= b (Lemma 3.3 [L1] and Corollary 3.4 [L1'], eliminating the historical block-size slack sum_{c_i >= 2}(c_i - 2) and fixing the block-multiplicity contribution relative to the singleton-block baseline to 2(m - b) + 2 * 1_{b = 1, h >= 1, m >= 2}, where the +2 mixed single-block transition penalty reflects L_min((0, 1)) = 6 versus L_min((0, 1, 1)) = 10); B_B(t) = a_B(t) + 2e_1(t) >= 2h + 4 for b = 1, h >= 1 (Lemma 3.6 [L2]); a_B(t) + e_B(t) >= 2h for b >= 1, h >= 0 (Lemma 3.7 [L3]); outer e_B-clash bound B_B(t) >= 2h + 3 + 1_{h <= 5} for b >= 2, h >= 1 (Lemma 3.8 [L4]); signed-multigraph component bound L_min(k, g) >= L_*(b, n) - (h - 1) for b >= 2, h >= 1 (Lemma 3.9 [L5]); and target-pruned single-row deletion neutral budget A + 2(q - p) >= h + 1 (1 <= h < b) and >= h + 2 (h >= b) for b >= 2, h >= 1 (Lemmas 3.10-3.14 [C1-C5]); (5) complete k-independent raw-leaf classification (Theorems 4.1, 4.3, 4.4, 4.8, 5.6 [A], 5.7 [F], 5.8 [G]): for b = 1, L_min = 2n (h = 0), 2n + 2 (h >= 1, c_1 = 1), and 2n + 4 (h >= 1, c_1 >= 2); for b = 2, L_min = 2n + 12 (0 <= h <= 5) and 2n + 11 (h >= 6); for b >= 3, L_min = L_*(b, n) - eta(b, h) with eta(b, 0) = 0, eta(b, h) = h - 1 (1 <= h < b), eta(b, h) = h - 2 (b <= h <= b + 1), eta(3, 5) = 2, and eta(b, h) = b otherwise (exact full-saving threshold h_0(3) = 6 and h_0(b) = b + 2 for b >= 4, where L_min = 4b^2 + 2n - 3b), exact strict-(P1) conjunction cost s_strict(q, h) for q >= 3, h >= 1 hitting 2h iff h >= q(q - 1) (Theorem 5.7 [F]), and ambient-rank independence L_min(k, g) = L_min(b, g) for all k >= b despite non-persistence of individual exact guards and non-existence of a pointwise-fixing lattice retraction M_{b+1} -> M_b (Theorem 5.8 [G]); and (6) secondary complexity measures and adjoined constants (Theorems 6.2 [T6] and 6.4 [H], Remarks 6.3 and 6.5): uniform Kraft-weighted meet binary-gate depth bound ceil(log_2 L_min(k, g)) <= D_min(k, g) <= ceil(log_2 L_min(k, g)) + 4 for all n >= 1; circuit binary-gate lower bound S_DAG(k, g) >= max(n - 1, b^2) for all b >= 1, upper bounds S_DAG(k, g) <= 3b^2 + n - 1 (internal P) and S_DAG^{leaf-P}(k, g) <= 4b^2 + n + m - 2b - 1 (leaf-only P) for b >= 2, h >= 0, and b = 1 upper bounds S_DAG <= n (h = 0), n + 1 (h >= 1, c_1 = 1), n + 3 (h >= 1, c_1 >= 2) and S_DAG^{leaf-P} <= 2n - 1 (h = 0), n + 2 (h >= 1, c_1 = 1), n + c_1 + 3 (h >= 1, c_1 >= 2); exact preservation of variable-leaf and total-leaf thresholds under adjoining {bot, top}; and exact minima L_{e,var}(k, g) and L_{e,tot}(k, g) over {meet, join, P, e}: for b >= 2, h >= 0, L_{e,var} = 4b^2 + 2n - 3b (attained by T_0-safe e-augmented Gamma_* having 4b^2 + 2(n - b) total leaves) and L_{e,tot} = L_min(k, g) (attained by the T_0-safe constant-free optimal guard), where the two minima are attained separately rather than simultaneously in general (e.g., on (0^6, 1, 2), e-augmented Gamma_* has (26, 28) and the constant-free optimum has (27, 27), whereas (26, 27) is impossible simultaneously by Lemma 3.13 [C4]), and for b = 1 equal to (2n, 2n) (h = 0, c_1 >= 2), (2n, 2n + 2) (h >= 1, c_1 = 1), and (2n + 2, 2n + 4) (h >= 1, c_1 >= 2) (all T_0-safe), whereas at b = 1, h = 0, c_1 = 1 the term y_0 v e achieves (1, 2) while mapping bot -> e != bot (failing T_0-safety) and requiring T_0-safety raises L_{e,var} to 2 (y_0 v Py_0). Kernel-verified in standalone core-only Lean 4 (leanprover/lean4:v4.35.0, zero mathlib, OddFlatGuardComplexity: 12 submodules + root = 13 .lean files, 18,968 lines; 4,841 total package declarations / 3,583 theorems, 1,346 non-internal declarations / 730 theorems, and 821 curated public declarations / 419 theorems within [propext, Quot.sound], zero Classical.choice, zero sorryAx, 95 mapped theorems, 3,859 reachable package declarations with 0 reachable partial), accompanied by a 49-page manuscript and deterministic pure-stdlib Python finite checks (data/guard_complexity_verification.json). Dual-licensed: Apache-2.0 for code, Lean proofs, tests, and JSON data (LICENSE); CC BY 4.0 for manuscript and prose (LICENSE-text).",
+  "license": "apache-2.0",
+  "notes": "Dual-licensed: Python verification code, release gate, pytest suite, standalone Lean 4 formalization, and frozen JSON data (src/, tests/, lean/, data/) are licensed under Apache-2.0 (LICENSE); the 49-page companion manuscript and expository documentation (paper/, README.md) are licensed under CC BY 4.0 (LICENSE-text). All principal theorems, lemmas, corollaries, and structural invariants (Propositions 2.6, 3.1-3.2, 4.2; Lemmas 3.3, 3.5-3.14 [L0-L5 and C1-C5] and Corollary 3.4 [L1']; b = 0 impossibility in Remark 2.7; Theorems 4.1, 4.3, 4.4, 4.6, 4.8, 5.2, 5.3, 5.5, 5.6, 5.7, 5.8, 6.2, and 6.4 [T1-T6 and A-H]; and Corollary 5.4 for all-negative K_q at q >= 4) are machine-checked in standalone core-only Lean 4 v4.35.0 (OddFlatGuardComplexity, 12 submodules + root = 13 .lean files, 18,968 lines; 4,841 total package declarations / 3,583 theorems, 1,346 non-internal declarations / 730 theorems, 821 curated public declarations / 419 theorems; constructive axiom ceiling [propext, Quot.sound], 0 Classical.choice, 0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 unsafe/opaque/custom axiom/extern/implemented_by, 3,859 reachable package declarations via getUsedConstantsAsSet with 0 reachable partial; 95 mapped theorems and 17 supporting invariants in lean/axioms_summary.json). Finite pure-stdlib checks in src/verify_guard_complexity.py (schema 2.0, data/guard_complexity_verification.json) cover: 48,456 Hasse subadditivity, 2,528 triangle, and 276 pair checks (k = 1..4); 80 degenerate b = 0 term cases (160 evaluations); 120 Gamma_* formula-grid savings checks plus 57,140 R_k^n evaluations across 28 cells; 51 b = 1 parameter triples (k in {1, 2, 3}, 0 <= h <= 4, 1 <= c_1 <= 4, |R_k|^n <= 50,000; 154,791 R_k^n evaluations) plus 5 exact k = 1 dynamic-programming optima; exhaustive 39-leaf (0,0,1,2,3) evaluations on R_3^5 (16,807) and R_4^5 (59,049) and 41-leaf (0,0,1,-1,2,3) on R_3^6 (117,649); 197,328 symbolic subset-by-E checks and 42,000 merged-pair checks for Gamma_emb(b, q) (3 <= q <= b <= 8); strict E-family checks on R_2^h for q = 3, h = 2..6 plus 50,005 structured/seeded inputs (5 + 50,000) for q = 4, h = 12; exhaustive h = 3 conjunction-triple search on R_2^3 \\ {e^3} (53,289 triples with s_E <= 7, 29,448 with s_E = 7, 0 weak and 0 strict); Theorem 5.2 [B] 27-leaf (0^6,1,2) verification over all 390,625 words of R_2^8 via 17-state neutral compression plus c = (2, 2), h = 6 checks (10,625 at k = 2 and 55,223 at k = 3) and m = 2, h in {7, 8} checks (29 and 31 leaves); Theorem 5.3 [D] Gamma_univ(b, q) checks across 21 AST (b, q) pairs, 167,368 weak-(W) symbolic checks (3 <= b <= 6), and 21,000 merged-pair checks (3 <= b <= 8); Corollary 5.4 187,812 two-atom K_b checks (b = 4..8: 0 failures on Gamma_univ versus 180 historical failures on Gamma_emb); Theorem 5.5 [E] checks across 45 (q, h) grid pairs (34,105 exhaustive R_k^h evaluations plus 10,095 additional structured/seeded R_3^h evaluations at h in {8, 9}) plus all 531,441 words of R_4^6 for all-negative K_4; Theorems 5.7 [F] and 5.8 [G] checks (59,122 enumerated families, 1,500 threshold pairs, and rank-lifting witness on 9 words of R_1^2 versus 8 fresh-orbit failures on 25 words of R_2^2); 21 executed optimal AST benchmark guards (42,000 spot evaluations); 14,746 Kraft-weighted +4 formula-depth configurations and 10 DAG circuit signatures (10,786 input words per DAG variant, 21,572 total); and 300 {bot, top} absorption checks, 51 b = 1 safe e-guard triples (154,791 safe-guard R_k^n evaluations plus 15 additional unsafe-unary R_k^1 evaluations across 3 single-even y_0 v e cases), and 3,068 b >= 2 e-guard R_k^n evaluations.",
+  "keywords": [
+    "dual-rail carrier",
+    "odd flat carriers",
+    "clone theory",
+    "constant-free terms",
+    "formula complexity",
+    "exact guards",
+    "Hasse metric",
+    "hyperoctahedral group",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25265560",
+      "relation": "continues",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179277",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179276",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22069704",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21887403",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21868044",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21866741",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21800031",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01187059",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1515/9781400882366",
+      "relation": "references",
+      "resource_type": "publication-book",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/mana.19700440120",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ]
+}

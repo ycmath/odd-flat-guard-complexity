@@ -1,0 +1,145 @@
+\section{Artifact Map and Verification Summary}\label{app:artifacts}
+
+This appendix maps the mathematical statements of Sections~\ref{sec:prelim}--\ref{sec:open} to the accompanying Companion Release~28 repository (\texttt{ycmath/odd-flat-guard-complexity}, version \texttt{1.0.0}, continuing Companion Release~24 \texttt{v1.0.1}~\cite{Yang2026R24}, DOI \texttt{10.5281/zenodo.25265560}, commit \texttt{f123239b70b16e7fe787a9c43700fc0878fa52d5}). All software, Lean~4 sources, tests, and JSON certificates are released under Apache-2.0 (\texttt{LICENSE}), and this manuscript and expository text are released under CC~BY~4.0 (\texttt{LICENSE-text}).
+
+\subsection{Lean~4 Formalization Map}\label{app:lean}
+
+Every principal theorem, lemma, corollary, and supporting structural invariant in Sections~\ref{sec:prelim}--\ref{sec:secondary}, together with the baseline proposition (Proposition~\ref{prop:r24}), is formalized in core-only Lean~4 (toolchain \texttt{leanprover/\allowbreak lean4:\allowbreak v4.35.0}, commit \texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}) under \texttt{lean/}, with zero \texttt{mathlib} dependency (an empty package list in \texttt{lake-manifest.json}) and library root \texttt{OddFlatGuardComplexity} importing $12$ submodules ($13$ \texttt{.lean} files, $18{,}968$ lines total). Companion Release~28 reuses the Companion Release~24 \texttt{v1.0.1} carrier, detector, cell, and guard definitions~\cite{Yang2026R24} and adds \texttt{eval\_\allowbreak all\_\allowbreak top} and \texttt{hasseDist\_\allowbreak swap\_\allowbreak bounds} in \texttt{Carrier}. Release~24's original \texttt{compactGuard} construction resides in Release~24 \texttt{v1.0.1} (\texttt{CyclicGuard.lean}), and general hyperoctahedral equivariance of clone terms resides in Release~24 \texttt{v1.0.1} (\texttt{Equivariance.lean}), while Release~28 proves Proposition~\ref{prop:r24} constructively via \texttt{padLeaves} and \texttt{r24\_\allowbreak baseline\_\allowbreak proposition}. All $15$ \texttt{lake build} jobs succeed with zero errors and zero \texttt{sorry} or \texttt{admit} warnings. Table~\ref{tab:lean-map} lists all $95$ entries of \texttt{theorem\_\allowbreak map} and all $17$ entries of \texttt{supporting\_\allowbreak invariants} (four of which overlap \texttt{theorem\_\allowbreak map}) in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json} alongside the core definitions (all under namespace \texttt{OddFlatGuardComplexity}).
+
+The standalone audit script \texttt{lean/\allowbreak check\_\allowbreak axioms.py} (schema version \texttt{2.0}, invoking its Lean inspector over standard input and storing the reference build host \texttt{x86\_64-w64-windows-gnu} separately as \texttt{lean\_\allowbreak platform} for portable version and commit checks) inspects every constant originating from the $12$ submodules and root across three nested populations:
+\begin{itemize}
+\item $4{,}841$ total package declarations ($3{,}583$ theorems), covering all private and compiler-generated helpers, with axiom profiles $1{,}600$ in \texttt{[]}, $611$ in \texttt{[propext]}, $2$ in \texttt{[Quot.sound]}, and $2{,}628$ in \texttt{[propext, Quot.sound]}.
+\item $1{,}346$ non-internal declarations ($730$ theorems), restricting to non-private, non-internal names, with axiom profiles $812$ in \texttt{[]}, $256$ in \texttt{[propext]}, $1$ in \texttt{[Quot.sound]}, and $277$ in \texttt{[propext, Quot.sound]}.
+\item $821$ curated public declarations ($419$ theorems), a presentation subset excluding compiler-generated \texttt{eq\_}, \texttt{match\_}, \texttt{proof\_}, \texttt{\_cstage}, and \texttt{\_rarg} helpers, with axiom profiles $410$ in \texttt{[]}, $160$ in \texttt{[propext]}, $1$ in \texttt{[Quot.sound]}, and $250$ in \texttt{[propext, Quot.sound]} (and $86$, $121$, $1$, $211$ across the $419$ curated public theorems alone).
+\end{itemize}
+Across all $4{,}841$ total package declarations, the audit records $0$ forbidden axioms under the constructive ceiling $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero occurrences of \texttt{sorryAx}, \texttt{Classical.choice}, \texttt{Lean.ofReduceBool}, or \texttt{Lean.trustCompiler}), verifies that all $95$ mapped entries have kernel kind \texttt{theorem} (\texttt{all\_\allowbreak mapped\_\allowbreak are\_\allowbreak theorems: true}), and records $0$ \texttt{unsafe}, $0$ \texttt{opaque}, $0$ custom \texttt{axiom}, $0$ \texttt{extern}, $0$ \texttt{implemented\_\allowbreak by}, and $0$ logically reachable \texttt{partial} declarations across all $3{,}859$ package declarations reachable from the curated and mapped roots (traversing both types and theorem proof bodies via \texttt{getUsedConstantsAsSet}, with $67$ compiler-generated \texttt{.\_unsafe\_\allowbreak rec} helpers carrying the partial flag and $0$ source-level \texttt{partial} declarations). One tactic-level \texttt{set\_\allowbreak option maxHeartbeats 400000} appears on \texttt{rows\_\allowbreak small\_\allowbreak q\_\allowbreak obstruction} as a standard elaboration resource budget that leaves kernel soundness unchanged. Additionally, \texttt{bconjLits} recurses structurally on \texttt{CloneTerm~n}, proof-local constructive \texttt{BEq}/\texttt{LawfulBEq} instances inside \texttt{rows\_\allowbreak defective\_\allowbreak bounds} and \texttt{kq\_\allowbreak weak\_\allowbreak admissible} avoid pulling \texttt{Classical.choice} from the standard library \texttt{Fin} ordering instance, and \texttt{kraft\_\allowbreak weighted\_\allowbreak meet} exposes semantic weighted-meet balancing (its internal helper \texttt{kraftIter} constructs pairwise meets). In Table~\ref{tab:lean-map}, the Theorem~\ref{thm:T3} row also cross-references \texttt{theorem\_\allowbreak T5\_\allowbreak exact\_\allowbreak b2\_\allowbreak h\_\allowbreak le5} to cover the equality in Theorem~\ref{thm:T3}(i) at $b = 2$ and $1 \le h \le 5$. The full audit summary resides in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json} ($12{,}899$ bytes) and the complete transcript in \texttt{lean/\allowbreak AXIOMS\_\allowbreak REPORT.txt} ($39{,}935$ bytes, $588$ lines). Table~\ref{tab:lean-modules} gives the per-module breakdown across all three populations. Four negative-control mutants (testing an off-by-one lower bound, a lowered $b = 1$, $c_1 \ge 2$ bound, a lowered $\Gstar$ count, and a false $2n + 12$ lower bound at $b = 2$, $h \ge 6$) were each rejected during Lean elaboration in isolated temporary copies outside the repository.
+
+{\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{26mm}>{\raggedright\arraybackslash}p{25mm}>{\raggedright\arraybackslash}p{89mm}@{}}
+\caption{Correspondence between manuscript results and kernel-checked Lean~4 declarations under namespace \texttt{OddFlatGuardComplexity} (Lean~4 \texttt{v4.35.0}, covering all $95$ entries of \texttt{theorem\_map} and all $17$ entries of \texttt{supporting\_invariants} in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json} plus core definitions).}\label{tab:lean-map} \\
+\toprule
+Manuscript result & Submodule & Lean~4 declarations \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize\emph{Table~\ref{tab:lean-map} (continued)}} \\
+\toprule
+Manuscript result & Submodule & Lean~4 declarations \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\footnotesize\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Def.~\ref{def:carrier} & \texttt{Carrier} & \texttt{Mk}, \texttt{Mk.swapBounds}, \texttt{CloneTerm}, \texttt{eval\_\allowbreak all\_\allowbreak top} \\
+Lemma~\ref{lem:hasse} & \texttt{Carrier} & \texttt{hasseDist}, \texttt{hasseDist\_\allowbreak subadd\_\allowbreak meet}, \texttt{hasseDist\_\allowbreak subadd\_\allowbreak join}, \texttt{hasseDist\_\allowbreak swap\_\allowbreak bounds} \\
+Eq.~\eqref{eq:DX-def} & \texttt{Detectors} & \texttt{dxTerm} \\
+Def.~\ref{def:cells} & \texttt{Cells} & \texttt{Cell} \\
+Eq.~\eqref{eq:exact-guard} & \texttt{Guards} & \texttt{IsExactGuardFor} \\
+Prop.~\ref{prop:r24} (formula) & \texttt{Guards} & \texttt{r24LeafCount\_\allowbreak formula} \\
+Prop.~\ref{prop:r24} (baseline) & \texttt{MainTheorems} & \texttt{padLeaves}, \texttt{r24\_\allowbreak baseline\_\allowbreak proposition} \\
+Rem.~\ref{rem:bridge} ($b = 0$) & \texttt{Guards} & \texttt{no\_\allowbreak exact\_\allowbreak guard\_\allowbreak all\_\allowbreak neut} \\
+Sec.~\ref{subsec:norm-accounting} & \texttt{NNF} & \texttt{NNFTerm}, \texttt{toNNF}, \texttt{invP\_\allowbreak push}, \texttt{bCls\_\allowbreak eq} \\
+Prop.~\ref{prop:leaf-accounting} & \texttt{NNF} & \texttt{leafCount\_\allowbreak accounting} \\
+Prop.~\ref{prop:cross-class} & \texttt{NNF} & \texttt{dCrossPos\_\allowbreak ge\_\allowbreak two}, \texttt{dCrossNeg\_\allowbreak ge\_\allowbreak two}, \texttt{dCross\_\allowbreak ge\_\allowbreak two\_\allowbreak pruned} \\
+Lemma~\ref{lem:L1} & \texttt{ClassBudget} & \texttt{ClassInv}, \texttt{class\_\allowbreak budget\_\allowbreak inv}, \texttt{class\_\allowbreak budget\_\allowbreak Bi} \\
+Cor.~\ref{cor:L1p} & \texttt{ClassBudget} & \texttt{b1\_\allowbreak bInt\_\allowbreak ge\_\allowbreak two\_\allowbreak c}, \texttt{bCls\_\allowbreak ge\_\allowbreak bounds}, \texttt{leafCount\_\allowbreak ge\_\allowbreak reduced}, \texttt{leafCount\_\allowbreak ge\_\allowbreak reduced\_\allowbreak pruned} \\
+Lemma~\ref{lem:L0} & \texttt{NeutralBudget} & \texttt{pureData}, \texttt{countNe\_\allowbreak le\_\allowbreak pureW}, \texttt{pure\_\allowbreak e\_\allowbreak term} \\
+Lemma~\ref{lem:L2} & \texttt{NeutralBudget} & \texttt{B1Inv}, \texttt{b1\_\allowbreak inv\_\allowbreak all}, \texttt{b1\_\allowbreak neutral\_\allowbreak budget} \\
+Lemma~\ref{lem:L3} & \texttt{NeutralBudget} & \texttt{qCost}, \texttt{LinInv}, \texttt{lin\_\allowbreak inv\_\allowbreak all}, \texttt{aB\_\allowbreak add\_\allowbreak eB\_\allowbreak ge\_\allowbreak two\_\allowbreak h} \\
+Lemma~\ref{lem:L4} & \texttt{NeutralBudget} & \texttt{outer\_\allowbreak eB\_\allowbreak clash\_\allowbreak bound} \\
+Lemma~\ref{lem:L5} & \texttt{NeutralBudget} & \texttt{signed\_\allowbreak multigraph\_\allowbreak component\_\allowbreak bound} \\
+Lemmas~\ref{lem:C1}--\ref{lem:C3} & \texttt{Complete\allowbreak Classification} & \texttt{IsPruned}, \texttt{prune\_\allowbreak spec}, \texttt{neutRows\_\allowbreak accounting}, \texttt{defective\_\allowbreak row\_\allowbreak inequality} \\
+Lemmas~\ref{lem:C4}--\ref{lem:C5} & \texttt{Complete\allowbreak Classification} & \texttt{PinUFInv}, \texttt{pinUF\_\allowbreak build\_\allowbreak spec}, \texttt{row\_\allowbreak deletion\_\allowbreak and\_\allowbreak budget}, \texttt{improved\_\allowbreak neutral\_\allowbreak budget}, \texttt{b3\_\allowbreak h3\_\allowbreak lower\_\allowbreak bound} \\
+Lemma~\ref{lem:C5} ($e$-terms) & \texttt{NeutralExact} & \texttt{improved\_\allowbreak neutral\_\allowbreak budget\_\allowbreak eterm} \\
+Thm.~\ref{thm:T1} & \texttt{MainTheorems} & \texttt{theorem\_\allowbreak T1\_\allowbreak even}, \texttt{theorem\_\allowbreak T1\_\allowbreak mixed\_\allowbreak single}, \texttt{theorem\_\allowbreak T1\_\allowbreak mixed\_\allowbreak multi} \\
+Prop.~\ref{prop:gamma-star} & \texttt{UpperBounds} & \texttt{gammaStar\_\allowbreak exact}, \texttt{gammaStar\_\allowbreak leafCount}, \texttt{gammaStar\_\allowbreak savings\_\allowbreak pos}, \texttt{gammaStar\_\allowbreak savings\_\allowbreak zero} \\
+Thm.~\ref{thm:T2} & \texttt{MainTheorems} & \texttt{theorem\_\allowbreak T2\_\allowbreak h0}, \texttt{theorem\_\allowbreak T2\_\allowbreak h1} \\
+Thm.~\ref{thm:T3} & \texttt{MainTheorems} & \texttt{theorem\_\allowbreak T3\_\allowbreak lower\_\allowbreak b2}, \texttt{theorem\_\allowbreak T3\_\allowbreak lower\_\allowbreak b3}, \texttt{theorem\_\allowbreak T3\_\allowbreak lower\_\allowbreak b\_\allowbreak ge4}, \texttt{theorem\_\allowbreak T5\_\allowbreak exact\_\allowbreak b2\_\allowbreak h\_\allowbreak le5} \\
+Def.~\ref{def:admissible-E}, Thm.~\ref{thm:T4} & \texttt{UpperBounds} & \texttt{SelectorBehaviour}, \texttt{BConj}, \texttt{AdmissibleE}, \texttt{gammaEmb\_\allowbreak exact}, \texttt{gammaEmb\_\allowbreak exact\_\allowbreak semantic}, \texttt{gammaEmb\_\allowbreak leafCount}, \texttt{exists\_\allowbreak admissibleE\_\allowbreak h2}, \texttt{exists\_\allowbreak admissibleE\_\allowbreak h3}, \texttt{exists\_\allowbreak admissibleE\_\allowbreak h4}, \texttt{exists\_\allowbreak admissibleE\_\allowbreak h5}, \texttt{exists\_\allowbreak admissibleE\_\allowbreak general} \\
+Thm.~\ref{thm:T5} & \texttt{MainTheorems} & \texttt{theorem\_\allowbreak T5\_\allowbreak exact\_\allowbreak b2\_\allowbreak h\_\allowbreak le5}, \texttt{theorem\_\allowbreak T5\_\allowbreak exact\_\allowbreak b\_\allowbreak ge3\_\allowbreak h2}, \texttt{theorem\_\allowbreak T5\_\allowbreak exact\_\allowbreak b3\_\allowbreak h4\_\allowbreak h5}, \texttt{theorem\_\allowbreak T5\_\allowbreak exact\_\allowbreak b\_\allowbreak ge3\_\allowbreak large\_\allowbreak h}, \texttt{theorem\_\allowbreak T5\_\allowbreak upper\_\allowbreak b2}, \texttt{theorem\_\allowbreak T5\_\allowbreak upper\_\allowbreak h3}, \texttt{theorem\_\allowbreak T5\_\allowbreak upper\_\allowbreak h4\_\allowbreak h5}, \texttt{theorem\_\allowbreak T5\_\allowbreak upper\_\allowbreak q} \\
+Def.~\ref{def:weak-E} & \texttt{Complete\allowbreak Classification} & \texttt{WeakSelectorBehaviour}, \texttt{WeakAdmissibleE} \\
+Thm.~\ref{thm:B} & \texttt{Complete\allowbreak Classification} & \texttt{gammaTwoBlockLargeH\_\allowbreak exact}, \texttt{gammaTwoBlockLargeH\_\allowbreak leafCount}, \texttt{theorem\_\allowbreak B\_\allowbreak b2\_\allowbreak h\_\allowbreak ge6\_\allowbreak exact} \\
+Thm.~\ref{thm:D}, Cor.~\ref{cor:kq} & \texttt{Complete\allowbreak Classification} & \texttt{gammaUnivEmb}, \texttt{gammaUnivEmb\_\allowbreak leafCount}, \texttt{gammaUnivEmb\_\allowbreak exact}, \texttt{gammaUnivEmb\_\allowbreak exact\_\allowbreak semantic}, \texttt{kqFamily}, \texttt{kqFamily\_\allowbreak weak\_\allowbreak admissible}, \texttt{kqFamily\_\allowbreak leafCount}, \texttt{kq\_\allowbreak weak\_\allowbreak admissible} \\
+Thm.~\ref{thm:E} & \texttt{Complete\allowbreak Classification} & \texttt{eta}, \texttt{sWeak}, \texttt{exists\_\allowbreak weakAdmissibleE\_\allowbreak opt}, \texttt{weakAdmissibleE\_\allowbreak lower}, \texttt{theorem\_\allowbreak E\_\allowbreak sWeak\_\allowbreak exact} \\
+Thm.~\ref{thm:A} & \texttt{Complete\allowbreak Classification} & \texttt{exactMinLeaves}, \texttt{theorem\_\allowbreak A\_\allowbreak complete\_\allowbreak classification}, \texttt{theorem\_\allowbreak A\_\allowbreak full\_\allowbreak saving\_\allowbreak threshold} \\
+Thm.~\ref{thm:F} & \texttt{Complete\allowbreak Classification} & \texttt{sStrictFormula}, \texttt{sStrict\_\allowbreak lower}, \texttt{theorem\_\allowbreak F\_\allowbreak sStrict\_\allowbreak exact}, \texttt{theorem\_\allowbreak F\_\allowbreak strict\_\allowbreak threshold} \\
+Thm.~\ref{thm:G} & \texttt{Complete\allowbreak Classification} & \texttt{theorem\_\allowbreak G\_\allowbreak rank\_\allowbreak independence}, \texttt{theorem\_\allowbreak G\_\allowbreak individual\_\allowbreak guard\_\allowbreak not\_\allowbreak automatic}, \texttt{theorem\_\allowbreak G\_\allowbreak no\_\allowbreak lattice\_\allowbreak retraction} \\
+Thm.~\ref{thm:T6}(i) & \texttt{Secondary} & \texttt{depth\_\allowbreak ge\_\allowbreak ceilLog2\_\allowbreak leafCount}, \texttt{theorem\_\allowbreak T6\_\allowbreak depth\_\allowbreak b1}, \texttt{theorem\_\allowbreak T6\_\allowbreak depth\_\allowbreak b\_\allowbreak ge2}, \texttt{kraft\_\allowbreak weighted\_\allowbreak meet}, \texttt{theorem\_\allowbreak T6\_\allowbreak depth\_\allowbreak uniform\_\allowbreak additive} \\
+Thm.~\ref{thm:T6}(ii) & \texttt{Secondary} & \texttt{theorem\_\allowbreak T6\_\allowbreak dag\_\allowbreak lower}, \texttt{theorem\_\allowbreak T6\_\allowbreak dag\_\allowbreak upper\_\allowbreak b1}, \texttt{theorem\_\allowbreak T6\_\allowbreak dag\_\allowbreak upper\_\allowbreak b\_\allowbreak ge2} \\
+Thm.~\ref{thm:T6}(iii), Rem.~\ref{rem:e-safety} & \texttt{Secondary} & \texttt{ExactExt}, \texttt{theorem\_\allowbreak T6\_\allowbreak const\_\allowbreak bot\_\allowbreak top\_\allowbreak elim}, \texttt{theorem\_\allowbreak T6\_\allowbreak const\_\allowbreak bot\_\allowbreak top\_\allowbreak threshold\_\allowbreak iff}, \texttt{theorem\_\allowbreak T6\_\allowbreak e\_\allowbreak guard\_\allowbreak b\_\allowbreak ge2}, \texttt{theorem\_\allowbreak T6\_\allowbreak e\_\allowbreak guard\_\allowbreak b1\_\allowbreak single\_\allowbreak even}, \texttt{theorem\_\allowbreak T6\_\allowbreak e\_\allowbreak guard\_\allowbreak b1\_\allowbreak t0\_\allowbreak safe}, \texttt{theorem\_\allowbreak T6\_\allowbreak e\_\allowbreak guard\_\allowbreak b1\_\allowbreak t0\_\allowbreak safe\_\allowbreak min} \\
+Thm.~\ref{thm:H} & \texttt{NeutralExact} & \texttt{theorem\_\allowbreak H\_\allowbreak e\_\allowbreak exact\_\allowbreak b\_\allowbreak ge2}, \texttt{theorem\_\allowbreak H\_\allowbreak e\_\allowbreak exact\_\allowbreak b1} \\
+\end{longtable}
+}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-module declaration counts across all three populations audited by \texttt{lean/\allowbreak check\_\allowbreak axioms.py} and recorded in \texttt{lean/\allowbreak axioms\_\allowbreak summary.json} (measured directly from the compiled Lean~4 environment, zero forbidden axioms).}\label{tab:lean-modules}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Submodule & Total decls & Non-internal & Curated public & Curated theorems \\
+\midrule
+\texttt{Carrier} & $270$ & $186$ & $151$ & $84$ \\
+\texttt{Detectors} & $242$ & $135$ & $66$ & $56$ \\
+\texttt{Cells} & $216$ & $98$ & $72$ & $34$ \\
+\texttt{Guards} & $31$ & $25$ & $17$ & $14$ \\
+\texttt{NNF} & $244$ & $149$ & $83$ & $31$ \\
+\texttt{ClassBudget} & $178$ & $18$ & $12$ & $8$ \\
+\texttt{NeutralBudget} & $789$ & $60$ & $23$ & $9$ \\
+\texttt{UpperBounds} & $456$ & $93$ & $55$ & $29$ \\
+\texttt{MainTheorems} & $145$ & $29$ & $19$ & $17$ \\
+\texttt{Secondary} & $951$ & $315$ & $204$ & $72$ \\
+\texttt{CompleteClassification} & $1{,}184$ & $220$ & $111$ & $62$ \\
+\texttt{NeutralExact} & $135$ & $18$ & $8$ & $3$ \\
+\midrule
+Total & $4{,}841$ & $1{,}346$ & $821$ & $419$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Finite Computational Checks}\label{app:python}
+
+Independent finite checks run via the pure-stdlib script \texttt{src/\allowbreak verify\_\allowbreak guard\_\allowbreak complexity.py}, producing the deterministic certificate \texttt{data/\allowbreak guard\_\allowbreak complexity\_\allowbreak verification.json} (schema version \texttt{2.0}, status \texttt{PASS}), alongside the release gate \texttt{src/\allowbreak verify\_\allowbreak release28\_\allowbreak gate.py} and test suite under \texttt{tests/}. Table~\ref{tab:py-checks} records the exact executed counts from \texttt{data/\allowbreak guard\_\allowbreak complexity\_\allowbreak verification.json}, covering the algebraic primitives, constructions, and main theorems of Sections~\ref{sec:prelim}--\ref{sec:secondary}, including the proved all-negative $K_q$ Corollary~\ref{cor:kq} (alongside a historical comparison against the older skeleton $\Gemb$). Of the $28$ formula-derived signatures in Table~\ref{tab:benchmarks}, the $21$ signatures with $b \ge 2$ and $h \ge 2$ correspond one-to-one with the executed AST benchmark entries in \texttt{executed\_\allowbreak ast\_\allowbreak benchmarks}, while the remaining $7$ signatures (the five $b = 1$ rows and the two $b = 2$, $h = 0$ rows) are covered by the exhaustive $b = 1$ and $\Gstar$ checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact executed counts recorded in \texttt{data/\allowbreak guard\_\allowbreak complexity\_\allowbreak verification.json} (measured from deterministic exhaustive and seeded verification runs of \texttt{src/\allowbreak verify\_\allowbreak guard\_\allowbreak complexity.py}, zero unexpected failures).}\label{tab:py-checks}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{46mm}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{50mm}@{}}
+\toprule
+Check & Executed count & Outcome \\
+\midrule
+Hasse metric symmetry, triangle inequality, and subadditivity ($k = 1, \dots, 4$) & $276$ pairs, $2{,}528$ triples, $48{,}456$ subadditivity checks & $0$ failures \\
+Degenerate $b = 0$ identities ($k = 1, \dots, 4$, $n = 1, \dots, 4$) & $80$ term cases ($160$ evals) & $t(e^n) = e$ and $t(\bot^n) = \bot$ on all terms \\
+$\Gstar$ vs.\ $L_{\LR}$ savings and exactness ($28$ exhaustive cases, $h = 0$ and $h \ge 1$, $k \ge b$) & $120$ formula-grid cases, $57{,}140$ $R_k^n$ evals (plus $\bot^n$) & $0$ failures, disjoint support $(a_1, e, e)$ verified \\
+$b = 1$ exact guards and DP ($k \in \{1, 2, 3\}$, $0 \le h \le 4$, $1 \le c_1 \le 4$, $|R_k|^n \le 50{,}000$) & $51$ parameter triples, $154{,}791$ $R_k^n$ evals (plus $\bot^n$) & $0$ failures, DP confirms $(1) \mapsto 2$, $(1, 1) \mapsto 4$, $(1, 1, 1) \mapsto 6$, $(0, 1) \mapsto 6$, $(0, 0, 1) \mapsto 8$ \\
+$39$-leaf $(0, 0, 1, 2, 3)$ and $41$-leaf $(0, 0, 1, -1, 2, 3)$ guards & $16{,}807$ ($R_3^5$), $59{,}049$ ($R_4^5$), $117{,}649$ ($R_3^6$) evals & $0$ failures (plus $\bot^n$) \\
+$\Gemb(b, q)$ symbolic firing and merged-pair checks ($3 \le q \le b \le 8$) & $197{,}328$ subset-by-$E$ checks, $42{,}000$ merged-pair checks & $0$ failures \\
+Strict $E$-families ($q = 3$, $h = 2, \dots, 6$ on $R_2^h$, and $q = 4$, $h = 12$) & $5^h$ each ($25$ to $15{,}625$), $50{,}005$ structured/seeded inputs ($5 + 50{,}000$) & $0$ failures ($s_E = 6, 8, 9, 11, 12, 24$) \\
+Exhaustive $h = 3$ conjunction-triple search on $R_2^3 \setminus \{e^3\}$ & $63$ conjunctions, $53{,}289$ triples ($s_E \le 7$), $29{,}448$ ($s_E = 7$) & $0$ weak, $0$ strict (confirms Thm.~\ref{thm:E} at $q = h = 3$) \\
+Theorem~\ref{thm:B} $27$-leaf $(0^6, 1, 2)$ guard and $c = (2, 2)$ ($h = 6$) selector-pattern checks & $390{,}625$ $R_2^8$ words ($17$ states, $425$ AST evals), $10{,}625$ ($k = 2$) and $55{,}223$ ($k = 3$) checks & $0$ failures, histogram $374{,}992$ $\bot$, $8$ $\top$, $15{,}625$ $e$ (at $m = 2$, $h = 7, 8$ give $29, 31$ leaves) \\
+Theorem~\ref{thm:D} universal embedding $\Guniv(b, q)$ & $21$ AST $(b, q)$ pairs, $167{,}368$ weak-(W) checks ($3 \le b \le 6$), $21{,}000$ merged-pair checks ($3 \le b \le 8$) & $0$ failures \\
+Corollary~\ref{cor:kq} all-negative $K_b$ ($h = \binom{b}{2}$, $b = 4, \dots, 8$) vs.\ historical $\Gemb$ & $187{,}812$ two-atom checks (each skeleton) & $0$ failures on $\Guniv$. Historical $\Gemb$ has $180$ failures ($20, 55, 105$ at $b = 4, 5, 7$ and $0$ at $b = 6, 8$) \\
+Theorem~\ref{thm:E} weak families and all-negative $K_4$ on $R_4^6$ & $45$ grid pairs, $34{,}105$ exhaustive $R_k^h$ evals (plus $10{,}095$ structured/seeded $R_3^h$ evals for $h \in \{8, 9\}$), $531{,}441$ ($9^6$) $R_4^6$ inputs & $0$ failures, $K_4$ non-fixed counts $[508{,}545, 22{,}464, 432, 0]$ \\
+Theorems~\ref{thm:F} and~\ref{thm:G} (strict cost and rank-lifting witness) & $59{,}122$ enumerated families, $1{,}500$ threshold pairs, $9$ ($R_1^2$) and $25$ ($R_2^2$) words & $0$ failures, $8$ fresh-orbit failures on $R_2^2$ \\
+Executed AST benchmark guards ($21$ rows of Table~\ref{tab:benchmarks}, $b \in \{2, \dots, 5\}$, $h \ge 2$) & $42{,}000$ spot evals ($21$ constructed ASTs) & $0$ failures, all leaf counts match Thm.~\ref{thm:A} \\
+Theorem~\ref{thm:T6}(i)--(ii) depth and DAG bounds & $14{,}746$ depth configs ($11{,}716$ for $b \ge 2$, $3{,}030$ for $b = 1$, $6$ Kraft ASTs), $10$ DAG signatures, $10{,}786$ input words per DAG variant ($21{,}572$ total) & $0$ failures, additive depth gap $\le 4$ on all configs \\
+Theorem~\ref{thm:T6}(iii) and Theorem~\ref{thm:H} constant extensions & $300$ $\bot/\top$ checks, $51$ $b = 1$ triples ($154{,}791$ safe-guard $R_k^n$ evals plus $15$ additional unsafe-unary evals), $3{,}068$ $b \ge 2$ $R_k^n$ evals & $0$ failures, $(1, 2)$ uses $14$ var / $16$ total leaves ($T_0$-safe), $3$ unsafe single-even $b = 1$ cases \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Build Contract and Tool-Use Disclosure}\label{app:build}
+
+The manuscript compiles deterministically via \texttt{paper/\allowbreak build\_\allowbreak paper.py} inside isolated temporary directories strictly outside the repository root, fixing \texttt{SOURCE\_DATE\_EPOCH=1797465600}, \texttt{FORCE\_SOURCE\_DATE=1}, and \texttt{TZ=UTC}, omitting PDF timestamps and trailer identifiers, embedding all fonts with zero Type~3 bitmaps, and checking byte-for-byte SHA-256 identity across two independent builds before atomic publication of \texttt{paper/\allowbreak odd\_\allowbreak flat\_\allowbreak guard\_\allowbreak complexity\_\allowbreak v1\_0.pdf}. To prevent circular digest references, the compiled PDF digest is pinned in \texttt{README.md} and the release gate during final release staging. Positional consistency of printed numerical tables, key theorem displays, and hypotheses is checked by \texttt{paper/verify\_paper\_numbers.py} (including a bundled in-memory \texttt{-{-}mutation-test} suite verifying that the pinned tables, continuation headers, theorem displays, and hypotheses reject the recorded regression mutations).
+
+\emph{Tool-use disclosure.} Automated proof-checking, software-engineering, and editorial assistance tools were used during preparation of the accompanying formalization, verification scripts, and manuscript typesetting. The author reviewed, verified, and accepts full responsibility for all mathematical statements, proofs, code, and prose.
